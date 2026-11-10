@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+gurobi.lic
+data/manual_download/*
+!data/manual_download/.gitkeep
+reports/runs/
+.ipynb_checkpoints/
+reports/site/
+.pytest_cache/

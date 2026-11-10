@@ -1,0 +1,29 @@
+findfont: Failed to find font weight bold for NanumGothic, now using 400.
+findfont: Failed to find font weight bold for NanumGothic, now using 400.
+findfont: Failed to find font weight bold for NanumGothic, now using 400.
+findfont: Failed to find font weight bold for NanumGothic, now using 400.
+ year policy  net_per_day_mean  throughput_mean  wait_mean_days_mean  full_ratio_mean  over_rate_mean  under_rate_mean  unfinished_share_mean
+ 2030     P0          6499.149            7.982               34.288            0.491           0.029            0.024                  0.189
+ 2030     P1         10053.693            9.642                0.026            0.000           0.051            0.067                  0.000
+ 2030     P2          7798.145            8.415               25.222            0.468           0.004            0.002                  0.139
+ 2030     P3          4726.793            6.965               54.597            0.560           0.005            0.001                  0.302
+ 2030     P4         10298.311            9.625                1.849            0.413           0.005            0.027                  0.006
+ 2030     UB         10738.496            9.642                0.000            0.000           0.000            0.000                  0.000
+ 2033     P0          4938.350           10.591               65.669            0.348           0.037            0.030                  0.364
+ 2033     P1         16571.379           15.883                0.028            0.000           0.050            0.066                  0.000
+ 2033     P2          7305.360           11.318               56.769            0.329           0.005            0.002                  0.314
+ 2033     P3          2292.841            8.919               85.940            0.407           0.007            0.001                  0.478
+ 2033     P4         16924.219           15.884                0.712            0.245           0.005            0.059                  0.002
+ 2033     UB         17689.812           15.884                0.000            0.000           0.000            0.000                  0.000
+ year stream policy      diff     ci_lo     ci_hi  rel_halfwidth  reps
+ 2030 MIXED5     P1  3554.544  3436.719  3672.369          0.033    30
+ 2030 MIXED5     P2  1298.996  1210.718  1387.273          0.068    30
+ 2030 MIXED5     P3 -1772.356 -1885.259 -1659.453          0.064    30
+ 2030 MIXED5     P4  3799.162  3683.518  3914.805          0.030    30
+ 2030 MIXED5     UB  4239.347  4117.865  4360.830          0.029    30
+ 2033 MIXED5     P1 11633.029 11479.528 11786.529          0.013    30
+ 2033 MIXED5     P2  2367.010  2260.631  2473.389          0.045    30
+ 2033 MIXED5     P3 -2645.510 -2774.117 -2516.903          0.049    30
+ 2033 MIXED5     P4 11985.868 11838.036 12133.701          0.012    30
+ 2033 MIXED5     UB 12751.462 12595.787 12907.136          0.012    30
+max rel half-width (P4 vs P0): 0.035

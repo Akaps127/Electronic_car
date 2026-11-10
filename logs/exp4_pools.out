@@ -1,0 +1,18 @@
+11-10 02:13:17 === stage pools start
+11-10 02:13:19 [pools] lodo_NMC_21Ah cached
+11-10 02:13:19 [pools] lodo_LFP_35Ah cached
+11-10 02:13:37 [pools] lodo_LMO_10Ah 18s
+11-10 02:13:38 [pools] lodo_LMO_26Ah 19s
+11-10 02:13:38 [pools] lodo_LMO_25Ah 19s
+11-10 02:13:53 [pools] miscal_5 34s
+11-10 02:13:53 [pools] widen_3 34s
+11-10 02:13:53 [pools] miscal_2 35s
+11-10 02:13:53 [pools] miscal_3 35s
+11-10 02:13:54 [pools] widen_1.5 35s
+11-10 02:13:54 [pools] miscal_1.5 36s
+11-10 02:13:54 [pools] widen_5 36s
+11-10 02:13:54 [pools] err_1 36s
+11-10 02:13:55 [pools] widen_2 36s
+11-10 02:14:17 [pools] base 58s
+11-10 02:14:21 [pools] korea 62s
+11-10 02:14:21 === stage pools done

@@ -1,0 +1,40 @@
+result_id,date,experiment,metric,value,ci_low,ci_high,unit,run_dir,commit,note
+R-P01,2026-11-08,exp1_preview,straddle_0.85_LFP_35Ah,0.857,0.738,0.936,비율,data/derived/exp1_preview_predictions.csv,none,미리보기(SOC 50% 1점·간이 등각·튜닝 없음) 정식 결과 아님 / Clopper-Pearson 배터리 단위
+R-P02,2026-11-08,exp1_preview,straddle_0.85_NMC_2.1Ah,0.373,0.258,0.500,비율,data/derived/exp1_preview_predictions.csv,none,미리보기 정식 결과 아님 / CI는 측정 시점 67개 기준이라 물리 셀 12개의 상관을 무시함(과소추정)
+R-P03,2026-11-08,exp1_preview,straddle_0.85_LMO_10Ah,0.189,0.116,0.283,비율,data/derived/exp1_preview_predictions.csv,none,미리보기 정식 결과 아님 / Clopper-Pearson 배터리 단위
+R-P04,2026-11-08,exp1_preview,straddle_0.85_NMC_21Ah,0.077,0.021,0.185,비율,data/derived/exp1_preview_predictions.csv,none,미리보기 정식 결과 아님 / Clopper-Pearson 배터리 단위
+R-101,2026-11-09,exp1,coverage_pooled_random_one,0.9194,0.8881,0.9442,비율,reports/runs/20261108_2353_exp1,code:4a2d85c10310,"현장 퇴역 5종 통합 397개, Clopper-Pearson"
+R-102,2026-11-09,exp1,coverage_pooled_low_soc,0.9068,0.8738,0.9335,비율,reports/runs/20261108_2353_exp1,code:4a2d85c10310,"SOC<=20%, SOC 구간별 등각 보정(#32)"
+R-103,2026-11-09,exp1,mae_lgb_pooled_random_one,0.0190,0.0170,0.0209,SOH,reports/runs/20261108_2353_exp1,code:4a2d85c10310,그룹 부트스트랩. 평균 기준선 0.075
+R-104,2026-11-09,exp1,coverage_pooled_fixed_50,0.9054,0.8719,0.9325,비율,reports/runs/20261108_2353_exp1,code:4a2d85c10310,SOC 50% 고정
+R-105,2026-11-09,exp1,mae_ratio_unseen_vs_seen,4.8618,2.8032,11.2369,배,reports/runs/20261108_2353_exp1,code:4a2d85c10310,"데이터셋 하나 빼기 / 같은 종류 CV, 중앙값[최소,최대]"
+R-106,2026-11-09,exp1,straddle_085_pooled_random_one,0.5441,0.4937,0.5938,비율,reports/runs/20261108_2353_exp1,code:4a2d85c10310,90% 범위가 0.85에 걸친 비율
+R-001,2026-11-09,exp0,capacity_per_day_at_oee_0.667,4.0,,,개/일,reports/exp0_oee_sweep.csv,,시뮬레이션 = 6×OEE (모든 OEE에서 일치)
+R-002,2026-11-09,exp0,chamber_wait_h_vs_erlangC,14.453,13.748,15.157,시간,reports/exp0_queue_validation.csv,,"Erlang-C 이론 14.222h, CI 포함"
+R-107,2026-11-09,exp1b,mae_5types_n10_vs_n40,0.0220,,,SOH,reports/exp1_learning_curve.csv,,n=10 평균 0.0341 → n=40 0.0220 (-35%)
+R-201,2026-11-09,exp2b,disassembly_uplift_per_day,415.3,,,USD/일,reports/exp2b_disassembly.csv,,작업자 1명. 2명 805 / 3명 895. D-08 이후 값
+R-301,2026-11-09,exp3,chambers_2033_P0_vs_select95,4,,,대,reports/exp3_capacity_by_year.csv,,현행 6대. 2030 현행 4 vs 2
+R-302,2026-11-09,exp3,shadow_price_k2_2033,14.29,,,USD/h,reports/exp3_capacity_by_year.csv,,2030 4.36. 3번째 체임버 연가치 2030 16905 / 2033 86354
+R-202,2026-11-09,exp2,net_per_day_P4_minus_P0_2030,3799.2,3683.5,3914.8,USD/일,reports/runs/20261109_0311_exp2_2030,,"P4 10298 vs P0 6499 (×1.58), 30회 공통 난수"
+R-203,2026-11-09,exp2,net_per_day_P4_minus_P0_2033,11985.9,11838.0,12133.7,USD/일,reports/runs/20261109_0340_exp2_2033,,"P4 16924 vs P0 4938 (×3.43), 30회 공통 난수"
+R-204,2026-11-09,exp2,P4_share_of_upper_bound,0.9590,,,비율,reports/runs/20261109_0311_exp2_2030,,2033 0.9567
+R-205,2026-11-09,exp2,over_rate_P4_vs_P1_vs_P0_2030,0.0046,,,비율,reports/runs/20261109_0311_exp2_2030,,P1 0.0510 / P0 0.0290; 2033 P4 0.0048 P1 0.0499
+R-206,2026-11-09,exp2,wait_days_P0_vs_P4,0.712,,,일,reports/runs/20261109_0340_exp2_2033,,2033 P0 65.7일 vs P4 0.71일; 2030 P0 34.3 vs P4 1.85
+R-401,2026-11-09,exp4,P5_minus_P4_2033_k2,289.8,278.9,300.7,USD/일,reports/exp4_paired_diffs.csv,,2033 k1 438±13; 2030 k2 -15±6; vs P3 2033 k2 +8237 (G4 통과)
+R-402,2026-11-09,exp4,P4_minus_P0_light_env_2033_k1,13960.5,,,USD/일,reports/exp4_paired_diffs.csv,,체임버 3대 6651 → 혼잡할수록 이득 증가
+R-501,2026-11-09,sens,min_gain_P4_vs_P0_over_settings,521.0,,,USD/일,reports/sens_1d.csv,,32개 조건(16가지 × 2년) 모두 양수. 최소 = BMS 가용률 0.8
+R-502,2026-11-09,sens,breakeven_grid_min_gain,2720.2,,,USD/일,reports/sens_grid.csv,,16칸 모두 양수 (최대 3760)
+R-303,2026-11-09,exp3b,third_chamber_buy_year,2031,2030,2032,년,reports/exp3b_invest_plan.csv,,"1년 가치 $60,586 > 1년 비용 $42,536 (3.02억÷5년). 범위 = 가격 2개 × 사용 3·5·8년. 4번째는 2033년까지 안 삼"
+R-304,2026-11-09,exp3b,extra_chambers_by_2033_proposal,1,,,대,reports/exp3b_chambers_by_year.csv,,현행(가동률 85%) 4대 추가 vs 제안 1대 → 3대 × 3.02억 = 9.07억 원 절약
+R-108,2026-11-09,exp1-eda,korea_reuse_soh_median,0.894,,,SOH,reports/exp1_eda_stats.csv,,"수도권 31 + 충청권 19 = 50개. 0.85±0.05 안 52%, 0.85 미만 20%, 최소 0.748. 연구 5종 합 39.8%"
+R-109,2026-11-09,exp1-eda,korea_recycle_notice_visual_fail_share,0.759,,,비율,data/external/keco_auction/notice_20230524003_recycle.csv,,"2023 재활용 공고 29개 중 22개 외관검사 부적합, 5개 측정불가, 2개 전기적 검사 부적합. SOH 없음"
+R-601,2026-11-10,exp4-vv,vv2_predicted_storage_2026_08,1349.1,1182.0,1535.8,개,reports/exp4_vv.csv,,"실제 1,478 (F53)이 95% 범위 안. 전수 정밀검사 관행. 예측 출고 1,074/년 vs 2025 공급 1,021 (F15). BMS 사용 규칙이면 482개로 불일치"
+R-602,2026-11-10,exp4-vv,vv3_twin_vs_m7_max_rel_diff,0.022,,,비율,reports/exp4_vv.csv,,"혼잡 정책 P0 2.0%·P2 1.5%·P3 2.2%, UB·P1·P4 0.2% 이내 (D-10 수정 후). V&V-1 처리 능력 3.97개/평일(고장 0), 3.45(고장 5%)"
+R-603,2026-11-10,exp4,P4_minus_P0_7yr,4123.4,4080.2,4166.6,USD/일,reports/exp4_main.csv,,"2027~2033 디지털 트윈 30회 (D-11 수정 후). P4/P0 2.03배, P4 − 실제 관행 +6,237 (4.30배), P4/상한 92.1%, P4 − 현행+증설(6대) +1,552 [1,482, 1,623]"
+R-604,2026-11-10,exp4,refused_share_P0_vs_P4,0.52,,,비율,reports/exp4_main.csv,,"현행 52%·실제 관행 71%가 보관장 초과로 외부 위탁, P4 0.08%. 판정까지 P4 3.6일, 현행 120일, 실제 관행 315일. 과대 판정 P4 0.49%, P1 4.9%, P0 2.3%"
+R-605,2026-11-10,exp4,P0_chambers_to_match_P4_with_2,8,,,대,reports/exp4_p0k.csv,,"P0 8대 $8,277 ≈ P4 2대 $8,118. P4X(3번째 2031) − P4 = +10.1 [7.3, 12.9]/일 → 연 약 $3,700 < 장비 $42,536 (결정 #38 변경)"
+R-606,2026-11-10,exp4,miscal_breakpoint_P4_over5pct,2.6,,,배,reports/exp4_error.csv,,"과신 배수 2.6배에서 P4 과대 판정 5% 초과. 돈은 ×5에서도 P4 > P0 (+2,992). 자기 오차를 아는 경우 ×5에서도 과대 0.1%, 이득 +793"
+R-607,2026-11-10,exp4,cold_start_naive_minus_rule40,-227.4,-262.7,-192.1,USD/일,reports/exp4_cold.csv,,40개 규칙 − 이상(처음부터 보정) = −2.3 ± 0.5/일. 새 차종 첫해 과대 판정 그냥 쓰기 2.4% vs 규칙 0.4%. 20·40·60개 차이 1달러 수준
+R-610,2026-11-10,exp4,korea_P4_minus_P0_7yr,4014.9,3975.5,4054.2,USD/일,reports/exp4_korea.csv,,"한국형 배터리(국내 공고 50개 분포·용량): P4/P0 1.71배, P4 − 실제 관행 +6,113 (2.71배), P4 − 현행+증설 +1,434. P1이 P4보다 +133/일이지만 과대 판정 3.7% vs 0.12%"
+R-608,2026-11-10,exp4,doe_P4_beats_P0_sig_points,184,,,/200개 조건,reports/exp4_doe_points.csv,,"라틴 하이퍼큐브 200점×정책6×30회=36,000회. 이득 중앙값 +$2,179/일(1.37배). 과신<1.7배 70/70 승리(최소 +$438). 판정까지 89→6일, 외부 위탁 50→7%(중앙값). 이득 설명 몫: 체임버 28%·BMS 25%·과신 16%(R² 0.96). 트럭 묶음·고장률 각 1%. D-11 수정 전 코드"
+R-609,2026-11-10,exp4,doe_P4_over5pct_pass_points,170,,,/200개 조건,reports/exp4_doe_points.csv,,과신<2.4배 139/139 통과. P1 7/200 통과. 과대 판정 설명 몫 과신 89%(R² 0.97). 법 기준 지키는 정책 중 최고: P4 153·P2 24·P0 22·P1 1

@@ -1,0 +1,55 @@
+# 기본 설정. 모든 수치의 출처·상태는 data/params/parameters.csv, 결정 근거는 docs/02_decisions.md (#번호).
+# 값을 바꾸려면 parameters.csv와 02_decisions.md를 먼저 고치고 여기를 맞춘다.
+seed: 42
+data:
+  processed_dir: data/raw/pulsebat_processed
+grades:
+  theta_ru: 0.60            # THETA_RU, 결정 #2
+  theta_rm: 0.85            # THETA_RM, 결정 #2 (민감도 0.80, 0.70)
+m2:
+  quantiles: [0.05, 0.25, 0.5, 0.75, 0.95]   # 구간 0.90 + 사분위 (M4 분포 보간용)
+  target_coverage: 0.90                       # 등각 예측 목표 적중률 (민감도 0.80, 0.95)
+  ci_method: {coverage: clopper_pearson, continuous: group_bootstrap_2000}  # 결정 #27
+  external_validation: [batch1_to_batch2, leave_one_dataset_out]         # 결정 #28
+  cv_folds: 5                                 # GroupKFold. 물리 셀 12개인 NMC 2.1Ah도 폴드당 2개 이상 시험 그룹
+  soc_mode: random_one                        # 결정 #9 | fixed_50 | low_soc (<=20%)
+pack:                       # 결정 #4, #13, #23
+  n_modules: 24
+  sigma_mod: 0.023
+  sigma_cell: 0.01
+  kwh: 64
+tests:                      # 결정 #15, #22 (직접비만, 설비 시간은 혼잡으로)
+  full:  {hours: 8.0,    sigma: 0.0,   cost_usd: 26.1}
+  bms:   {hours: 1.0,    sigma: 0.025, cost_usd: 18.2, availability: 0.414}
+  quick: {hours: 0.1667, cost_usd: 3.0}
+  retest_market_usd: 450.0  # 오판정 시 구매자 재검사비 (결정 #10)
+values_usd_per_kwh:         # 결정 #18
+  reman: 27.8
+  reuse: 19.4               # 국내 공공 매각 예정가 × 2 (결정 #18)
+  recycle: {NMC: 10.0, LFP: -10.0, LMO: -10.0}
+sim:
+  chambers: 2               # CAP_CHAMBERS
+  storage_cap: 1097         # STORAGE_CAP
+  oee: 0.667                # 결정 #5, 실험 0으로 확인 (R-001)
+  beta_label: 0.05          # 결정 #33
+  rho_max: 0.85             # 결정 #36
+  region_share: 0.3648      # 결정 #3
+  inflow_stream: public     # 결정 #3: public(공공 반납, 기본) | all_ev(2027 이후 권역 평가 수요 시나리오)
+  replications_min: 30      # 결정 #24: CI 반폭 기준으로 늘림
+  ci_rel_halfwidth: 0.10
+  misclass_penalty_mult: 1.0  # 결정 #10
+equipment:                  # 결정 #38, EQUIP_COST_CHAMBER
+  chamber_price_krw: {base: 302428000, low: 181120000}   # F66 / F67 + F68
+  life_years: {base: 5, short: 3, long: 8}               # EQUIP_LIFE (가정, 범위로 민감도)
+  fx_krw_per_usd: 1422
+twin:                       # 결정 #39, 실험 4 (디지털 트윈)
+  shifts: 1                 # TWIN_SHIFT: 평일 09~18 (공공기관 근무시간), DOE 1~2교대
+  batch_mean: 4.0           # TWIN_BATCH: 트럭 1대당 팩 수 (가정), DOE 1~10
+  sale_lead_days: 28        # SALE_LEAD: 공고 13일 + 계약 10영업일 (F69 공고문)
+  p_fail: 0.05              # TWIN_P_FAIL: 시험 1회 고장·재시험 확률 (가정), DOE 0~0.15
+  mttr_h: 24                # TWIN_MTTR: 수리 1일 (가정)
+  c_out_usd: 450            # C_OUT: 보관장 초과 시 외부 위탁 평가비 (F17·F63, = retest_market_usd)
+  init_stock_2027: 539      # INIT_STOCK: 2026.8 전국 보관 1,478 (F53) × 수도권 비중 0.3648
+  init_uneval_share: 0.80   # INIT_UNEVAL: 2025.8 미평가 80% (F13)
+  n_cold: 40                # N_COLD_START (결정 #31)
+  reps: 30                  # 결정 #24

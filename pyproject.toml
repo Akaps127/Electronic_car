@@ -1,0 +1,30 @@
+[project]
+name = "battery-triage"
+version = "0.1.0"
+description = "사용후 EV 배터리 검사·분해·경로 판정 시스템 (종합설계)"
+# 3.13+: Windows에서 한글 경로가 든 .pth 파일을 UTF-8로 읽음 (3.11·3.12는 cp949로 읽다 실패, 결함 D-05)
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "pandas>=2.2", "numpy>=1.26", "scipy>=1.13", "openpyxl>=3.1", "pyarrow>=15", "pyyaml>=6",
+  "scikit-learn>=1.4", "lightgbm>=4.3", "mapie>=0.8,<1.0",
+  "simpy>=4.1",
+  "gymnasium>=0.29", "stable-baselines3>=2.3", "torch>=2.5",
+  "streamlit>=1.35", "plotly>=5.20", "matplotlib>=3.8", "markdown>=3.5", "olefile>=0.47",
+]
+
+[project.optional-dependencies]
+# 기본 최적화 엔진은 HiGHS(scipy 포함, 무료). 학생 라이선스가 있으면 gurobi로도 풀 수 있다 (결정 #30)
+gurobi = ["gurobipy>=11"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.4", "ipykernel>=6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/battery_triage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

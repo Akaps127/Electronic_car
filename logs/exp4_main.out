@@ -1,0 +1,90 @@
+11-10 02:20:27 === stage main start
+11-10 02:20:32 [main] 13/270 runs, 0.1 min, eta 1.8 min
+11-10 02:20:36 [main] 26/270 runs, 0.1 min, eta 1.4 min
+11-10 02:20:37 [main] 39/270 runs, 0.2 min, eta 1.0 min
+11-10 02:20:39 [main] 52/270 runs, 0.2 min, eta 0.8 min
+11-10 02:20:42 [main] 65/270 runs, 0.3 min, eta 0.8 min
+11-10 02:20:45 [main] 78/270 runs, 0.3 min, eta 0.7 min
+11-10 02:20:48 [main] 91/270 runs, 0.4 min, eta 0.7 min
+11-10 02:20:52 [main] 104/270 runs, 0.4 min, eta 0.7 min
+11-10 02:20:56 [main] 117/270 runs, 0.5 min, eta 0.6 min
+11-10 02:21:00 [main] 130/270 runs, 0.6 min, eta 0.6 min
+11-10 02:21:05 [main] 143/270 runs, 0.6 min, eta 0.6 min
+11-10 02:21:08 [main] 156/270 runs, 0.7 min, eta 0.5 min
+11-10 02:21:11 [main] 169/270 runs, 0.7 min, eta 0.4 min
+11-10 02:21:13 [main] 182/270 runs, 0.8 min, eta 0.4 min
+11-10 02:21:16 [main] 195/270 runs, 0.8 min, eta 0.3 min
+11-10 02:21:18 [main] 208/270 runs, 0.9 min, eta 0.3 min
+11-10 02:21:25 [main] 221/270 runs, 1.0 min, eta 0.2 min
+11-10 02:21:32 [main] 234/270 runs, 1.1 min, eta 0.2 min
+11-10 02:21:38 [main] 247/270 runs, 1.2 min, eta 0.1 min
+11-10 02:21:45 [main] 260/270 runs, 1.3 min, eta 0.0 min
+11-10 02:21:48 [main] 270/270 runs, 1.4 min, eta 0.0 min
+11-10 02:21:49 === stage main done
+11-10 02:21:49 === stage korea start
+11-10 02:21:54 [korea] 13/270 runs, 0.1 min, eta 1.8 min
+11-10 02:21:58 [korea] 26/270 runs, 0.2 min, eta 1.5 min
+11-10 02:22:00 [korea] 39/270 runs, 0.2 min, eta 1.1 min
+11-10 02:22:01 [korea] 52/270 runs, 0.2 min, eta 0.9 min
+11-10 02:22:03 [korea] 65/270 runs, 0.2 min, eta 0.8 min
+11-10 02:22:06 [korea] 78/270 runs, 0.3 min, eta 0.7 min
+11-10 02:22:10 [korea] 91/270 runs, 0.4 min, eta 0.7 min
+11-10 02:22:13 [korea] 104/270 runs, 0.4 min, eta 0.6 min
+11-10 02:22:17 [korea] 117/270 runs, 0.5 min, eta 0.6 min
+11-10 02:22:22 [korea] 130/270 runs, 0.6 min, eta 0.6 min
+11-10 02:22:27 [korea] 143/270 runs, 0.6 min, eta 0.6 min
+11-10 02:22:30 [korea] 156/270 runs, 0.7 min, eta 0.5 min
+11-10 02:22:33 [korea] 169/270 runs, 0.7 min, eta 0.4 min
+11-10 02:22:36 [korea] 182/270 runs, 0.8 min, eta 0.4 min
+11-10 02:22:38 [korea] 195/270 runs, 0.8 min, eta 0.3 min
+11-10 02:22:41 [korea] 208/270 runs, 0.9 min, eta 0.3 min
+11-10 02:22:48 [korea] 221/270 runs, 1.0 min, eta 0.2 min
+11-10 02:22:54 [korea] 234/270 runs, 1.1 min, eta 0.2 min
+11-10 02:23:00 [korea] 247/270 runs, 1.2 min, eta 0.1 min
+11-10 02:23:06 [korea] 260/270 runs, 1.3 min, eta 0.0 min
+11-10 02:23:10 [korea] 270/270 runs, 1.4 min, eta 0.0 min
+11-10 02:23:10 === stage korea done
+11-10 02:23:10 === stage error start
+11-10 02:23:19 [error] 20/400 runs, 0.1 min, eta 2.8 min
+11-10 02:23:25 [error] 40/400 runs, 0.2 min, eta 2.2 min
+11-10 02:23:30 [error] 60/400 runs, 0.3 min, eta 1.9 min
+11-10 02:23:37 [error] 80/400 runs, 0.4 min, eta 1.8 min
+11-10 02:23:42 [error] 100/400 runs, 0.5 min, eta 1.6 min
+11-10 02:23:49 [error] 120/400 runs, 0.7 min, eta 1.5 min
+11-10 02:23:54 [error] 140/400 runs, 0.7 min, eta 1.4 min
+11-10 02:24:01 [error] 160/400 runs, 0.8 min, eta 1.3 min
+11-10 02:24:06 [error] 180/400 runs, 0.9 min, eta 1.1 min
+11-10 02:24:12 [error] 200/400 runs, 1.0 min, eta 1.0 min
+11-10 02:24:18 [error] 220/400 runs, 1.1 min, eta 0.9 min
+11-10 02:24:25 [error] 240/400 runs, 1.2 min, eta 0.8 min
+11-10 02:24:30 [error] 260/400 runs, 1.3 min, eta 0.7 min
+11-10 02:24:37 [error] 280/400 runs, 1.4 min, eta 0.6 min
+11-10 02:24:42 [error] 300/400 runs, 1.5 min, eta 0.5 min
+11-10 02:24:49 [error] 320/400 runs, 1.6 min, eta 0.4 min
+11-10 02:24:54 [error] 340/400 runs, 1.7 min, eta 0.3 min
+11-10 02:25:00 [error] 360/400 runs, 1.8 min, eta 0.2 min
+11-10 02:25:06 [error] 380/400 runs, 1.9 min, eta 0.1 min
+11-10 02:25:11 [error] 400/400 runs, 2.0 min, eta 0.0 min
+11-10 02:25:11 === stage error done
+11-10 02:25:11 === stage cold start
+11-10 02:25:26 [cold] 15/300 runs, 0.2 min, eta 4.6 min
+11-10 02:25:33 [cold] 30/300 runs, 0.4 min, eta 3.2 min
+11-10 02:25:36 [cold] 45/300 runs, 0.4 min, eta 2.3 min
+11-10 02:25:40 [cold] 60/300 runs, 0.5 min, eta 1.9 min
+11-10 02:25:49 [cold] 75/300 runs, 0.6 min, eta 1.9 min
+11-10 02:25:56 [cold] 90/300 runs, 0.8 min, eta 1.8 min
+11-10 02:26:02 [cold] 105/300 runs, 0.8 min, eta 1.6 min
+11-10 02:26:06 [cold] 120/300 runs, 0.9 min, eta 1.4 min
+11-10 02:26:16 [cold] 135/300 runs, 1.1 min, eta 1.3 min
+11-10 02:26:23 [cold] 150/300 runs, 1.2 min, eta 1.2 min
+11-10 02:26:27 [cold] 165/300 runs, 1.3 min, eta 1.0 min
+11-10 02:26:31 [cold] 180/300 runs, 1.3 min, eta 0.9 min
+11-10 02:26:41 [cold] 195/300 runs, 1.5 min, eta 0.8 min
+11-10 02:26:48 [cold] 210/300 runs, 1.6 min, eta 0.7 min
+11-10 02:26:53 [cold] 225/300 runs, 1.7 min, eta 0.6 min
+11-10 02:26:57 [cold] 240/300 runs, 1.8 min, eta 0.4 min
+11-10 02:27:07 [cold] 255/300 runs, 1.9 min, eta 0.3 min
+11-10 02:27:13 [cold] 270/300 runs, 2.0 min, eta 0.2 min
+11-10 02:27:20 [cold] 285/300 runs, 2.1 min, eta 0.1 min
+11-10 02:27:22 [cold] 300/300 runs, 2.2 min, eta 0.0 min
+11-10 02:27:22 === stage cold done

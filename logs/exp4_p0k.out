@@ -1,0 +1,22 @@
+11-10 02:30:23 === stage p0k start
+11-10 02:30:42 [p0k] 12/240 runs, 0.3 min, eta 6.0 min
+11-10 02:30:54 [p0k] 24/240 runs, 0.5 min, eta 4.6 min
+11-10 02:30:59 [p0k] 36/240 runs, 0.6 min, eta 3.4 min
+11-10 02:31:01 [p0k] 48/240 runs, 0.6 min, eta 2.5 min
+11-10 02:31:09 [p0k] 60/240 runs, 0.8 min, eta 2.3 min
+11-10 02:31:11 [p0k] 72/240 runs, 0.8 min, eta 1.9 min
+11-10 02:31:20 [p0k] 84/240 runs, 0.9 min, eta 1.8 min
+11-10 02:31:24 [p0k] 96/240 runs, 1.0 min, eta 1.5 min
+11-10 02:31:30 [p0k] 108/240 runs, 1.1 min, eta 1.4 min
+11-10 02:31:34 [p0k] 120/240 runs, 1.2 min, eta 1.2 min
+11-10 02:31:38 [p0k] 132/240 runs, 1.2 min, eta 1.0 min
+11-10 02:31:46 [p0k] 144/240 runs, 1.4 min, eta 0.9 min
+11-10 02:31:50 [p0k] 156/240 runs, 1.4 min, eta 0.8 min
+11-10 02:31:57 [p0k] 168/240 runs, 1.6 min, eta 0.7 min
+11-10 02:32:02 [p0k] 180/240 runs, 1.6 min, eta 0.5 min
+11-10 02:32:06 [p0k] 192/240 runs, 1.7 min, eta 0.4 min
+11-10 02:32:14 [p0k] 204/240 runs, 1.8 min, eta 0.3 min
+11-10 02:32:20 [p0k] 216/240 runs, 1.9 min, eta 0.2 min
+11-10 02:32:23 [p0k] 228/240 runs, 2.0 min, eta 0.1 min
+11-10 02:32:37 [p0k] 240/240 runs, 2.2 min, eta 0.0 min
+11-10 02:32:37 === stage p0k done

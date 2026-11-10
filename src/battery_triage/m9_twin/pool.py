@@ -1,0 +1,131 @@
+"""M9 pack pool: every quantity a policy needs, precomputed once per pack (decisions #33, #39).
+
+Why: the value of information (M4) depends only on a pack's own posterior, never on the queue, so it can be
+computed before the simulation. The digital twin then only replays the policy logic of M7 with these numbers.
+Equivalence with M7 is checked in experiment 4 (V&V-3).
+
+Options for experiment 4:
+  widen   : honest widening of the prediction interval around its median (model knows it is less sure)
+  miscal  : true SOH error is `miscal` times larger than the model believes (overconfident model, synthetic 2)
+  soh_target / kwh_choices : reweight packs to a Korean SOH distribution and Korean pack sizes (synthetic 1)
+"""
+from __future__ import annotations
+
+from dataclasses import replace
+
+import numpy as np
+import pandas as pd
+
+from battery_triage.m3_inflow.inflow import PackFactory, PackParams
+from battery_triage.m4_voi.voi import Economics, Posterior, decide_now, voi, value_matrix
+
+CHEM = {"LFP_35Ah": "LFP", "LMO_10Ah": "LMO", "LMO_25Ah": "LMO", "LMO_26Ah": "LMO",
+        "NMC_21Ah": "NMC", "NMC_2.1Ah": "NMC"}
+FIELD5 = ["LMO_10Ah", "NMC_21Ah", "LFP_35Ah", "LMO_25Ah", "LMO_26Ah"]
+Z90 = 1.6449
+
+
+def _label(eco: Economics, chem: str, s: float) -> int:
+    v = eco.route_values(chem)
+    g = int(eco.grade(np.array([s]))[0])
+    return int(np.argmax(np.where(np.arange(3) <= g, v, -np.inf)))
+
+
+def _p2(eco: Economics, chem: str, post: Posterior, rng) -> tuple[bool, int]:
+    s = post.resample(rng)
+    lo, hi = np.quantile(s, [0.05, 0.95])
+    straddle = any(lo < th < hi for th in (eco.theta_ru, eco.theta_rm))
+    return bool(straddle), _label(eco, chem, float(np.median(s)))
+
+
+def _kde_weights(x: np.ndarray, target: np.ndarray) -> np.ndarray:
+    """Importance weights f_target(x) / f_pool(x) with Gaussian kernels (Scott bandwidth)."""
+    def kde(pts, at):
+        h = 1.06 * pts.std(ddof=1) * len(pts) ** (-0.2)
+        out = np.empty(len(at))
+        for s in range(0, len(at), 4000):                  # chunked to keep memory small
+            a = at[s:s + 4000]
+            out[s:s + 4000] = np.exp(-0.5 * ((a[:, None] - pts[None, :]) / h) ** 2).mean(axis=1) / h
+        return out
+    sub = np.random.default_rng(0).choice(x, size=min(len(x), 2000), replace=False)
+    w = kde(target, x) / np.maximum(kde(sub, x), 1e-12)
+    return w / w.sum()
+
+
+def build_pool(preds: pd.DataFrame, datasets: list[str] | None = None, n: int = 4000, seed: int = 0,
+               eco: Economics | None = None, p_bms: float = 0.414, sigma_mod: float = 0.023,
+               widen: float = 1.0, miscal: float = 1.0, soh_target: np.ndarray | None = None,
+               kwh_choices: np.ndarray | None = None, K: int = 600, beta: float = 0.05) -> dict:
+    eco = eco or Economics()
+    datasets = datasets or FIELD5
+    fac = PackFactory(preds, datasets, PackParams(p_bms=p_bms, sigma_mod=sigma_mod, sigma_bms=eco.sigma_bms))
+    rng = np.random.default_rng([seed, 11])
+    m = n * 4 if soh_target is not None else n
+    packs = [fac.draw(rng) for _ in range(m)]
+    if miscal > 1.0:                                # truth drifts beyond the stated interval (overconfident model)
+        for p in packs:
+            sd_model = max(1e-4, (p["q"][4] - p["q"][0]) / (2 * Z90))
+            shift = rng.normal(0, sd_model * np.sqrt(miscal ** 2 - 1))
+            p["modules"] = np.clip(p["modules"] + shift, 0.0, 1.05)
+            p["soh"] = float(p["modules"].min())
+            p["bms"] = float(p["soh"] + rng.normal(0, eco.sigma_bms))
+    if soh_target is not None:                      # importance resampling to the target SOH distribution
+        x = np.array([p["soh"] for p in packs])
+        idx = rng.choice(m, size=n, replace=True, p=_kde_weights(x, np.asarray(soh_target, float)))
+        packs = [dict(packs[i]) for i in idx]
+    # exact BMS share (D-10): an over-loaded queue is very sensitive to the share of packs that need a full test
+    has = np.zeros(len(packs), bool)
+    has[rng.permutation(len(packs))[:round(p_bms * len(packs))]] = True
+    for p, h in zip(packs, has):
+        p["has_bms"] = bool(h)
+    cols = {k: [] for k in ["ds", "chem", "soh", "kwh", "has_bms", "grade", "route_exact", "route_bmspt",
+                            "g_full0", "g_bms0", "route0", "g_full1", "route1", "route_p1", "p2_full", "p2_route",
+                            "v0", "v1", "v2", "v_best"]}
+    for i, p in enumerate(packs):
+        r = np.random.default_rng([seed, 13, i])
+        chem = CHEM[p["dataset"]]
+        kwh = float(r.choice(kwh_choices)) if kwh_choices is not None else eco.kwh
+        e = replace(eco, kwh=kwh)
+        q = np.asarray(p["q"], float)
+        q = q[2] + (q - q[2]) * widen
+        s = p["soh"]
+        post0 = Posterior(q, r, K=K, sigma_mod=sigma_mod)
+        g0 = voi(e, chem, post0, r, beta=beta)
+        route0, _ = decide_now(e, chem, post0, beta)
+        V = value_matrix(e, chem, np.array([s]))[:, 0]
+        grade = int(e.grade(np.array([s]))[0])
+        if p["has_bms"]:
+            post1 = Posterior.__new__(Posterior)
+            post1.s, post1.w = post0.s, post0.w.copy()
+            post1.update_bms(p["bms"], e.sigma_bms)
+            g1 = voi(e, chem, post1, r, beta=beta)
+            route1, _ = decide_now(e, chem, post1, beta)
+            p2f, p2r = _p2(e, chem, post1, r)
+            rp1 = _label(e, chem, p["bms"])
+            gf1, gb0 = g1["full"], g0["bms"]
+        else:
+            route1, gf1, gb0 = route0, g0["full"], 0.0
+            p2f, p2r = _p2(e, chem, post0, r)
+            rp1 = _label(e, chem, float(np.median(post0.s)))
+        for k, v in dict(ds=p["dataset"], chem=chem, soh=s, kwh=kwh, has_bms=p["has_bms"], grade=grade,
+                         route_exact=_label(e, chem, s), route_bmspt=_label(e, chem, p["bms"]),
+                         g_full0=g0["full"], g_bms0=gb0, route0=route0, g_full1=gf1, route1=route1,
+                         route_p1=rp1, p2_full=p2f, p2_route=p2r, v0=V[0], v1=V[1], v2=V[2],
+                         v_best=float(V[_label(e, chem, s)])).items():
+            cols[k].append(v)
+    out = {k: np.array(v) for k, v in cols.items()}
+    out["eco"] = dict(c_full=eco.c_full, c_bms=eco.c_bms, c_quick=eco.c_quick)
+    return out
+
+
+def save_pool(pool: dict, path: str) -> None:
+    np.savez_compressed(path, **{k: v for k, v in pool.items() if k != "eco"},
+                        _eco=np.array([pool["eco"]["c_full"], pool["eco"]["c_bms"], pool["eco"]["c_quick"]]))
+
+
+def load_pool(path: str) -> dict:
+    z = np.load(path, allow_pickle=False)
+    out = {k: z[k] for k in z.files if k != "_eco"}
+    c = z["_eco"]
+    out["eco"] = dict(c_full=float(c[0]), c_bms=float(c[1]), c_quick=float(c[2]))
+    return out

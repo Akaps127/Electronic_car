@@ -1,0 +1,41 @@
+11-10 02:18:48 === stage pools start
+11-10 02:19:09 [pools] lodo_NMC_21Ah 19s
+11-10 02:19:10 [pools] lodo_LMO_10Ah 20s
+11-10 02:19:10 [pools] lodo_LFP_35Ah 20s
+11-10 02:19:28 [pools] widen_2 38s
+11-10 02:19:29 [pools] widen_1.5 39s
+11-10 02:19:29 [pools] widen_5 39s
+11-10 02:19:29 [pools] lodo_LMO_25Ah 20s
+11-10 02:19:29 [pools] widen_3 39s
+11-10 02:19:29 [pools] miscal_3 39s
+11-10 02:19:29 [pools] err_1 39s
+11-10 02:19:29 [pools] miscal_5 39s
+11-10 02:19:29 [pools] miscal_2 40s
+11-10 02:19:29 [pools] miscal_1.5 40s
+11-10 02:19:30 [pools] lodo_LMO_26Ah 20s
+11-10 02:19:52 [pools] base 63s
+11-10 02:19:55 [pools] korea 66s
+11-10 02:19:55 === stage pools done
+11-10 02:19:55 === stage vv start
+11-10 02:19:57 [vv] 22/448 runs, 0.0 min, eta 0.7 min
+11-10 02:19:58 [vv] 44/448 runs, 0.0 min, eta 0.4 min
+11-10 02:19:58 [vv] 66/448 runs, 0.0 min, eta 0.3 min
+11-10 02:19:59 [vv] 88/448 runs, 0.1 min, eta 0.2 min
+11-10 02:19:59 [vv] 110/448 runs, 0.1 min, eta 0.2 min
+11-10 02:20:00 [vv] 132/448 runs, 0.1 min, eta 0.2 min
+11-10 02:20:00 [vv] 154/448 runs, 0.1 min, eta 0.2 min
+11-10 02:20:01 [vv] 176/448 runs, 0.1 min, eta 0.1 min
+11-10 02:20:01 [vv] 198/448 runs, 0.1 min, eta 0.1 min
+11-10 02:20:02 [vv] 220/448 runs, 0.1 min, eta 0.1 min
+11-10 02:20:02 [vv] 242/448 runs, 0.1 min, eta 0.1 min
+11-10 02:20:03 [vv] 264/448 runs, 0.1 min, eta 0.1 min
+11-10 02:20:04 [vv] 286/448 runs, 0.1 min, eta 0.1 min
+11-10 02:20:05 [vv] 308/448 runs, 0.2 min, eta 0.1 min
+11-10 02:20:05 [vv] 330/448 runs, 0.2 min, eta 0.1 min
+11-10 02:20:06 [vv] 352/448 runs, 0.2 min, eta 0.1 min
+11-10 02:20:07 [vv] 374/448 runs, 0.2 min, eta 0.0 min
+11-10 02:20:08 [vv] 396/448 runs, 0.2 min, eta 0.0 min
+11-10 02:20:10 [vv] 418/448 runs, 0.2 min, eta 0.0 min
+11-10 02:20:13 [vv] 440/448 runs, 0.3 min, eta 0.0 min
+11-10 02:20:16 [vv] 448/448 runs, 0.3 min, eta 0.0 min
+11-10 02:20:16 === stage vv done

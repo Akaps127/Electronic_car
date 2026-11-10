@@ -1,0 +1,208 @@
+"""판정 지원 대시보드 (결정 #7). Run: uv run streamlit run app/app.py"""
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+from battery_triage import viz
+from battery_triage.m4_voi.voi import Economics, Posterior, voi, decide_now, ROUTES
+from battery_triage.m7_simulation.sim import CHEM
+
+ROOT = Path(__file__).resolve().parents[1]
+st.set_page_config(page_title="사용후 배터리 판정 지원", page_icon="🔋", layout="wide")
+LBL = {"RM": "재제조", "RU": "재사용", "RC": "재활용"}
+POL = {"UB": "상한(정답을 안다면)", "P0": "현행 P0", "P1": "P1 빠른 검사만", "P2": "P2 범위 규칙",
+       "P3": "P3 정보가치", "P4": "P4 혼잡 인지", "P5": "P5 강화학습"}
+FONT = dict(family="Malgun Gothic, Pretendard, sans-serif", size=13, color=viz.TEXT_PRIMARY)
+
+
+def layout(fig, title, h=380):
+    fig.update_layout(title=dict(text=title, x=0, font=dict(size=16)), height=h, font=FONT,
+                      plot_bgcolor=viz.SURFACE, paper_bgcolor=viz.SURFACE, margin=dict(l=10, r=10, t=50, b=10),
+                      legend=dict(orientation="h", y=-0.2))
+    fig.update_xaxes(gridcolor=viz.GRID); fig.update_yaxes(gridcolor=viz.GRID)
+    return fig
+
+
+@st.cache_data
+def load_oof():
+    return pd.read_parquet(ROOT / "data/derived/m2_oof_predictions.parquet")
+
+
+def read(name):
+    p = ROOT / "reports" / name
+    return pd.read_csv(p) if p.exists() else None
+
+
+st.title("사용후 전기차 배터리 검사·분해·경로 판정 지원")
+st.caption("동국대 산업시스템공학 종합설계 · 모든 숫자의 출처는 보고서와 결과 장부(R-ID)에 있다")
+tab1, tab2, tab3, tab4, tab5 = st.tabs(["① 배터리 판정", "② 센터 운영 비교", "③ 민감도·손익분기", "④ 연도별 물량·설비", "⑤ 디지털 트윈 2027~2033"])
+
+# ---------------- ① single battery
+with tab1:
+    oof = load_oof()
+    field = oof[oof.dataset != "NMC_2.1Ah"]
+    c1, c2, c3, c4 = st.columns(4)
+    ds = c1.selectbox("배터리 종류", sorted(field.dataset.unique()))
+    sub = field[field.dataset == ds]
+    bid = c2.selectbox("배터리", sub.battery_id.unique()[:200])
+    soc = c3.selectbox("측정 SOC (%)", sorted(sub[sub.battery_id == bid].SOC.unique()))
+    has_bms = c4.toggle("제조사 BMS 데이터 있음", value=False)
+    row = sub[(sub.battery_id == bid) & (sub.SOC == soc)].iloc[0]
+    eco = Economics(); chem = CHEM[ds]
+    rng = np.random.default_rng(0)
+    post = Posterior(np.array([row.q05, row.q25, row.q50, row.q75, row.q95]), rng, K=2000)
+    if has_bms:
+        post.update_bms(float(row.SOH - 0.045 + rng.normal(0, eco.sigma_bms)), eco.sigma_bms)
+    s = post.resample(rng, 4000)
+    g = voi(eco, chem, post, np.random.default_rng(1))
+    route, ev = decide_now(eco, chem, post)
+    wait_days = st.slider("지금 체임버 대기 (일) — 정밀검사가 밀린 정도", 0.0, 60.0, 0.0, 1.0)
+    HOLD, T_EFF_D = 5.5, 12 / 24                          # USD/day (decision #37), chamber days per test
+    congestion = HOLD * (wait_days + T_EFF_D)             # P4: waiting + test time cost
+    full_cost = eco.c_full + congestion
+    net_full, net_bms = g["full"] - full_cost, g["bms"] - eco.c_bms
+    if net_full > max(0, net_bms if has_bms else -1):
+        rec, why = "완전 충방전 정밀검사", f"검사로 얻는 기대 이득 ${g['full']:,.0f} > 검사비 ${eco.c_full:,.0f} + 대기 비용 ${congestion:,.0f}"
+    elif has_bms and net_bms > 0:
+        rec, why = "BMS 신속평가", f"기대 이득 ${g['bms']:,.0f} > 검사비 ${eco.c_bms:,.0f}"
+    else:
+        rec, why = (f"바로 판정: {LBL[ROUTES[route]]}",
+                    f"추가 검사의 기대 이득 ${g['full']:,.0f}이 검사비 + 대기 비용 ${full_cost:,.0f}보다 작다")
+    m1, m2, m3 = st.columns(3)
+    m1.metric("추천", rec); m2.metric("P(재제조 등급, SOH ≥ 0.85)", f"{post.w @ (post.s >= 0.85):.0%}")
+    m3.metric("실제 SOH (데이터)", f"{row.SOH:.3f}")
+    st.caption(f"이유: {why}. 높은 등급은 그 등급일 확률이 95% 이상일 때만 붙인다 (결정 #33).")
+    fig = go.Figure()
+    fig.add_histogram(x=s, nbinsx=50, marker_color=viz.SEQ_BLUE[3], name="팩 SOH 예측 분포", opacity=0.85)
+    for th, lab in [(0.6, "재사용 경계 0.60"), (0.85, "재제조 경계 0.85")]:
+        fig.add_vline(x=th, line_dash="dash", line_color=viz.TEXT_SECONDARY, annotation_text=lab)
+    fig.add_vline(x=row.SOH, line_color=viz.GRADE_COLORS["RC"], annotation_text="실측 SOH(셀 평균)")
+    st.plotly_chart(layout(fig, "펄스 한 번 + (BMS)로 본 팩 건강도의 범위"), width="stretch")
+    st.dataframe(pd.DataFrame({"검사": ["완전 충방전 (8시간)", "BMS 신속 (1시간)"],
+                               "기대 이득 USD": [round(g["full"]), round(g["bms"]) if has_bms else None],
+                               "검사비 + 대기 비용 USD": [round(full_cost, 1), eco.c_bms],
+                               "순이득 USD": [round(net_full), round(net_bms) if has_bms else None]}),
+                 hide_index=True, width="stretch")
+
+# ---------------- ② operations comparison
+with tab2:
+    year = st.radio("연도", [2030, 2033], horizontal=True)
+    runs = read(f"exp2_runs_{year}.csv")
+    if runs is None:
+        st.info("실험 2 결과 파일이 아직 없다.")
+    else:
+        stream = st.selectbox("배터리 구성", sorted(runs.stream.unique()), index=sorted(runs.stream.unique()).index("MIXED5"))
+        r = runs[runs.stream == stream]
+        agg = r.groupby("policy").agg(net=("net_per_day", "mean"), net_sd=("net_per_day", "std"), thr=("throughput", "mean"),
+                                      wait=("wait_mean_days", "mean"), full=("full_ratio", "mean"),
+                                      over=("over_rate", "mean"), n=("rep", "count")).reindex([p for p in POL if p in r.policy.unique()])
+        agg["ci"] = 1.96 * agg.net_sd / np.sqrt(agg.n)
+        cols = [viz.POLICY_COLORS.get(p, viz.BASELINE_GRAY) for p in agg.index]
+        fig = go.Figure(go.Bar(x=[POL[p] for p in agg.index], y=agg.net, marker_color=cols,
+                               error_y=dict(type="data", array=agg.ci), text=agg.net.round(0), textposition="outside"))
+        st.plotly_chart(layout(fig, f"{year}년 하루 순이익 (USD, 30회 평균 ± 95% CI)"), width="stretch")
+        show = agg[["thr", "wait", "full", "over"]].rename(columns={"thr": "하루 처리(개)", "wait": "평균 체류(일)",
+                                                                   "full": "정밀검사 비율", "over": "과대 판정률"})
+        show.index = [POL[p] for p in show.index]
+        st.dataframe(show.style.format("{:.2f}"), width="stretch")
+        st.caption("과대 판정률이 5%를 넘는 정책은 법 기준(높은 등급 사용 금지, F05)을 어긴다 (결정 #34).")
+
+# ---------------- ③ sensitivity
+with tab3:
+    sens = read("sens_grid.csv")
+    if sens is None:
+        st.info("민감도 결과(sens_grid.csv)가 아직 없다.")
+    else:
+        piv = sens.pivot(index="y", columns="x", values="gain_per_day")
+        fig = go.Figure(go.Heatmap(z=piv.values, x=piv.columns, y=piv.index, colorscale=[[0, viz.DIVERGING[0]],
+                                   [0.5, viz.DIVERGING[3]], [1, viz.DIVERGING[-1]]], zmid=0,
+                                   colorbar=dict(title="P3 − P0<br>USD/일")))
+        fig.update_xaxes(title=sens.x_name.iloc[0]); fig.update_yaxes(title=sens.y_name.iloc[0])
+        st.plotly_chart(layout(fig, "어떤 비용 조건에서 제안 정책이 현행보다 나은가", 460), width="stretch")
+
+# ---------------- ④ volume & equipment
+with tab4:
+    cap = read("exp3_capacity_by_year.csv")
+    if cap is not None:
+        fig = go.Figure()
+        fig.add_bar(x=cap.year, y=cap.rate, name="하루 유입(개)", marker_color=viz.SEQ_BLUE[2])
+        fig.add_scatter(x=cap.year, y=cap.chambers_p0, name="필요 체임버: 현행", line=dict(color=viz.BASELINE_GRAY, width=3, shape="hv"))
+        fig.add_scatter(x=cap.year, y=cap.chambers_select95, name="필요 체임버: 골라서 검사(가치 95%)", line=dict(color=viz.SEQ_BLUE[4], width=3, shape="hv"))
+        st.plotly_chart(layout(fig, "수도권 공공 물량과 필요 체임버 수 (가동률 85% 이하)", 420), width="stretch")
+        st.dataframe(cap.rename(columns={"year": "연도", "rate": "하루 유입", "chambers_p0": "현행 체임버", "chambers_select95": "골라서 검사 체임버", "share_k2": "2대로 확보하는 검사 가치",
+                                         "shadow_k2": "체임버 1시간 가치(2대)", "marginal_value_3rd": "3번째 체임버 연가치"}).round(2),
+                     hide_index=True, width="stretch")
+    plan = read("exp3b_invest_plan.csv")
+    if plan is not None:
+        st.subheader("체임버는 언제 사나 (장비값 3.02억 원 기준, 결정 #38)")
+        st.dataframe(plan.rename(columns={"price": "가격", "price_krw": "가격(원)", "life": "사용", "years": "사용 연수",
+                                          "annual_cost_usd": "1년치 비용 USD", "buy_3th": "3번째 구매", "buy_4th": "4번째 구매",
+                                          "buy_5th": "5번째 구매", "buy_6th": "6번째 구매"}),
+                     hide_index=True, width="stretch")
+        st.caption("1대를 더 놓아 늘어나는 1년 검사 가치가 장비 1년치 비용을 처음 넘는 해에 산다. 빈칸 = 2033년까지 사지 않음.")
+
+# ---------------- ⑤ digital twin (experiment 4)
+TW_LBL = {"UB": "상한(정답을 안다면)", "P4": "P4 제안", "P1": "P1 빠른 검사만", "P0X": "현행 + 체임버 증설",
+          "P0": "현행 규칙 P0", "P0R": "실제 관행: 전수 정밀검사"}
+TW_COL = {"UB": viz.BASELINE_GRAY, "P4": viz.POLICY_COLORS["P4"], "P1": viz.POLICY_COLORS["P1"], "P0X": viz.BASELINE_GRAY,
+          "P0": viz.BASELINE_GRAY, "P0R": viz.TEXT_SECONDARY}
+TW_DASH = {"UB": "dash", "P4": "solid", "P1": "solid", "P0X": "dashdot", "P0": "solid", "P0R": "dot"}
+with tab5:
+    dp = read("exp4_doe_points.csv")
+    if dp is not None:
+        n_pt = len(dp)
+        win = int(((dp.gain - dp.gain_ci) > 0).sum())
+        thr = dp.loc[dp.over4 > 0.05, "miscal"].min() if (dp.over4 > 0.05).any() else dp.miscal.max()
+        safe = dp.miscal < thr
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("조건 10가지를 흔든 대규모 실험", f"{n_pt * 6 * 30:,}회")
+        k2.metric("제안이 이긴 조건", f"{win}/{n_pt}", f"{win / n_pt:.0%}")
+        k3.metric(f"법 기준 통과 (과신 {thr:.1f}배 미만)", f"{int((safe & (dp.over4 <= 0.05)).sum())}/{int(safe.sum())}")
+        k4.metric("하루 이득 중앙값 (제안 − 현행)", f"${dp.gain.median():,.0f}")
+    pool_name = st.radio("배터리 분포", ["연구 데이터(PulseBat)", "한국형 (국내 공고 50개)"], horizontal=True)
+    name = "main" if pool_name.startswith("연구") else "korea"
+    yr = read(f"exp4_{name}_years.csv")
+    if yr is None:
+        st.info("실험 4 결과 파일이 아직 없다.")
+    else:
+        metric = st.selectbox("지표", {"net_per_day": "하루 순이익 (USD)", "refused": "외부 위탁 (개/년)",
+                                       "days_to_label": "판정까지 평균 (일)", "storage_mean": "평균 보관량 (개)"}.items(),
+                              format_func=lambda x: x[1])
+        piv = yr.pivot_table(index="year", columns="policy_label", values=metric[0], aggfunc="mean")
+        fig = go.Figure()
+        for p_ in ["UB", "P4", "P1", "P0X", "P0", "P0R"]:
+            if p_ in piv:
+                fig.add_scatter(x=piv.index, y=piv[p_], name=TW_LBL[p_], mode="lines+markers",
+                                line=dict(color=TW_COL[p_], dash=TW_DASH[p_], width=4 if p_ == "P4" else 2.5))
+        st.plotly_chart(layout(fig, f"수도권 공공 거점 디지털 트윈: {metric[1]} (30회 평균)", 420), width="stretch")
+        tot = read(f"exp4_{name}.csv")
+        g = tot.groupby("policy_label").agg(net=("net_per_day", "mean"), over=("over_rate", "mean"), d=("days_to_label", "mean"),
+                                            refused=("refused", "mean"), arrivals=("arrivals", "mean"))
+        g["위탁 비율"] = g.refused / g.arrivals
+        g = g.reindex([p_ for p_ in TW_LBL if p_ in g.index]).rename(index=TW_LBL)
+        st.dataframe(g[["net", "over", "d", "위탁 비율"]].rename(columns={"net": "7년 평균 하루 순이익", "over": "과대 판정률",
+                     "d": "판정까지(일)"}).style.format("{:,.3f}"), width="stretch")
+    c1, c2 = st.columns(2)
+    pk = read("exp4_p0k.csv")
+    if pk is not None:
+        g = pk.groupby(["policy_label", "k"]).net_per_day.mean().unstack(0)
+        fig = go.Figure()
+        for p_ in ["P4", "P0", "P0R"]:
+            fig.add_scatter(x=g.index, y=g[p_], name=TW_LBL[p_], mode="lines+markers",
+                            line=dict(color=TW_COL[p_], dash=TW_DASH[p_], width=3))
+        fig.update_xaxes(title="체임버 수 (대)")
+        c1.plotly_chart(layout(fig, "현행은 몇 대가 있어야 제안(2대)을 따라잡나", 380), width="stretch")
+    er = read("exp4_error.csv")
+    if er is not None:
+        m = er[er.kind == "miscal"].groupby(["policy_label", "mult"]).over_rate.mean().unstack(0)
+        fig = go.Figure()
+        for p_ in ["P4", "P1", "P0"]:
+            fig.add_scatter(x=m.index, y=m[p_] * 100, name=TW_LBL[p_], mode="lines+markers",
+                            line=dict(color=TW_COL[p_], dash=TW_DASH[p_], width=3))
+        fig.add_hline(y=5, line_dash="dash", line_color=viz.GRADE_COLORS["RC"], annotation_text="법 기준 5%")
+        fig.update_xaxes(title="모델이 과신하는 정도 (배)"); fig.update_yaxes(title="과대 판정률 (%)")
+        c2.plotly_chart(layout(fig, "예측 오차를 과신할 때 어디서 법 기준이 깨지나", 380), width="stretch")
+    st.caption("결정 #39 · 결과 장부 R-601~R-610 · 현실 요소: 교대 근무, 트럭 입고, 월 1회 매각, 보관 한도, 고장, 새 차종")
