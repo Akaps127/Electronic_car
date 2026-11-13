@@ -385,3 +385,26 @@
 11-10 05:15:26 [doe] 34200/36000 runs, 157.1 min, eta 8.3 min
 11-10 05:23:31 [doe] 36000/36000 runs, 165.2 min, eta 0.0 min
 11-10 05:23:34 === stage doe done
+11-12 19:03:54 === stage vv start
+11-12 19:03:57 [vv] 22/448 runs, 0.1 min, eta 1.0 min
+11-12 19:03:58 [vv] 44/448 runs, 0.1 min, eta 0.6 min
+11-12 19:03:58 [vv] 66/448 runs, 0.1 min, eta 0.4 min
+11-12 19:03:59 [vv] 88/448 runs, 0.1 min, eta 0.3 min
+11-12 19:03:59 [vv] 110/448 runs, 0.1 min, eta 0.3 min
+11-12 19:04:00 [vv] 132/448 runs, 0.1 min, eta 0.2 min
+11-12 19:04:00 [vv] 154/448 runs, 0.1 min, eta 0.2 min
+11-12 19:04:01 [vv] 176/448 runs, 0.1 min, eta 0.2 min
+11-12 19:04:02 [vv] 198/448 runs, 0.1 min, eta 0.2 min
+11-12 19:04:02 [vv] 220/448 runs, 0.1 min, eta 0.1 min
+11-12 19:04:03 [vv] 242/448 runs, 0.1 min, eta 0.1 min
+11-12 19:04:03 [vv] 264/448 runs, 0.2 min, eta 0.1 min
+11-12 19:04:04 [vv] 286/448 runs, 0.2 min, eta 0.1 min
+11-12 19:04:05 [vv] 308/448 runs, 0.2 min, eta 0.1 min
+11-12 19:04:06 [vv] 330/448 runs, 0.2 min, eta 0.1 min
+11-12 19:04:07 [vv] 352/448 runs, 0.2 min, eta 0.1 min
+11-12 19:04:08 [vv] 374/448 runs, 0.2 min, eta 0.0 min
+11-12 19:04:09 [vv] 396/448 runs, 0.2 min, eta 0.0 min
+11-12 19:04:10 [vv] 418/448 runs, 0.3 min, eta 0.0 min
+11-12 19:04:14 [vv] 440/448 runs, 0.3 min, eta 0.0 min
+11-12 19:04:18 [vv] 448/448 runs, 0.4 min, eta 0.0 min
+11-12 19:04:18 === stage vv done

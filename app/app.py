@@ -38,7 +38,7 @@ def read(name):
 
 st.title("사용후 전기차 배터리 검사·분해·경로 판정 지원")
 st.caption("동국대 산업시스템공학 종합설계 · 모든 숫자의 출처는 보고서와 결과 장부(R-ID)에 있다")
-tab1, tab2, tab3, tab4, tab5 = st.tabs(["① 배터리 판정", "② 센터 운영 비교", "③ 민감도·손익분기", "④ 연도별 물량·설비", "⑤ 디지털 트윈 2027~2033"])
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(["① 배터리 판정", "② 센터 운영 비교", "③ 민감도·손익분기", "④ 연도별 물량·설비", "⑤ 디지털 트윈 2027~2033", "⑥ 전국 네트워크"])
 
 # ---------------- ① single battery
 with tab1:
@@ -206,3 +206,63 @@ with tab5:
         fig.update_xaxes(title="모델이 과신하는 정도 (배)"); fig.update_yaxes(title="과대 판정률 (%)")
         c2.plotly_chart(layout(fig, "예측 오차를 과신할 때 어디서 법 기준이 깨지나", 380), width="stretch")
     st.caption("결정 #39 · 결과 장부 R-601~R-610 · 현실 요소: 교대 근무, 트럭 입고, 월 1회 매각, 보관 한도, 고장, 새 차종")
+
+# ---------------------------------------------------------------- ⑥ national two-tier network (Phase 2)
+NET_LBL = {"cur_P0R": "실제 관행 (전수 정밀)", "cur_P0": "현행 규칙 P0", "cur_P4": "+ 판정 규칙 P4", "cur_P4R2": "+ 라우팅 R2",
+           "des_P0": "C1 설비만 (P0)", "des_P4": "C1 설비 + P4", "des_P4R2": "C1 설비 + P4 + R2", "des_UB": "상한"}
+CEN_KO = {"KECO_SH": "수도권(시흥)", "KECO_HS": "충청권(홍성)", "KECO_JE": "호남권(정읍)", "KECO_DS": "영남권(달서)",
+          "POHANG": "포항 자동평가"}
+with tab6:
+    from battery_triage.m10_network import network as net
+    t7 = read("exp7_main.csv")
+    cen = read("exp5_centers.csv")
+    if t7 is None or cen is None:
+        st.info("실험 5·7 결과 파일이 아직 없다.")
+    else:
+        t7["variant"] = t7.variant.fillna("")
+        case = st.radio("전국 수요 시나리오", ["low", "base", "high"], index=1, horizontal=True,
+                        format_func=lambda c: {"low": "저 (2030 8만)", "base": "기본 (10.8만)", "high": "고 (17만)"}[c])
+        b = t7[(t7.case == case) & (t7.variant == "")]
+        m = b.groupby("config").net_term_after_equip.mean()
+        k1, k2, k3, k4 = st.columns(4)
+        if "cur_P0" in m and "cur_P4R2" in m:
+            k1.metric("현행 (7년 평균 하루 순이익)", f"${m['cur_P0']:,.0f}")
+            k2.metric("같은 설비 + P4 + R2", f"${m['cur_P4R2']:,.0f}", f"{m['cur_P4R2'] - m['cur_P0']:+,.0f}")
+            best = "des_P4" if "des_P4" in m else "des_P4R2"
+            k3.metric("C1 설비 추가의 몫 (설비비 차감)", f"{m[best] - m['cur_P4R2']:+,.0f} USD/일")
+            dl = b.groupby("config").days_to_label.mean()
+            k4.metric("판정까지", f"{dl['cur_P4R2']:.1f}일", f"현행 {dl['cur_P0']:.1f}일", delta_color="off")
+        y = st.slider("연도", 2027, 2033, 2030)
+        c = cen[(cen.case == case) & (cen.year == y)].set_index("center")
+        pts, cs = net.sido_points(), net.center_table()
+        dem = net.sido_demand(y, case) * (1 - net.DIRECT_RECYCLE)
+        fig = go.Figure()
+        for s_, r in pts.iterrows():
+            j = next((cid for cid, row in c.iterrows() if s_ in str(row.sido).split(", ")), None)
+            if j is not None:
+                fig.add_scattergeo(lon=[r.lon, cs.loc[j, "lon"]], lat=[r.lat, cs.loc[j, "lat"]], mode="lines",
+                                   line=dict(width=1 + dem[s_] / 5000, color=viz.SEQ_BLUE[2]), showlegend=False, hoverinfo="skip")
+        fig.add_scattergeo(lon=pts.lon, lat=pts.lat, mode="markers", marker=dict(size=4 + dem / 1200, color=viz.SEQ_BLUE[4]),
+                           text=[f"{s_}: {dem[s_]:,.0f}개/년" for s_ in pts.index], hoverinfo="text", name="시도 배출")
+        fig.add_scattergeo(lon=cs.loc[c.index, "lon"], lat=cs.loc[c.index, "lat"], mode="markers+text",
+                           marker=dict(size=16, symbol="square", color=viz.POLICY_COLORS["P4"], line=dict(width=1, color="#0b0b0b")),
+                           text=[CEN_KO[i] for i in c.index], textposition="top center", name="평가 센터",
+                           hovertext=[f"{CEN_KO[i]}: 팩 채널 {int(r.pack_ch)} · 모듈 랙 {int(r.racks)} · 작업자 {int(r.workers)}"
+                                      for i, r in c.iterrows()], hoverinfo="text")
+        fig.update_geos(lonaxis_range=[125.0, 130.5], lataxis_range=[33.0, 38.7], showcountries=False, showland=True,
+                        landcolor="#f0efec", showocean=True, oceancolor="#fcfcfb", resolution=50, showcoastlines=True,
+                        coastlinecolor="#c9c8c4")
+        a, bcol = st.columns([1.1, 1])
+        a.plotly_chart(layout(fig, f"C1 설계 {y}: 시도 → 센터 배정과 설비", 520), width="stretch")
+        tab = c[["pack_ch", "racks", "workers", "packs_per_year", "lam_F", "lam_M"]].rename(
+            index=CEN_KO, columns={"pack_ch": "팩 채널", "racks": "모듈 랙", "workers": "분해 작업자", "packs_per_year": "연 배정 물량",
+                                   "lam_F": "팩 검사 1회 가격", "lam_M": "모듈 검사 1회 가격"})
+        bcol.markdown("**센터별 설비와 그림자 가격** (C1, 시나리오 50개 평균, USD)")
+        bcol.dataframe(tab.style.format("{:,.0f}"), width="stretch")
+        order = [k for k in NET_LBL if k in m.index]
+        fig2 = go.Figure(go.Bar(y=[NET_LBL[k] for k in order], x=[m[k] for k in order], orientation="h",
+                                marker_color=[viz.POLICY_COLORS["P4"] if "P4" in k else viz.BASELINE_GRAY for k in order],
+                                text=[f"${m[k] / 1e3:,.0f}k" for k in order], textposition="outside"))
+        fig2.update_yaxes(autorange="reversed")
+        bcol.plotly_chart(layout(fig2, "전국 7년 하루 순이익 (30회 평균, 추가 설비비 차감)", 380), width="stretch")
+    st.caption("결정 #40~#51 · 결과 장부 R-701~R-709 · 현행 설비 = 실측이 가리키는 가동 설비(수도권 2·포항 75) · 지도는 시군구청 좌표 근사")

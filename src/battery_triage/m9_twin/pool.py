@@ -17,7 +17,8 @@ import numpy as np
 import pandas as pd
 
 from battery_triage.m3_inflow.inflow import PackFactory, PackParams
-from battery_triage.m4_voi.voi import Economics, Posterior, decide_now, voi, value_matrix
+from battery_triage.m4_voi.voi import Economics, Posterior, decide_now, voi, value_matrix, sample_mean_from_quantiles
+from battery_triage.m5_disassembly_milp.milp import unit_value
 
 CHEM = {"LFP_35Ah": "LFP", "LMO_10Ah": "LMO", "LMO_25Ah": "LMO", "LMO_26Ah": "LMO",
         "NMC_21Ah": "NMC", "NMC_2.1Ah": "NMC"}
@@ -36,6 +37,20 @@ def _p2(eco: Economics, chem: str, post: Posterior, rng) -> tuple[bool, int]:
     lo, hi = np.quantile(s, [0.05, 0.95])
     straddle = any(lo < th < hi for th in (eco.theta_ru, eco.theta_rm))
     return bool(straddle), _label(eco, chem, float(np.median(s)))
+
+
+def _module_expect(e: Economics, chem: str, q: np.ndarray, has_bms: bool, bms: float, r, K: int,
+                   sigma_mod: float, n_modules: int = 24) -> float:
+    """Expected value of selling every module at its own best route after disassembly + module test (Phase 2, #44).
+    Uses the same prior as Posterior (pack mean from quantiles + module deviations), reweighted by the BMS reading."""
+    mu = sample_mean_from_quantiles(q, r.random(K))
+    mods = np.clip(mu[:, None] + r.normal(0, sigma_mod, (K, n_modules)), 0.0, 1.05)
+    w = np.full(K, 1.0 / K)
+    if has_bms:
+        lw = -0.5 * ((bms - mods.min(axis=1)) / e.sigma_bms) ** 2
+        w = np.exp(lw - lw.max()); w /= w.sum()
+    vm = unit_value(e, chem, mods, np.full_like(mods, e.kwh / n_modules)).sum(axis=1)
+    return float(w @ vm)
 
 
 def _kde_weights(x: np.ndarray, target: np.ndarray) -> np.ndarray:
@@ -80,7 +95,7 @@ def build_pool(preds: pd.DataFrame, datasets: list[str] | None = None, n: int = 
         p["has_bms"] = bool(h)
     cols = {k: [] for k in ["ds", "chem", "soh", "kwh", "has_bms", "grade", "route_exact", "route_bmspt",
                             "g_full0", "g_bms0", "route0", "g_full1", "route1", "route_p1", "p2_full", "p2_route",
-                            "v0", "v1", "v2", "v_best"]}
+                            "v0", "v1", "v2", "v_best", "u_now", "g_mod", "v_mod"]}
     for i, p in enumerate(packs):
         r = np.random.default_rng([seed, 13, i])
         chem = CHEM[p["dataset"]]
@@ -94,6 +109,7 @@ def build_pool(preds: pd.DataFrame, datasets: list[str] | None = None, n: int = 
         route0, _ = decide_now(e, chem, post0, beta)
         V = value_matrix(e, chem, np.array([s]))[:, 0]
         grade = int(e.grade(np.array([s]))[0])
+        post_now = post0
         if p["has_bms"]:
             post1 = Posterior.__new__(Posterior)
             post1.s, post1.w = post0.s, post0.w.copy()
@@ -103,15 +119,20 @@ def build_pool(preds: pd.DataFrame, datasets: list[str] | None = None, n: int = 
             p2f, p2r = _p2(e, chem, post1, r)
             rp1 = _label(e, chem, p["bms"])
             gf1, gb0 = g1["full"], g0["bms"]
+            post_now = post1
         else:
             route1, gf1, gb0 = route0, g0["full"], 0.0
             p2f, p2r = _p2(e, chem, post0, r)
             rp1 = _label(e, chem, float(np.median(post0.s)))
+        _, u_now = decide_now(e, chem, post_now, beta)          # expected value of labelling after tier-1 info
+        e_mod = _module_expect(e, chem, q, bool(p["has_bms"]), float(p["bms"]), r, K, sigma_mod)
+        v_mod = float(unit_value(e, chem, np.asarray(p["modules"]), np.full(len(p["modules"]), kwh / len(p["modules"]))).sum())
         for k, v in dict(ds=p["dataset"], chem=chem, soh=s, kwh=kwh, has_bms=p["has_bms"], grade=grade,
                          route_exact=_label(e, chem, s), route_bmspt=_label(e, chem, p["bms"]),
                          g_full0=g0["full"], g_bms0=gb0, route0=route0, g_full1=gf1, route1=route1,
                          route_p1=rp1, p2_full=p2f, p2_route=p2r, v0=V[0], v1=V[1], v2=V[2],
-                         v_best=float(V[_label(e, chem, s)])).items():
+                         v_best=float(V[_label(e, chem, s)]), u_now=u_now, g_mod=e_mod - u_now,
+                         v_mod=v_mod).items():
             cols[k].append(v)
     out = {k: np.array(v) for k, v in cols.items()}
     out["eco"] = dict(c_full=eco.c_full, c_bms=eco.c_bms, c_quick=eco.c_quick)

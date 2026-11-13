@@ -53,3 +53,12 @@ twin:                       # 결정 #39, 실험 4 (디지털 트윈)
   init_uneval_share: 0.80   # INIT_UNEVAL: 2025.8 미평가 80% (F13)
   n_cold: 40                # N_COLD_START (결정 #31)
   reps: 30                  # 결정 #24
+network:                    # 결정 #40~#49 (Phase 2), m10_network / m11_schedule 기본값과 같아야 함
+  demand_2030: {low: 80000, base: 107500, high: 170000}   # DEMAND_NATIONAL_2030
+  road_detour: 1.3          # ROAD_DETOUR (1.2~1.4)
+  transport_krw_per_pack_km: 95   # TRANSPORT_COST (56~134, DOE 30~300)
+  direct_recycle_share: 0.32      # DIRECT_RECYCLE_SHARE (0.20~0.44)
+  pohang_per_day: 150       # POHANG_CAP
+  module_test_h: 8          # MODULE_TEST_TIME (4~8)
+  cost_module_path_usd: 48.9      # COST_MODULE_PATH
+  sched_horizon_days: 7     # SCHED_HORIZON (3·7·14)
