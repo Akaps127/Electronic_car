@@ -31,7 +31,7 @@ Python 3.13 + uv (가상환경: `UV_PROJECT_ENVIRONMENT=%LOCALAPPDATA%\venvs\bat
 - `STATUS.md` 현황판
 - `docs/` 01 명세, 02 결정, 03 파라미터 원칙, 04 일정·관문, 05 방법론 출처, 06 사실 장부, 07 정리 기조, 08 결함 기록, `report/` 살아 있는 보고서, `archive/` 보관본
 - `data/raw/` 원본(읽기 전용), `data/external/` 외부 통계, `data/params/` 파라미터표, `data/derived/` 가공 결과
-- `src/battery_triage/m1_…m9_` 모듈 (m9 = 디지털 트윈), `viz.py` 그림 스타일, `app/` Streamlit, `tests/`, `scripts/`(`build_report.py` 등)
+- `src/battery_triage/m1_…m11_` 모듈 (m9 = 디지털 트윈, m10 = 전국 네트워크, m11 = 센터 스케줄링), `viz.py` 그림 스타일, `app/` Streamlit, `tests/`, `scripts/`(`build_report.py` 등)
 - `reports/` `ledger.csv` 결과 장부, `figures/` 그림, `runs/` 실행 결과(git 제외), `site/` 보고서 HTML
 - `tasks/` 단계별 작업 지시서
 

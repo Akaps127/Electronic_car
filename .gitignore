@@ -6,5 +6,8 @@ data/manual_download/*
 !data/manual_download/.gitkeep
 reports/runs/
 .ipynb_checkpoints/
-reports/site/
+# reports/site/ is shared so teammates can open the report
 .pytest_cache/
+
+# experiment 8 per-point pools: rebuilt by scripts/exp8_network_doe.py (about 5 min)
+data/derived/twin_pools/ndoe_*.npz

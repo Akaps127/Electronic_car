@@ -38,3 +38,14 @@
 | Law & Kelton, *Simulation Modeling and Analysis* | M7, 결정 #24 | 반복 수 결정(상대정밀도), 공통 난수, 출력 분석 |
 | 관리도 상수 d₂ (Montgomery, *Introduction to Statistical Quality Control*) | 결정 #4 | 범위 → 표준편차 환산 |
 | 팜-힌친 정리 (확률과정 교재) | 결정 #12 | 독립 흐름의 합 → 포아송 |
+
+## Phase 2 추가 (2026-11-10~13, 전국 네트워크)
+| 문헌 | 쓰는 곳 | 가져온 것 |
+|---|---|---|
+| Li 외 2019, *Mathematical Biosciences and Engineering* 16(4) | M11 | 품질 불확실 재제조 작업장 스케줄링 |
+| Einspieler 2020, TU Wien | M11 | 확률적 품질검사가 있는 유연 작업장 스케줄링(FJSP), 확정·강건·확률 MILP |
+| EJOR 303(3) 2022 | M10 | 불확실한 재생 시간 아래 분해 로트사이징, 2단계 확률 MILP + 롤링 |
+| Machines 2025 리뷰 (재제조 스케줄링 190편) | 4장 | 분야 위치 |
+| Naor 1969, *Econometrica* 37(1) "The Regulation of Queue Size by Levying Tolls" | 실험 6, 결론 10 | 각자 최선의 줄을 고르면 줄이 사회적 최적보다 길어진다 → 통행료로 바로잡음. C1 그림자 가격 = 통행료 |
+| Kleywegt, Shapiro & Homem-de-Mello 2002, *SIAM J. Optimization* (SAA) | M10 | 표본 평균 근사, 표본 밖 평가로 해 품질 확인 |
+| 전정배 외 2017, 농촌계획 23(2) (F80) | M10 | 한국 도로 우회계수 1.36 |
