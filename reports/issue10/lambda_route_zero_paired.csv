@@ -1,0 +1,6 @@
+metric,comparison,mean,ci95_low,ci95_high,zero_route_lambda_higher,paired_reps
+net_terminal_after_equip,"routing lambda 0, inspection lambda C1 minus both C1",3972.5892455137996,3944.001899603819,4001.1765914237803,30,30
+days_to_label,"routing lambda 0, inspection lambda C1 minus both C1",0.15561246524653152,0.15201232888044805,0.159212601612615,30,30
+transport_per_pack,"routing lambda 0, inspection lambda C1 minus both C1",-2.588426367327682,-2.595215302722121,-2.581637431933243,0,30
+unlabelled_end,"routing lambda 0, inspection lambda C1 minus both C1",81.2,74.85217141717406,87.54782858282594,30,30
+arrivals,"routing lambda 0, inspection lambda C1 minus both C1",0.0,0.0,0.0,0,30

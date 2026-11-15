@@ -1,0 +1,7 @@
+dataset,chemistry,rows_soc_measurements,battery_ids,physical_groups,unique_soc_levels,groups_in_low_soc_band,groups_in_high_soc_band,groups_in_both_soc_bands,min_rows_per_group,max_rows_per_group,multi_battery_physical_groups
+LFP_35Ah,LFP,560,56,56,10,56,56,56,10,10,0
+LMO_10Ah,LMO,950,95,95,10,95,95,95,10,10,0
+LMO_25Ah,LMO,948,96,96,10,96,96,96,5,10,0
+LMO_26Ah,LMO,980,98,98,10,98,98,98,10,10,0
+NMC_2.1Ah,NMC,670,67,12,10,12,12,12,50,60,12
+NMC_21Ah,NMC,520,52,52,10,52,52,52,10,10,0

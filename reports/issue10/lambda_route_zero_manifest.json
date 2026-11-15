@@ -1,0 +1,19 @@
+{
+  "year": 2033,
+  "days": 365,
+  "seed": 811,
+  "reps": 30,
+  "baseline": "reports/issue11_r2/stress_replications.csv family C, year=2033, base, R2, year_price",
+  "baseline_lambda": "C1 \u03bb used both by R2 routing and P4 inspection",
+  "candidate_lambda": "route_lam=0 in R2 routing only; cfg.lam retains 2033 C1 \u03bb for P4 inspection",
+  "equipment": "C1 base plan, 2033 fixed",
+  "storage": "unlimited",
+  "git_head": "60e5779895f5a79d192625cff17a7bbcbffaf659",
+  "sha256": {
+    "scripts/issue10_lambda_route_ablation.py": "4d523ff926fa7f8e7662c2004c9f672db5d3fd3bd9cd64e779d14bafcb23d58a",
+    "src/battery_triage/m9_twin/network_twin.py": "bdd1879c3c37a7a7d8c19f708bbb62cfcb0dbe5e407e8aa7879aa65869507191",
+    "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+    "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3",
+    "reports/issue11_r2/stress_replications.csv": "07a437e29d3e90fbd2aaded3d768ab38bcbb28ee180200eb7e05b2da2e4e6390"
+  }
+}

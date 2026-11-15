@@ -477,7 +477,8 @@ def summarize(tw: NetTwin) -> tuple[dict, list[dict]]:
         hold = h * (np.clip(np.minimum(tv, b) - np.maximum(ta, a), 0, None).sum()
                     + (np.clip(b - np.maximum(ua, a), 0, None).sum() if len(ua) else 0.0))
         rf = (ref[:, 0] >= a) & (ref[:, 0] < b) if len(ref) else np.array([], bool)
-        trans_y = trn[arr].sum() + (utr[uarr].sum() if len(ua) else 0.0)
+        trans_y = (trn[arr].sum() + (utr[uarr].sum() if len(ua) else 0.0)
+                   + (ref[rf, 2].sum() if len(ref) else 0.0))
         net_y = val[lab].sum() - cost[lab].sum() - hold - trans_y + (ref[rf, 1].sum() if len(ref) else 0.0)
         n_arr = int(arr.sum() + (uarr.sum() if len(ua) else 0) + (rf.sum() if len(ref) else 0))
         wl = np.where(tl < T, tl, T)[arr] - ta[arr]
@@ -498,13 +499,15 @@ def summarize(tw: NetTwin) -> tuple[dict, list[dict]]:
                          storage_mean=float(np.mean([sum(x[1:]) for x in dd])) if dd else float("nan"),
                          storage_max=int(max(sum(x[1:]) for x in dd)) if dd else 0,
                          unlabelled_end=int(sum(1 for u in U if u[1] < b))))
+    delays = [r["days_to_label"] for r in rows if math.isfinite(r["days_to_label"])]
+    mean_delay = float(np.mean(delays)) if delays else float("nan")
     tot = dict(policy=cfg.policy, routing=cfg.routing, rep=tw.rep,
                net_per_day=float(sum(r["net"] for r in rows) / cfg.days),
                # conservative end value (decision #50): packs still waiting at the end are credited with their
                # label-now value (tier-1 information), so a policy that leaves a backlog is not charged its full value
                terminal_per_day=float(sum(float(tw.P[f"v{int(tw.P['route1'][u[4]])}"][u[4]]) for u in U) / cfg.days),
                arrivals=int(sum(r["arrivals"] for r in rows)), refused=len(tw.refused), unlabelled_end=len(U),
-               days_to_label=float(np.nanmean([r["days_to_label"] for r in rows])),
+               days_to_label=mean_delay,
                over_rate=float(over[how != "UB"].mean()) if len(R) else float("nan"),
                storage_end=int(sum(c.occ for c in tw.C)),
                solve_max=max(tw.solve_sec) if tw.solve_sec else 0.0,

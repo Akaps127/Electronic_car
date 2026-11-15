@@ -70,7 +70,8 @@ def _kde_weights(x: np.ndarray, target: np.ndarray) -> np.ndarray:
 def build_pool(preds: pd.DataFrame, datasets: list[str] | None = None, n: int = 4000, seed: int = 0,
                eco: Economics | None = None, p_bms: float = 0.414, sigma_mod: float = 0.023,
                widen: float = 1.0, miscal: float = 1.0, soh_target: np.ndarray | None = None,
-               kwh_choices: np.ndarray | None = None, K: int = 600, beta: float = 0.05) -> dict:
+               kwh_choices: np.ndarray | None = None, K: int = 600, beta: float = 0.05,
+               n_outer: int = 200, crn_seed: int | None = None) -> dict:
     eco = eco or Economics()
     datasets = datasets or FIELD5
     fac = PackFactory(preds, datasets, PackParams(p_bms=p_bms, sigma_mod=sigma_mod, sigma_bms=eco.sigma_bms))
@@ -104,8 +105,21 @@ def build_pool(preds: pd.DataFrame, datasets: list[str] | None = None, n: int = 
         q = np.asarray(p["q"], float)
         q = q[2] + (q - q[2]) * widen
         s = p["soh"]
-        post0 = Posterior(q, r, K=K, sigma_mod=sigma_mod)
-        g0 = voi(e, chem, post0, r, beta=beta)
+        common_u = common_module_z = None
+        outer_u0 = outer_z0 = outer_u1 = outer_z1 = None
+        if crn_seed is not None:
+            prior_rng = np.random.default_rng([crn_seed, 16, i])
+            common_u = prior_rng.random(K)
+            common_module_z = prior_rng.standard_normal((K, fac.p.n_modules))
+            bms_outer_rng = np.random.default_rng([crn_seed, 17, i])
+            outer_u0 = bms_outer_rng.random(n_outer)
+            outer_z0 = bms_outer_rng.standard_normal(n_outer)
+            outer_u1 = bms_outer_rng.random(n_outer)
+            outer_z1 = bms_outer_rng.standard_normal(n_outer)
+        post0 = Posterior(q, r, K=K, sigma_mod=sigma_mod,
+                          common_u=common_u, common_module_z=common_module_z)
+        g0 = voi(e, chem, post0, r, n_outer=n_outer, beta=beta,
+                 common_outer_u=outer_u0, common_outer_z=outer_z0)
         route0, _ = decide_now(e, chem, post0, beta)
         V = value_matrix(e, chem, np.array([s]))[:, 0]
         grade = int(e.grade(np.array([s]))[0])
@@ -114,7 +128,8 @@ def build_pool(preds: pd.DataFrame, datasets: list[str] | None = None, n: int = 
             post1 = Posterior.__new__(Posterior)
             post1.s, post1.w = post0.s, post0.w.copy()
             post1.update_bms(p["bms"], e.sigma_bms)
-            g1 = voi(e, chem, post1, r, beta=beta)
+            g1 = voi(e, chem, post1, r, n_outer=n_outer, beta=beta,
+                     common_outer_u=outer_u1, common_outer_z=outer_z1)
             route1, _ = decide_now(e, chem, post1, beta)
             p2f, p2r = _p2(e, chem, post1, r)
             rp1 = _label(e, chem, p["bms"])
