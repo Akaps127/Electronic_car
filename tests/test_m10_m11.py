@@ -108,3 +108,46 @@ def test_milp_inflow_removes_hold_when_backlog_never_clears():
             np.ones(len(W)), np.zeros(len(W)), np.zeros(len(W)), Costs(), 0.0)
     assert len(plan_milp(*args).now) == 0
     assert len(plan_milp(*args, inflow=100.0).now) == n - 4
+
+
+def test_milp_sale_endpoint_cost_uses_each_choice_shipment_date():
+    # A result on Jan 1 at 17:00 ships on the next monthly batch. A's cost is
+    # exactly the twin's endpoint.
+    W = np.array([[9.0, 1.0], [17.0, 0.0], [33.0, 1.0], [41.0, 0.0], [57.0, 1.0]])
+    capF = np.full(len(W), 1.0)
+    zeros = np.zeros(len(W))
+    cost = Costs(hold_day=5.5)
+    base = plan_milp(np.array([100.0]), np.array([100.0]), np.array([-1000.0]), W, 0, 2,
+                     capF, zeros, zeros, cost, 9.0, hold=False)
+    sale = plan_milp(np.array([100.0]), np.array([100.0]), np.array([-1000.0]), W, 0, 2,
+                     capF, zeros, zeros, cost, 9.0, hold=False,
+                     ship_time_fn=lambda t: 24.0 * 31.0)
+    # The selected F path's old endpoint is its result at 17:00; A adds only
+    # the post-result interval through the shipment on Feb 1 (744 hours).
+    assert sale.obj == pytest.approx(base.obj - (5.5 / 24.0) * (24.0 * 31.0 - 17.0))
+
+
+def test_milp_lambda_tail_does_not_reprice_explicit_capacity_choices():
+    W = windows(5)
+    args = (np.array([100.0]), np.array([100.0]), np.array([-1000.0]), W, 0, 2,
+            np.ones(len(W)), np.zeros(len(W)), np.zeros(len(W)), Costs(), 9.0)
+    no_hold = plan_milp(*args, hold=False)
+    lambda_no_hold = plan_milp(*args, hold=False, lambda_tail=(1e6, 1e6))
+    assert lambda_no_hold.obj == pytest.approx(no_hold.obj)
+
+
+def test_calendar_horizon_counts_starts_by_elapsed_days():
+    from battery_triage.m9_twin.network_twin import horizon_window_count
+
+    # KECO: windows only Mon-Fri. A Friday 09:00 decision includes only Friday
+    # starts within three calendar days; the 3-day end boundary is exclusive.
+    kekco = np.array([9, 17, 81, 97, 105, 121, 129, 145, 153, 169,
+                       177, 193, 249, 265, 273, 289, 297, 313, 321, 337], dtype=float)
+    assert horizon_window_count(kekco, 0, 9.0, 3, True) == 2
+    assert horizon_window_count(kekco, 0, 9.0, 7, True) == 10
+    assert horizon_window_count(kekco, 0, 9.0, 14, True) == 20
+    # Automatic site has two windows every calendar day, including weekends.
+    auto = np.arange(9.0, 9.0 + 12.0 * 28, 12.0)
+    assert horizon_window_count(auto, 0, 9.0, 3, True) == 6
+    assert horizon_window_count(auto, 0, 9.0, 7, True) == 14
+    assert horizon_window_count(auto, 0, 9.0, 14, True) == 28

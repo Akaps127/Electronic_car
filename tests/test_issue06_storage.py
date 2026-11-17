@@ -28,6 +28,11 @@ def test_refused_pack_transport_is_deducted_from_network_net(pool):
         total, _ = summarize(tw)
 
     assert tw.refused
+    # Every overflow is evaluated externally before it enters internal queues;
+    # there is no corresponding internal result or second sale value.
+    assert not tw.rec and not tw.unlab
+    assert all(not c.wait and not c.qF and not c.qM for c in tw.C)
+    assert tw.n == 0
     refused_margin = sum(record[2] for record in tw.refused)
     refused_transport = sum(record[3] for record in tw.refused)
     first_tier_cost = sum(sum(costs.values()) for costs in tw.cost_by_year.values())
