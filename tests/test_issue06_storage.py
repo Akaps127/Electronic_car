@@ -30,9 +30,12 @@ def test_refused_pack_transport_is_deducted_from_network_net(pool):
     assert tw.refused
     refused_margin = sum(record[2] for record in tw.refused)
     refused_transport = sum(record[3] for record in tw.refused)
+    first_tier_cost = sum(sum(costs.values()) for costs in tw.cost_by_year.values())
+    assert all(not key.startswith("inspection_")
+               for costs in tw.cost_by_year.values() for key in costs)
     assert refused_transport > 0
     assert np.isnan(total["days_to_label"])
     assert not any("Mean of empty slice" in str(w.message) for w in caught)
     assert total["net_per_day"] == pytest.approx(
-        (refused_margin - refused_transport) / 45
+        (refused_margin - refused_transport - first_tier_cost) / 45
     )

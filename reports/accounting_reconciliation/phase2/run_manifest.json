@@ -1,0 +1,105 @@
+{
+  "phase": "accounting reconciliation phase 2",
+  "generated_utc": "2026-11-17T02:22:46.950351+00:00",
+  "baseline_head": "e9f995eb26a1e1a378604e32b523aadc9328541a",
+  "new_files_root": "reports/accounting_reconciliation/phase2/",
+  "official_ledger_or_reports_modified": false,
+  "experiments": {
+    "issue09": {
+      "seed": 71,
+      "reps": 30,
+      "period": "2027-2033",
+      "accounting": "corrected NetTwin event time"
+    },
+    "issue10": {
+      "seed": 71,
+      "reps": 30,
+      "period": "2027-2033",
+      "scenario": "P4, C1; S0 and S1; exact S1 R2 reused from 8-D where matched"
+    },
+    "issue14": {
+      "seed": 42,
+      "reps": 30,
+      "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033
+      ],
+      "observer_events": 7700556,
+      "service_start": "resource admission"
+    },
+    "issue04": {
+      "source": "existing raw Twin runs",
+      "method": "conservative end-pack fee bound",
+      "DOE_bound_points": 200
+    },
+    "issue06": {
+      "source": "existing 30-run data",
+      "method": "conservative fee bound"
+    },
+    "issue08": {
+      "source": "existing 200-point DOE x 5 reps",
+      "method": "conservative end-pack fee bound; lambda mismatch explicitly preserved"
+    },
+    "issue12": {
+      "source": "existing 10 paired national runs",
+      "method": "conservative fee bound"
+    },
+    "issue15": {
+      "source": "existing 5 reps per arm per condition",
+      "method": "conservative fee bound"
+    }
+  },
+  "fee_bound_usd_per_unlabelled_pack": 67.1,
+  "input_sha256": {
+    "scripts/accounting_reconcile_phase2_issue09.py": "adcd330b0e59fdf9d99c0f9d02e717393b63ec921534af7891a80e168e820ab5",
+    "scripts/accounting_reconcile_phase2_issue10.py": "f35dd0803811b808ec26fc316212e781faa1033a07353c7caafd3c1ba13a6e4c",
+    "scripts/accounting_reconcile_phase2_issue10_components.py": "9d3f54d76487c9fbb4dee10a565f5cb742357a8445617910e73b207724caa026",
+    "scripts/accounting_reconcile_phase2_issue14.py": "370c8df14365f7170eec21219459d0438528e2e0b1d14c2ed7390fdb5f2ce5bc",
+    "reports/issue06_storage/replications.csv": "28503d2e632fa65d4bb8d8e10a1f3bc294a20bcd4856a4b12353fc4ee3b8fb6c",
+    "reports/exp4_main.csv": "ccca4974a7ca2ff1c6f0e2c6c3f69c48fa58f79fd5b3b5af737ae46795bda210",
+    "reports/exp6_big_center.csv": "1a1d29f39df898a629169f510823b5b36b2675384e40c0a16fcf92fc5220c58f",
+    "reports/exp8_doe.csv": "c603732406a64a4202bd4d924825b2e8144ed2b6fad6aeedfda6c4ecf3da6f4f",
+    "reports/exp15_investment_comparison.csv": "be7f088b45a84b8efe51b2afd134f50990d7b0d275cff8138207836b815fe9d5",
+    "reports/issue08_p4_cost_lambda/issue08d_accounting/before_after_replications.csv": "f85e0296a6b47f224984be507746258ff0a2d6678a605e6bb4905972b4c66d82",
+    "reports/exp4_doe.csv": "243c36a74ccd2e6808ce08385b684ff7b7800c14ad5c1decdd5b1ab123cbc15f"
+  },
+  "outputs": [
+    "accounting_phase2_final.md",
+    "document_numbers_to_update_phase2.md",
+    "issue04_accounting_bounds.csv",
+    "issue08_doe_accounting_bounds.csv",
+    "issue08_doe_bounds_summary.csv",
+    "issue09_12_accounting_comparison.csv",
+    "issue09_factorial_corrected.csv",
+    "issue09_replay_manifest.json",
+    "issue09_replay_runs.csv",
+    "issue10_r2_r0_priority_validation.csv",
+    "issue10_replay_cost_events.csv",
+    "issue10_replay_manifest.json",
+    "issue10_replay_routed_flows.csv",
+    "issue10_replay_runs.csv",
+    "issue10_replay_yearly.csv",
+    "issue10_s1_accounting_component_comparison.csv",
+    "issue10_s1_component_reconciliation_check.csv",
+    "issue10_s1_r2_component_replay.csv",
+    "issue11_robustness_accounting_bounds.csv",
+    "issue12_cost_bound_summary.csv",
+    "issue14_exact_incomplete_inspection_cost.csv",
+    "issue14_exact_manifest.json",
+    "issue14_exact_paired_summary.csv",
+    "issue14_exact_profit_decomposition.csv",
+    "issue14_service_events.csv",
+    "issue15_accounting_bounds.csv",
+    "ledger_correction_proposal_phase2.csv",
+    "remaining_experiments_accounting.csv",
+    "research_claims_final_validation.csv",
+    "issue04_doe_accounting_bounds.csv",
+    "phase2_validation_checks.json",
+    "issue10_s1_r2_8d_reproduction_check.csv"
+  ]
+}

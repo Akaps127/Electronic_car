@@ -1,0 +1,18 @@
+target,classification,accounting_path,judgment
+Experiment 1,①,M2 data and accuracy path,No affected economic accounting path identified.
+Experiment 2,①,M7,"2027-2033 P4>P0, exact service-start replay; paired CI positive each year, 30/30."
+Experiment 3,①,M10 SAA objective,"Explicit optimizer objective costs, independent of NetTwin booking issue."
+Experiment 4 main/base and DOE,①,Separate Twin,"Main P4-P0 +$4,123/day remains robust under conservative end-pack fee bound (30/30); separate DOE P4-P0 has positive pointwise lower CI in 184/200 points, negative in 14 and ambiguous in 2. Full event-level DOE replay not done."
+Experiment 5,①,M10 SAA; operations tracked by Supplement 15,Optimizer objective is separate; operating comparison is bounded in Supplement 15.
+Experiment 6 C2,①,"NetTwin, 56-day Pohang",MILP-P4+λ is negative at load 100 and positive at load 200 under worst-case fee bounds; C2 remains load-dependent.
+Experiment 7,①,NetTwin,"Corrected P4/R2-P0/R1 +$335,759/day [$335,372,$336,146], 30/30; prior conclusion maintained."
+Experiment 8 DOE: proposal vs P0,①,"NetTwin, 200 points",C1 P4/R2 proposal gain remains positive at all 200 points under conservative unresolved-pack fee cap.
+Experiment 8 DOE: capital increment / λ claim,②,"NetTwin, λ differs across arms","C1 proposal-vs-current-R2 is mixed: 138/200 pointwise lower CIs positive, 61 negative, 1 spans zero; current P4/R2 arm used λ=0. Do not claim a clean C1-capital or λ effect."
+Supplement 6,①,"NetTwin, S1 finite storage","Corrected P4/R2-P0/R1 +$46,606/day [$46,573,$46,639], 30/30."
+Supplement 9,①,NetTwin factorial,Total gain and Shapley contributions update numerically; positive total and P4/R2 shares remain. Shapley is not causal.
+Supplement 10,①,"NetTwin, C1 P4","S1 R2-R0 rises from +$145.32/day to +$246.62/day, CI stays positive; S0 remains R0-favored."
+Supplement 11,①,NetTwin robustness,"R2-R1 robust positive across tested base, concentration, rack fault and λ cases; C1 R2-R0 remains conditional (2033 base negative; stressed cases positive). Bounds, not exact."
+Supplement 12,① with bound,NetTwin C2 long-run,C2 remains below P4 under worst-case omitted-fee bounds; exact 7-year event replay and broad cost attribution remain unverified.
+Supplement 13/14,①,M7,"Exact service-start/uncompleted test fees change P4-P0 by cents/day; all 7 annual paired conclusions persist, 30/30."
+Supplement 15,③,C1 operating economics,"Five reps per arm; fee bounds preserve several stated condition rankings, but limited replication and no exact event-cost replay leave investment generalization insufficient."
+Experiment 4 DOE exact cost accounting,③,Separate Twin 200-point DOE,"Bound preserves original 184/200 positive-CI count, but 16/200 points are negative or ambiguous and no exact event-level replay was run."

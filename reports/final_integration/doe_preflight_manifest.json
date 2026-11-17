@@ -1,0 +1,71 @@
+{
+  "baseline_head": "e9f995eb26a1e1a378604e32b523aadc9328541a",
+  "selected_points": [
+    {
+      "point": 5,
+      "reason": "central DOE point nearest standardized factor centroid"
+    },
+    {
+      "point": 37,
+      "reason": "lower-volume/light-demand design stratum"
+    },
+    {
+      "point": 192,
+      "reason": "higher-volume/heavy-demand design stratum"
+    },
+    {
+      "point": 71,
+      "reason": "high-volume, high-failure, long-module-test congestion stress"
+    },
+    {
+      "point": 94,
+      "reason": "high holding and transport cost pressure"
+    },
+    {
+      "point": 138,
+      "reason": "high BMS availability case"
+    },
+    {
+      "point": 186,
+      "reason": "high C1 rack-cost and longer module-duration stress"
+    },
+    {
+      "point": 68,
+      "reason": "largest legacy proposal-minus-current-P0 gain; favorable prior case"
+    },
+    {
+      "point": 198,
+      "reason": "smallest legacy proposal-minus-current-P0 gain; least favorable prior case"
+    },
+    {
+      "point": 143,
+      "reason": "second-highest legacy current-P0 terminal unlabelled stock; stock-pressure stratum"
+    }
+  ],
+  "sample_frozen_before_new_simulation": true,
+  "source_hashes": {
+    "reports\\exp8_doe_design.csv": "56df2c714771f5963e3c4d7d48ecd775e4199e6f9a878145fe441b3fd3b01002",
+    "reports\\exp8_doe_points.csv": "56c1e6c7173613f7e50f96041c1dd4ef8c0afcc068ec95826aa9f4c019f4c8a6",
+    "reports\\exp8_doe.csv": "c603732406a64a4202bd4d924825b2e8144ed2b6fad6aeedfda6c4ecf3da6f4f",
+    "reports\\exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+    "reports\\exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3",
+    "scripts\\exp8_network_doe.py": "5cc3f9cf87f25bc0e7aed1183c4a49de30bf77c8755d264f64cc38a4c2a9bc96",
+    "src\\battery_triage\\m9_twin\\network_twin.py": "4ee1dcec40154a08316c1f6d5d30093519024bee5f71efe5c57b3b3f2d371c8e"
+  },
+  "output_hashes": {
+    "doe_arm_configuration_audit.csv": "de72b348fc07b1976ee17da4d22fbb13170e5d51d9fe8ae6aa6934bbe224e9a2",
+    "doe_representative_conditions.csv": "e587b7d8d2dc0d7dd7491614e4a1fde9a9787ca79298b70ea55420d8767537ac"
+  },
+  "prior_result_strata": {
+    "highest_gain_point": 68,
+    "lowest_gain_point": 198,
+    "highest_current_unlabelled_point": 68
+  },
+  "arms": {
+    "A_current_lambda0": "equipment/price condition controlled; \u03bb omitted from cash cost",
+    "B_current_C1lambda": "equipment/price condition controlled; \u03bb omitted from cash cost",
+    "C_C1_lambda0": "equipment/price condition controlled; \u03bb omitted from cash cost",
+    "D_C1_C1lambda": "equipment/price condition controlled; \u03bb omitted from cash cost"
+  },
+  "historical_configuration_audit": "all 200 points x original 3 arms; cur_P4R2 lambda=0; des_P4R2 uses C1 equipment and C1 lambda"
+}

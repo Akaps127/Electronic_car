@@ -1,0 +1,37 @@
+{
+  "seed": 81,
+  "reps": 30,
+  "workers": 14,
+  "frozen_points": [
+    5,
+    37,
+    192,
+    71,
+    94,
+    138,
+    186,
+    68,
+    198,
+    143
+  ],
+  "pool_hashes": {
+    "5": "d7cc97e42ecb0ff2b363f53bf69fff0f71affb372a1a31c3ef5352802e2f8dfe",
+    "37": "07f67abe768ba05107c781c8196226f1948e59fa1f1ac416c293b0f5a577180b",
+    "192": "9847bfb17a84053d1b07a87c9c02444fcff776b45dec2fd57cf089ac3522f019",
+    "71": "6e35e55b794bd920c35ba306a7088fe5cb961e05f30d3f9074cd768adbd2da1a",
+    "94": "bc2c612e9469b98d70f0ae00a5ca7fef843f3e50db0e47ee7d7ee73248ac5a5e",
+    "138": "10fd88d1bb87e649322174d374e6e51dbabaa3f8a2b5d8759f9eb8b8924911ca",
+    "186": "9515c5615676c09c754a996b53a56d9cc2bf1af2e314342df67b5f329751e398",
+    "68": "772a5bab9567a820aa1ca13e8efa4a7bd61f61b371319eeea3b34ba649bd7232",
+    "198": "70185a97d63c94b6d52f450d098e14c92263ef89d08d7eb8db301378104cab5e",
+    "143": "9eb94e6011192603eab9ae3928d54e8e25c49de29e41631fa85d58b5bc36d8a9"
+  },
+  "pool_definition": "exp8_network_doe._build; n=2000, seed=300+point, p_bms=0.5, K=400",
+  "pilot_first": true,
+  "arm_order": [
+    "A_current_lambda0",
+    "B_current_C1lambda",
+    "C_C1_lambda0",
+    "D_C1_C1lambda"
+  ]
+}

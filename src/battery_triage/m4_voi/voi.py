@@ -80,7 +80,8 @@ class Posterior:
     def __init__(self, q: np.ndarray, rng: np.random.Generator, K: int = 1000,
                  n_modules: int = 24, sigma_mod: float = 0.023,
                  common_u: np.ndarray | None = None,
-                 common_module_z: np.ndarray | None = None):
+                 common_module_z: np.ndarray | None = None,
+                 soh_method: str = "min"):
         u = rng.random(K) if common_u is None else np.asarray(common_u, float)[:K]
         if u.shape != (K,):
             raise ValueError("common_u must contain at least K values")
@@ -91,8 +92,18 @@ class Posterior:
             module_z = np.asarray(common_module_z, float)[:K]
             if module_z.shape != (K, n_modules):
                 raise ValueError("common_module_z must have shape (K, n_modules)")
-        gap = (module_z * sigma_mod).min(axis=1)
-        self.s = np.clip(mu + gap, 0.0, 1.05)
+        if soh_method == "min":
+            # Preserve the original default calculation order for baseline reproducibility.
+            aggregate = mu + (module_z * sigma_mod).min(axis=1)
+        elif soh_method in ("p10", "mean"):
+            module_soh = np.clip(mu[:, None] + module_z * sigma_mod, 0.0, 1.05)
+            if soh_method == "p10":
+                aggregate = np.quantile(module_soh, 0.10, axis=1)
+            else:
+                aggregate = module_soh.mean(axis=1)
+        else:
+            raise ValueError("soh_method must be one of: min, p10, mean")
+        self.s = np.clip(aggregate, 0.0, 1.05)
         self.w = np.full(K, 1.0 / K)
 
     def update_bms(self, t: float, sigma: float):

@@ -1,0 +1,18 @@
+refined rack_2p0_test_4h/A_current_P4R2: 30 paired rep IDs
+refined rack_2p0_test_4h/C_reoptimized_C1_P4R2: 30 paired rep IDs
+refined rack_1.25x_test_6h/A_current_P4R2: 30 paired rep IDs
+refined rack_1.25x_test_6h/C_reoptimized_C1_P4R2: 30 paired rep IDs
+refined rack_1.35x_test_6h/A_current_P4R2: 30 paired rep IDs
+refined rack_1.35x_test_6h/C_reoptimized_C1_P4R2: 30 paired rep IDs
+refined rack_0.9x_test_8h/A_current_P4R2: 30 paired rep IDs
+refined rack_0.9x_test_8h/C_reoptimized_C1_P4R2: 30 paired rep IDs
+refined base/A_current_P4R2: 30 paired rep IDs
+refined base/C_reoptimized_C1_P4R2: 30 paired rep IDs
+
+Break-even refinement:
+         condition  price_mult  module_test_h  repetitions  c_minus_current     ci95_low   ci95_high
+              base        1.00            8.0           25      -386.610930  -451.041685 -322.180176
+ rack_0.9x_test_8h        0.90            8.0           30      1161.282022  1098.814310 1223.749733
+rack_1.25x_test_6h        1.25            6.0           30      1281.067236  1216.161518 1345.972954
+rack_1.35x_test_6h        1.35            6.0           30      -947.259514 -1009.995903 -884.523125
+  rack_2p0_test_4h        2.00            4.0           25      1026.788769   964.943318 1088.634221

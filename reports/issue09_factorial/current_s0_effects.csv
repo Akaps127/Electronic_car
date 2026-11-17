@@ -1,0 +1,9 @@
+scenario,metric,effect,n,mean,ci95_low,ci95_high,positive_reps,negative_reps,zero_in_ci
+S0_current,net_terminal_after_equip,P4_at_R1,30,317516.0395601394,317138.8754493678,317893.203670911,30,0,False
+S0_current,net_terminal_after_equip,P4_at_R2,30,4986.5364872899745,4972.187427487507,5000.885547092442,30,0,False
+S0_current,net_terminal_after_equip,R2_at_P0,30,330543.83193832723,330156.53302741284,330931.1308492416,30,0,False
+S0_current,net_terminal_after_equip,R2_at_P4,30,18014.3288654778,17988.707686797134,18039.950044158468,30,0,False
+S0_current,net_terminal_after_equip,interaction,30,-312529.5030728495,-312907.23314221355,-312151.7730034854,0,30,False
+S0_current,net_terminal_after_equip,phi_P4,30,161251.2880237147,161062.71620805757,161439.85983937184,30,0,False
+S0_current,net_terminal_after_equip,phi_R2,30,174279.08040190252,174079.9361218672,174478.22468193783,30,0,False
+S0_current,net_terminal_after_equip,total_improvement,30,335530.36842561717,335143.45251451473,335917.2843367196,30,0,False

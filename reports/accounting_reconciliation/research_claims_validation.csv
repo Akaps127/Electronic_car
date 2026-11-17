@@ -1,0 +1,8 @@
+﻿question,verdict,evidence_and_limit
+Q1 affected results,Confirmed,"Experiments 4, 6-8, Supplements 6, 9-12, 15 share NetTwin/Twin accounting paths; 2, 13, 14 use a separate M7 completion-based accounting path."
+Q2 P4 > P0,Maintained in checked scope,"Experiment 7 and Supplement 6 each show 30/30 paired wins; corrected Experiment 7 mean gap $335,759/day and Supplement 6 $46,606/day."
+Q3 national P4+R2,Maintained for Experiment 7 S0,"Corrected mean gap $335,759/day [$335,372, $336,146], 30/30 wins. This does not validate DOE or all storage scenarios."
+Q4 C1/C2,Not fully verified,"C1 objective function is separate, but Supplement 15 operating-value comparison and Experiment 6/12 C2 operating comparisons still need corrected cost reconciliation."
+Q5 Supplements 6 and 9-15,Partial,Supplement 6 completed; 9-12 pending; 13/14 M7 bounds cover 7 years; exact service-start fee amount and 15 replay remain.
+Q6 presentation claims,Update required,"Use corrected Experiment 7 and S1 values; retain conclusions only in these checked scopes. Mark C2, DOE, and unfinished M7 fees as pending."
+Q7 whole research reconciliation,No,The remaining affected experiments and official documents have not all been reconciled; conditional completion only.

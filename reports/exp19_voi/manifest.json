@@ -1,0 +1,20 @@
+{
+  "commit": "e9f995eb26a1e1a378604e32b523aadc9328541a",
+  "issue16_baseline": "24 modules; sigma=0.023; minimum-module pack SOH; no default changes",
+  "reused_experiment": "reports\\research_reliability\\issue17_18",
+  "reused_pool_ks": [
+    400,
+    600,
+    1000,
+    2000,
+    5000
+  ],
+  "reused_voi_rows": 1440,
+  "reused_twin_reps": 150,
+  "new_regret_rows": 120,
+  "new_c1_k_rows": 5,
+  "voi_source_sha256": "086eb7716fe58ebaa67d8a9c3f01367907653b78ecb9c65afe341e85a161b21e",
+  "twin_source_sha256": "2f780c376d33beadf22fc6ad114908dd2375dff71fd4f40f36a80ed1774323b4",
+  "kpi_source_sha256": "44d62c78dae1f2683a59b3e4bee3f0fd18a56d19e81ec3adace0eb814db05206",
+  "agreement_source_sha256": "db471a690ed2857877ecf8c9cb8bab2966684b18c7b073c74ad6276b462d77b0"
+}

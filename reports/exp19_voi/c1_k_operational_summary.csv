@@ -1,0 +1,2 @@
+comparison,repetitions,mean_delta,ci95_low,ci95_high,mean_rack_delta,mean_worker_delta
+K2000_C1_minus_K600_C1_same_K600_pool,30,-19.637364881674877,-28.554293833159143,-10.720435930190611,4,2

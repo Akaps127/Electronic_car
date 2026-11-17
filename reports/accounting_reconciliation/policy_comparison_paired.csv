@@ -1,0 +1,10 @@
+﻿experiment,scenario,paired_reps,mean_difference,ci95_low,ci95_high,wins,losses,paired_difference,operational_metrics_max_abs_change,conclusion,year,status
+7,current equipment; S0 unlimited; terminal included,30,335758.7594333083,335371.67713741807,336145.8417291986,30,0,P4/R2 - P0/R1,0.0,P4/R2 remains higher in all 30 paired runs,,
+Supplement 6,S1 current storage; C1 fixed; terminal included,30,46606.32437805613,46573.23290647577,46639.41584963649,30,0,P4/R2 - P0/R1,0.0,P4/R2 remains higher in all 30 paired runs,,
+Issue 13/14 M7 annual P4-P0,,30,66.31921625637743,61.89138427367041,70.74704823908445,30,0,,,,2027.0,Bounded: completed unfinished-pack tests corrected; queued/in-service fees remain an upper-bound sensitivity
+Issue 13/14 M7 annual P4-P0,,30,92.76322845399109,85.8722810348904,99.65417587309177,30,0,,,,2028.0,Bounded: completed unfinished-pack tests corrected; queued/in-service fees remain an upper-bound sensitivity
+Issue 13/14 M7 annual P4-P0,,30,147.18134962665565,107.0056022096401,187.3570970436712,30,0,,,,2029.0,Bounded: completed unfinished-pack tests corrected; queued/in-service fees remain an upper-bound sensitivity
+Issue 13/14 M7 annual P4-P0,,30,3798.964524061937,3678.295180411359,3919.633867712515,30,0,,,,2030.0,Bounded: completed unfinished-pack tests corrected; queued/in-service fees remain an upper-bound sensitivity
+Issue 13/14 M7 annual P4-P0,,30,9034.333687238193,8892.918162898348,9175.749211578039,30,0,,,,2031.0,Bounded: completed unfinished-pack tests corrected; queued/in-service fees remain an upper-bound sensitivity
+Issue 13/14 M7 annual P4-P0,,30,11701.547326289943,11549.109369747435,11853.985282832451,30,0,,,,2032.0,Bounded: completed unfinished-pack tests corrected; queued/in-service fees remain an upper-bound sensitivity
+Issue 13/14 M7 annual P4-P0,,30,11985.713910178385,11831.460263318215,12139.967557038555,30,0,,,,2033.0,Bounded: completed unfinished-pack tests corrected; queued/in-service fees remain an upper-bound sensitivity

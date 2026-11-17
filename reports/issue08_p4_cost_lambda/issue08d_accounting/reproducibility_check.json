@@ -1,0 +1,40 @@
+{
+  "arm": "R2_C1lambda",
+  "rep": 0,
+  "seed": 71,
+  "max_abs_replication_difference": 0.0,
+  "max_abs_event_cost_difference": 0.0,
+  "compared_metrics": [
+    "legacy_net_per_day",
+    "corrected_net_per_day",
+    "omitted_cost_total",
+    "omitted_tier1_total",
+    "omitted_direct_test_total",
+    "arrivals",
+    "refused",
+    "unlabelled_end",
+    "full_tests",
+    "module_tests",
+    "days_to_label",
+    "terminal_value_total",
+    "tier1_refused",
+    "tier1_unresolved_end"
+  ],
+  "differences": {
+    "legacy_net_per_day": 0.0,
+    "corrected_net_per_day": 0.0,
+    "omitted_cost_total": 0.0,
+    "omitted_tier1_total": 0.0,
+    "omitted_direct_test_total": 0.0,
+    "arrivals": 0.0,
+    "refused": 0.0,
+    "unlabelled_end": 0.0,
+    "full_tests": 0.0,
+    "module_tests": 0.0,
+    "days_to_label": 0.0,
+    "terminal_value_total": 0.0,
+    "tier1_refused": 0.0,
+    "tier1_unresolved_end": 0.0
+  },
+  "current_source": "repository src/battery_triage/m9_twin/network_twin.py"
+}

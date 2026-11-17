@@ -1,0 +1,67 @@
+{
+  "commit": "e9f995eb26a1e1a378604e32b523aadc9328541a",
+  "code_sha256": "ddeafc34ab0b043255c5484cf2dd6f64a2a185503da38de5529f19affa5089b1",
+  "reps": 30,
+  "days": 2557,
+  "policy_pairing": "same scenario pool, same Twin seed and replication index",
+  "rng_notes": "P0 and P4 share arrivals and pack sampling within each scenario. Scenario pools use the same base seed; differing module counts change subsequent normal draws, so cross-scenario comparisons are unpaired.",
+  "runtime_seconds": 518.3,
+  "settings": [
+    {
+      "scenario": "S1",
+      "n_modules": 18,
+      "sigma_mod": 0.01,
+      "soh_method": "min",
+      "group": "16AB"
+    },
+    {
+      "scenario": "S2",
+      "n_modules": 18,
+      "sigma_mod": 0.023,
+      "soh_method": "min",
+      "group": "16AB"
+    },
+    {
+      "scenario": "S3",
+      "n_modules": 18,
+      "sigma_mod": 0.04,
+      "soh_method": "min",
+      "group": "16AB"
+    },
+    {
+      "scenario": "S4",
+      "n_modules": 24,
+      "sigma_mod": 0.01,
+      "soh_method": "min",
+      "group": "16AB"
+    },
+    {
+      "scenario": "S5",
+      "n_modules": 24,
+      "sigma_mod": 0.023,
+      "soh_method": "min",
+      "group": "16AB+16C-baseline"
+    },
+    {
+      "scenario": "S6",
+      "n_modules": 24,
+      "sigma_mod": 0.04,
+      "soh_method": "min",
+      "group": "16AB"
+    },
+    {
+      "scenario": "C2",
+      "n_modules": 24,
+      "sigma_mod": 0.023,
+      "soh_method": "p10",
+      "group": "16C"
+    },
+    {
+      "scenario": "C3",
+      "n_modules": 24,
+      "sigma_mod": 0.023,
+      "soh_method": "mean",
+      "group": "16C"
+    }
+  ]
+}

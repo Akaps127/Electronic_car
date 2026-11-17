@@ -1,0 +1,15 @@
+﻿experiment,classification,accounting_path,evidence_and_remaining_work
+Experiment 1,①,M2 data/accuracy metrics; no NetTwin economic ledger,No affected cost path identified
+Experiment 2,①,M7 completed-pack net accounting,Issue 13/14 reproduced all seven years; completed unfinished-pack fees and pending-fee upper bound preserve the annual P4 win
+Experiment 3,①,M10 SAA investment objective,"Uses explicit objective costs, not NetTwin terminal accounting"
+Experiment 4,③,Separate m9_twin.twin.Twin flow/label ledger,Not covered by 8-D NetworkTwin correction; audit/replay needed
+Experiment 5,①,M10 SAA facility planning,Optimizer objective is separate; operational evaluation is tracked under Issue 15
+Experiment 6 C2,③,NetTwin 56-day Pohang MILP/P4 comparison,R-708/R-709 raw results predate event-time fee reconciliation; ranking CI not recalculated
+Experiment 7,①,NetTwin seven-year current-equipment comparison,"30 paired replay; numbers move, 30/30 P4/R2 wins and paired CI remains positive"
+Experiment 8 DOE,③,NetTwin multi-factor DOE,8-D did not re-account 13-factor DOE points or their significance
+Supplement 6,①,NetTwin finite-storage S1 policy comparison,P0 re-run plus 8-D P4 event correction; gap rises and 30/30 wins remain
+Supplements 9-12,③,"NetTwin factorial, route decomposition, R2 stress, C2 MILP",Shared affected cost path; no corrected replication tables found
+Supplement 13 verified years 2027-2033,①,M7 annual P0/P4 extension,Completed unfinished-pack fees corrected; conservative pending-fee bound leaves all 30 paired wins and CI positive in every year
+Supplement 14 verified years present,①,M7 P4 profit decomposition,Completed unfinished-pack test costs alter values slightly; annual P4 advantage and paired CI stay positive
+Supplement 14 exact in-service fee amount,③,M7 P4 profit decomposition,"Selected-but-incomplete counter increments before resource admission; exact outstanding inspection expense remains bounded, though conclusion holds under upper bound"
+Supplement 15,③,C1 operating-value comparison uses NetTwin; SAA design cost separate,Manifest/output predate 8-D; operating net needs same accounting replay

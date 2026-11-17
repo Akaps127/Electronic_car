@@ -1,0 +1,38 @@
+{
+  "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033
+  ],
+  "policies": [
+    "P0",
+    "P4"
+  ],
+  "reps": 30,
+  "seed": 42,
+  "stream": "MIXED5",
+  "days": 365,
+  "warmup": 30,
+  "chambers": 2,
+  "oee": 0.667,
+  "fees_usd": {
+    "quick": 3.0,
+    "bms": 18.2,
+    "full": 26.1
+  },
+  "source": "Issue 13 input/config; M7 logic copied to observer subclass without RNG calls",
+  "terminal_inventory_sensitivity": "Conservative RC route value by saved pack attributes; excluded from official metric",
+  "raw_csv": "reports/issue14_p4_profit_decomposition/run_level_accounting.csv",
+  "reconciliation_tolerance_usd": 1e-08,
+  "sha256": {
+    "audit_runner": "21d220337d2176adea7578dc6b4bfffdd1c03b6a3044500bbfdec816f9ec7fcb",
+    "analyzer": "d6b141e8698e452ca95eb2b3b7d3637534aa62a9051a231a7267a47026e7b301",
+    "m7": "842a60a16be793cbada03f3f028b3a7a07c38185c36dc30e7774d9fd59a665b5",
+    "m4_voi": "3ca14aaa5eac0a6b46b27e0a5d40cce7cac823b7fae242ab801cb166b6ee3919",
+    "year_lambda": "7d947f9ce1213640ed40f25a22c38a6a8f2a058959aea59a440ce05fbfd753d8"
+  }
+}

@@ -1,0 +1,10 @@
+item,value,unit,status,basis
+rack_price,42536.0,USD/rack-year,연구 가정,체임버 연환산비와 동일; 직접 비교 가능한 24모듈 랙 견적 미확인
+module_test_time,8.0,hours,근거 부족,팩과 같은 충방전 원리라는 가정; 검사 프로토콜·완충 시간 실측 없음
+rack_capacity,1.0,pack/rack/weekday at 8h,범위만 확인,SAA: 주 5일 1회; 트윈은 8h당 1회. 4h면 두 모델 모두 2회 처리 용량
+worker_capacity,6.0,packs/worker/weekday,계산,"480분 / 75.3분 = 6.37, 정수화로 6; 준비·안전·이동시간 별도 미반영"
+worker_cost,37782.0,USD/worker-year,계산,"25,830원/시간 × 2,080시간 ÷ 1,422원/USD; 부대비용 미포함"
+equipment_life,5.0,years,연구 가정,체임버 비용의 연환산을 위한 정액 5년; 모듈 랙 실수명·잔존가치 자료 없음
+maintenance_install,,USD,근거 부족,별도 설치·유지보수 비용 항목 없음
+lead_time,,days,근거 부족,SAA는 해당 연도 즉시 설치 가능으로 취급; 조달 소요 70~90일 공고 사례는 참고치
+discount_replacement_salvage,0.0,rate / replacement / salvage,연구 가정,SAA 연환산 목적함수에 할인·교체·잔존가치 없음

@@ -1,0 +1,34 @@
+{
+  "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033
+  ],
+  "policies": [
+    "P0",
+    "P4"
+  ],
+  "reps": 30,
+  "seed": 42,
+  "days": 365,
+  "warmup_days": 30,
+  "fees_usd": {
+    "quick": 3.0,
+    "bms": 18.2,
+    "full": 26.1
+  },
+  "source": "M7 Center observer replay; same arrival/pack/service streams; no model source edits",
+  "service_start_definition": "resource request granted; time is recorded immediately after yield req",
+  "output_rows": 420,
+  "event_rows": 7700556,
+  "runtime_seconds": 709.5242471694946,
+  "outputs": [
+    "issue14_exact_incomplete_inspection_cost.csv",
+    "issue14_service_events.csv",
+    "issue14_exact_paired_summary.csv"
+  ]
+}

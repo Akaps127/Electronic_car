@@ -1,0 +1,4 @@
+point,config,rep,net,net_no_end,equip_per_day,over_rate,days_to_label,arrivals,unlabelled_end,pool,pool_rows
+0,cur_P0,0,-62432.77745014068,-162422.44398738665,0.0,0.04995763867947558,24.02738118999018,153825,84186,D:\종설 최종_전기차\battery-triage\reports\issue11_r2\exp8_pool_smoke\ndoe_0.npz,2000
+0,cur_P4R2,0,163325.84353686922,163044.91722019663,0.0,0.005036093086284627,0.7248183092643161,153768,276,D:\종설 최종_전기차\battery-triage\reports\issue11_r2\exp8_pool_smoke\ndoe_0.npz,2000
+0,des_P4R2,0,164863.90784251393,164503.63021985843,24931.65828446082,0.00499133358528925,1.109300262873262,153802,336,D:\종설 최종_전기차\battery-triage\reports\issue11_r2\exp8_pool_smoke\ndoe_0.npz,2000

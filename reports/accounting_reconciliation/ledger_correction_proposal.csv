@@ -1,0 +1,6 @@
+﻿existing_R_ID,action,metric,old_value,reconciled_value,reason,proposal,source
+R-705,정정 제안,net_cur_P4R2_minus_cur_P0_base,335530.37,335758.7594333083,NetTwin started-cost accounting; 30 matched replications; operational metrics unchanged,수정,reports/accounting_reconciliation/exp7_corrected_replay.csv
+신규 ID 필요,신규 결과,issue06_S1_P4R2_minus_P0R1_terminal,45599.35,46606.32437805613,S1 finite storage; corrected P0 replay and 8-D P4 event reconciliation,신규 등록 제안,reports/accounting_reconciliation/issue06_s1_p0_corrected_replay.csv
+R-708/R-709,보류,Pohang C2/P4/MILP,,,NetTwin fee timing may affect method ranking; no corrected paired run,재검증 후 결정,reports/exp6_big_center.csv
+R-710/R-711,보류,13-factor DOE,,,8-D accounting correction not applied to DOE points,재검증 후 결정,reports/exp8_doe_points.csv
+R-712–R-715,보류,Issue 05 follow-up,,,Reused finite-storage and NetTwin outcomes; assess new event-cost deltas before retaining ledger claims,재검증 후 결정,reports/review/issue05_operational_robustness/

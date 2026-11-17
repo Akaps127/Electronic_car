@@ -1,0 +1,12 @@
+﻿check,observed,expected_reference,status,source
+AI_FIELD5_internal_mae,0.020817,0.0208,PASS,diagnostics/ai_boundary_metrics.csv
+AI_FIELD5_internal_coverage,0.919395,0.919 (~91.9%),PASS,diagnostics/ai_boundary_metrics.csv
+AI_LODO_mae,0.092005,0.0920,PASS,diagnostics/ai_boundary_metrics.csv
+AI_LODO_coverage,0.496222,0.496 (~49.6%),PASS,diagnostics/ai_boundary_metrics.csv
+G6_pfail_5_observation_covered,False,False; G6 miss remains,PASS,diagnostics/g6_storage_validation_summary.csv
+G6_pfail_10_sensitivity,True,True only as sensitivity,PASS,diagnostics/g6_storage_validation_summary.csv
+P4_virtual_miscal5_overgrade,0.131945,"0.1319 (~13.2%), virtual stress",PASS,diagnostics/p4_error_stress_summary.csv
+P4_lambda0_paired_delta,-26166.00,-26166 USD/day,PASS,diagnostics/p4_cost_lambda_paired.csv
+R2_minus_R1_paired_delta,6811.07,+6811 USD/day,PASS,diagnostics/r2_routing_sensitivity.csv
+M2_calibration_selection_order,tuning at 2860; calibration split at 3057,tuning before calibration split; independence issue confirmed,PASS,src/battery_triage/m2_soh_interval/model.py
+Network_storage_default,storage: dict | None = None,unlimited when exp7 does not pass storage,PASS,src/battery_triage/m9_twin/network_twin.py

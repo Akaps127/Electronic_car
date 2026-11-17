@@ -69,6 +69,19 @@ def test_posterior_uses_supplied_nested_common_random_numbers():
     np.testing.assert_array_equal(small.s, large.s[:3])
 
 
+def test_posterior_module_count_and_pack_soh_method_are_applied():
+    q = np.array([0.88, 0.89, 0.90, 0.91, 0.92])
+    z = np.array([[0.0, 1.0, 2.0, 3.0], [1.0, 2.0, 3.0, 4.0]])
+    p10 = Posterior(q, np.random.default_rng(1), K=2, n_modules=4, sigma_mod=0.01,
+                    common_u=np.array([0.5, 0.5]), common_module_z=z, soh_method="p10")
+    mean = Posterior(q, np.random.default_rng(1), K=2, n_modules=4, sigma_mod=0.01,
+                     common_u=np.array([0.5, 0.5]), common_module_z=z, soh_method="mean")
+    assert np.all(mean.s > p10.s)
+    with pytest.raises(ValueError):
+        Posterior(q, np.random.default_rng(1), K=2, n_modules=4, sigma_mod=0.01,
+                  common_u=np.array([0.5, 0.5]), common_module_z=z, soh_method="median")
+
+
 def test_voi_uses_supplied_outer_random_numbers_for_paired_estimates():
     eco = Economics()
     post = _post_at(0.86, 0.03, K=3000, seed=11)

@@ -1,0 +1,17 @@
+{
+  "scenario": "S0_current",
+  "reps": 30,
+  "seed": 71,
+  "equipment": "Exp7 current: Seoul metro 2 chambers, Pohang 75 channels",
+  "existing_cells": "P0_R1/P4_R1/P4_R2 reused from Exp7 and exact reproduction",
+  "new_cell": "P0_R2 with BMS-aware wait scoring",
+  "confidence_intervals": "paired t 95% CI, df=29",
+  "source_sha256": {
+    "reports\\exp7_main.csv": "0f9720b72bd663077270b5538ccb4f3357a345f07e57a9496d0c3dd85cb32835",
+    "reports\\issue06_storage\\replications.csv": "28503d2e632fa65d4bb8d8e10a1f3bc294a20bcd4856a4b12353fc4ee3b8fb6c",
+    "src\\battery_triage\\m9_twin\\network_twin.py": "a8b75183be44e03e68908d0384bc5a81a724c6c9de782ca3847ad1a9cc61811f",
+    "scripts\\issue09_factorial.py": "991e67470ceb8caa07f6c81dbd5e9236746aa2241d010bed5cd12451bbf93f62",
+    "data\\derived\\twin_pools\\net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+    "scripts\\issue09_current_s0.py": "0954897ba97137deda7c5a6b1f8ed7a4eab1bbc997a6dc47d1e99a09598ea4f6"
+  }
+}
