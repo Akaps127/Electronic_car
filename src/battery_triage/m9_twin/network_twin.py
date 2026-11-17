@@ -36,6 +36,15 @@ from battery_triage.m10_network import network as net
 C_FULL, C_MOD, C_BMS, C_QUICK = 26.1, 48.9, 18.2, 3.0
 
 
+def horizon_window_count(window_times: np.ndarray, k: int, t_now: float, horizon_days: int,
+                         calendar_days: bool = False) -> int:
+    """Count planned starts from k, optionally ending at a calendar-day boundary."""
+    if not calendar_days:
+        return 2 * horizon_days
+    end = t_now + 24.0 * horizon_days
+    return max(1, int(np.searchsorted(window_times, end, side="left") - k))
+
+
 @dataclass
 class NetConfig:
     policy: str = "P4"
@@ -69,6 +78,8 @@ class NetConfig:
     horizon_days: int = 7
     milp_time: float = 10.0
     milp_max_wait: int = 600
+    milp_calendar_horizon: bool = False       # opt-in correction; default retains original C2
+    milp_objective: str = "base"              # base | sale | future
     cost_mult: float = 1.0                    # scales C_FULL and C_MOD (DOE)
 
 
@@ -413,9 +424,14 @@ class NetTwin:
         while c.arr_log and c.arr_log[0] < t - 7 * 24.0:
             c.arr_log.popleft()
         inflow = len(c.arr_log) / max(1.0, min(7.0, t / 24.0))
-        pl = plan_milp(u, P["g_full1"][ii], P["g_mod"][ii], c.W, k, 2 * cfg.horizon_days, c.capF, c.capB, c.capR,
+        horizon = horizon_window_count(c.Wt, k, self.env.now, cfg.horizon_days, cfg.milp_calendar_horizon)
+        lam_tail = self.lam_at(t, c.j) if cfg.milp_objective == "future" else (0.0, 0.0)
+        ship_time_fn = self.ship_time if cfg.milp_objective == "sale" else None
+        if cfg.milp_objective not in ("base", "sale", "future"):
+            raise ValueError(f"unknown milp_objective: {cfg.milp_objective}")
+        pl = plan_milp(u, P["g_full1"][ii], P["g_mod"][ii], c.W, k, horizon, c.capF, c.capB, c.capR,
                        Costs(c_full=C_FULL * cm, c_mod=C_MOD * cm, hold_day=cfg.hold_day), c.Wt[k],
-                       time_limit=cfg.milp_time, inflow=inflow)
+                       time_limit=cfg.milp_time, inflow=inflow, ship_time_fn=ship_time_fn, lambda_tail=lam_tail)
         self.solve_sec.append(pl.sec)
         now_set = set(pl.now.tolist())
         taken = set()

@@ -1,0 +1,48 @@
+{
+  "improvement": "12",
+  "analysis_date": "2026-11-16",
+  "source_commit": "634f7e8",
+  "branch": "codex/issue12-diagnosis",
+  "scope": "S0 national C2 vs P4 root-cause diagnosis; no product-model edits",
+  "existing_results": {
+    "exp7_repetitions": 10,
+    "exp7_rep_ids": "0-9",
+    "exp7_seed_root": 71,
+    "exp7_pairing": "C1 design and R0 assignment held fixed; P4 uses C1 lambda; C2 does not",
+    "exp6_repetitions_per_load": 30,
+    "exp6_loads_packs_per_day": [100, 200],
+    "g5_repetitions": 30
+  },
+  "diagnostic_accounting": {
+    "years": [2030, 2033],
+    "repetitions": 1,
+    "rep_id": 0,
+    "seed_root": 71,
+    "initial_inventory": 0,
+    "policies": ["MILP", "P4"],
+    "routing": "R0",
+    "c1_equipment_and_assignment": "base design by year from exp7_network_twin.inputs('base')",
+    "accounting_check": "sale value - tier-1 cost - F test cost - M test cost - holding cost - transport cost equals summarize net; errors recorded in issue12_diagnostic_runs.csv"
+  },
+  "candidate_limit_sensitivity": {
+    "baseline_milp_max_wait": 600,
+    "candidate_milp_max_wait": 1200,
+    "years": [2030, 2033],
+    "repetitions": 1,
+    "seed_root": 71,
+    "rep_id": 0,
+    "interpretation": "exploratory paired counterfactual, not a repeated-sample effect estimate"
+  },
+  "commands": [
+    "uv run python scripts/issue12_summarize_existing.py",
+    "$env:PYTHONPATH='src'; D:\\종설 최종_전기차\\battery-triage\\.venv\\Scripts\\python.exe scripts/issue12_diagnose.py",
+    "$env:PYTHONPATH='src'; D:\\종설 최종_전기차\\battery-triage\\.venv\\Scripts\\python.exe scripts/issue12_cap_sensitivity.py"
+  ],
+  "inputs": [
+    "reports/exp7_milp.csv",
+    "reports/exp7_milp_years.csv",
+    "reports/exp6_big_center.csv",
+    "reports/g5_milp_vs_p4.csv",
+    "data/derived/twin_pools/net_base.npz"
+  ]
+}

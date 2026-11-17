@@ -1,0 +1,112 @@
+{
+  "issue": "12 followup",
+  "report_date": "2026-11-17",
+  "worktree": "D:\\종설 최종_전기차\\issue12-analysis",
+  "branch": "codex/issue12-diagnosis",
+  "baseline_commit": "634f7e86b478b21481d0c2c11f07f9912b2d0a29",
+  "state": "uncommitted followup implementation; original checkout and issue06 artifacts untouched",
+  "seed_root": 71,
+  "pool": "data/derived/twin_pools/net_base.npz",
+  "S0": "NetConfig.storage=None",
+  "S1": {
+    "total": 8011,
+    "KECO_JE": 1253,
+    "KECO_HS": 1253,
+    "KECO_SH": 1253,
+    "POHANG": 3000,
+    "KECO_DS": 1252
+  },
+  "controlled": "base C1 equipment + R0 assignment; P4 uses base lam_des; common seed and rep IDs",
+  "variants": {
+    "P4": "existing P4 + C1 lambda",
+    "C2_B": "same horizon + same C1 lam_des charged only to beyond-horizon hold alternatives",
+    "C2_A": "same horizon + NetTwin.ship_time endpoint holding cost",
+    "C2_Base": "calendar horizon; original objective"
+  },
+  "runs": [
+    {
+      "scenario": "S0_2030",
+      "rep": 0,
+      "horizon_days": 7,
+      "variants": [
+        "P4",
+        "C2-Base",
+        "C2-A",
+        "C2-B"
+      ]
+    },
+    {
+      "scenario": "S0_2033",
+      "rep": 0,
+      "horizon_days": 7,
+      "variants": [
+        "P4",
+        "C2-Base",
+        "C2-B"
+      ]
+    },
+    {
+      "scenario": "S0_2030",
+      "rep": 0,
+      "horizon_days": [
+        3,
+        14
+      ],
+      "variant": "C2-Base"
+    },
+    {
+      "scenario": "S0_2033",
+      "rep": 0,
+      "horizon_days": [
+        3,
+        14
+      ],
+      "variant": "C2-Base"
+    },
+    {
+      "scenario": "S1",
+      "rep": 0,
+      "horizon_days": 7,
+      "variants": [
+        "P4",
+        "C2-Base"
+      ]
+    },
+    {
+      "scenario": "S0_7yr",
+      "rep": 0,
+      "variant": "P4",
+      "status": "completed"
+    },
+    {
+      "scenario": "S0_7yr",
+      "rep": 0,
+      "status": "incomplete: no output row, run log ends after 10250 MILP replans; partial execution excluded",
+      "variants": [
+        "C2-Base",
+        "C2-B"
+      ]
+    }
+  ],
+  "invalid_execution": "one 2030 C2-B pilot omitted lambda, relabeled C2-B-invalid-no-lambda and excluded",
+  "statistics": "all followup scenarios currently have n=1; no CI or significance claim; paired t CI requires replicated pairs",
+  "tests": [
+    "pytest tests/test_m10_m11.py -q -k sale_endpoint or lambda_tail or calendar_horizon: 3 passed",
+    "pytest tests/test_issue06_storage.py -q: 1 passed",
+    "py_compile scripts and modified source: passed",
+    "git diff --check: see final verification"
+  ],
+  "commands": [
+    "$env:PYTHONPATH='src'; uv run --active python scripts/issue12_followup.py --scenarios S0_2030,S0_2033 --variants P4,C2-Base,C2-A,C2-B --horizons 7 --reps 1",
+    "$env:PYTHONPATH='src'; uv run --active python scripts/issue12_followup.py --scenarios S0_2030,S0_2033 --variants C2-Base --horizons 3,14 --reps 1",
+    "$env:PYTHONPATH='src'; uv run --active python scripts/issue12_followup.py --scenarios S1 --variants P4,C2-Base --reps 1",
+    "scripts/run_issue12_national.ps1: --scenarios S0_7yr --variants C2-Base,C2-B --reps 1 (incomplete)"
+  ],
+  "source_sha256": {
+    "scripts/issue12_followup.py": "EEC69D94492C5432D606D3854C792C6AFBAFF2E88510FD4A567C16B0B85E76C1",
+    "src/battery_triage/m9_twin/network_twin.py": "731A7F9CDCDCD03CA321B2F3B1EFE054C331A51F413D4E20BBA0606E40505296",
+    "tests/test_m10_m11.py": "7687014D985B14D1FBAAF5A835C0D37FF4CE1F2DEEB50D68FB3D5504FD728658",
+    "src/battery_triage/m11_schedule/milp.py": "C4CF6EFAD8AEABA98B6988D1254C1E0484A17E7523C46E93A22BF846A4FDB54C",
+    "tests/test_issue06_storage.py": "5BC90462510281646197CA034F993845BEBCCF014EB1F2CAAACA0C5ADA944B9C"
+  }
+}
