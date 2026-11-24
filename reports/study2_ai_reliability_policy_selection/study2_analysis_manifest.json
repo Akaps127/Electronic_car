@@ -1,0 +1,16 @@
+{
+  "source_commit_at_build": "afb909c41907491782d9f2a55404626b48d47ceb",
+  "source_data": {
+    "m9_summary": "reports/research_reliability/phase4_p4_impact/p4_impact_summary.csv",
+    "paired_differences": "reports/research_reliability/phase4_p4_impact/p4_paired_policy_differences.csv",
+    "m9_run_settings": "reports/research_reliability/phase4_p4_impact/run_metadata.json"
+  },
+  "analysis_rule": "B if paired 95% CI(B-A) lower>0; A if upper<0; otherwise unresolved. This is economic-only; safety is reported separately.",
+  "condition_rows": 17,
+  "figures": [
+    "policy_selection_map.png",
+    "policy_selection_map.pdf",
+    "policy_selection_map.svg"
+  ],
+  "table": "policy_comparison_by_condition.csv"
+}

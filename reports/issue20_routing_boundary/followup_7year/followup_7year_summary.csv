@@ -1,0 +1,5 @@
+condition,capacity,capital_share,reps,r0_mean,r2_mean,delta_mean,ci95_low,ci95_high,decision,source
+A,0.75,0.5,30,127146.700007102,126978.74107719937,-167.95892990265614,-183.90074862582756,-152.01711117948471,R0,"independent 7-year rerun, day-weighted annual accounting"
+B,3.0,0.4,30,156058.6948714045,157009.0659042051,950.371032800602,939.0851418623575,961.6569237388466,R2,"independent 7-year rerun, day-weighted annual accounting"
+C,1.0,0.4,30,133127.141753,133332.554878,205.413125,194.264845,216.561405,R2,"previous 7-year validation, prior annualization"
+D,1.0,0.6,30,131696.31377,132884.110582,1187.796812,1174.953508,1200.640117,R2,"previous 7-year validation, prior annualization"
