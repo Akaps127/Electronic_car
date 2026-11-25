@@ -46,6 +46,21 @@ class PackParams:
     p_bms: float = 0.414
     sigma_bms: float = 0.025
     kwh: float = 64.0
+    soh_method: str = "min"
+
+
+def aggregate_module_soh(modules: np.ndarray, method: str = "min") -> float:
+    """Aggregate module SOH into pack SOH using a documented structural scenario."""
+    values = np.asarray(modules, dtype=float)
+    if values.ndim != 1 or not len(values):
+        raise ValueError("modules must be a non-empty one-dimensional array")
+    if method == "min":
+        return float(np.min(values))
+    if method == "p10":
+        return float(np.quantile(values, 0.10))
+    if method == "mean":
+        return float(np.mean(values))
+    raise ValueError("soh_method must be one of: min, p10, mean")
 
 
 class PackFactory:
@@ -71,7 +86,7 @@ class PackFactory:
         r = self.pool.loc[rng.choice(self._rows[b])]           # one measurement SOC for this pack
         mu = float(r.SOH)
         mods = np.clip(mu + rng.normal(0, self.p.sigma_mod, self.p.n_modules), 0.0, self.p.soh_cap)
-        s_pack = float(mods.min())
+        s_pack = aggregate_module_soh(mods, self.p.soh_method)
         has_bms = bool(rng.random() < self.p.p_bms)
         return dict(battery_id=b, dataset=r.dataset, soc=int(r.SOC), mu=mu, soh=s_pack, modules=mods,
                     q=np.array([r.q05, r.q25, r.q50, r.q75, r.q95]), has_bms=has_bms,

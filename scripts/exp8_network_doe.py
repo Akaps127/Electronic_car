@@ -35,7 +35,7 @@ FACTORS = {  # name: (low, high, kind)
     "transport_krw": (30.0, 300.0, "real"), "direct": (0.20, 0.44, "real"), "module_h": (4.0, 8.0, "real"),
     "rack_cost_mult": (0.5, 1.0, "real")}
 LABEL = {"vol_mult": "물량 배수", "bms_case": "BMS 경로(저·중·고)", "miscal": "예측 과신 배수", "equip_mult": "설계 설비 배수",
-         "keco_other": "지방 공단 체임버", "p_fail": "고장률", "v_ru_mult": "재사용 가치 배수", "hold_mult": "보관비 배수",
+         "keco_other": "지방 공단 체임버", "p_fail": "고장률", "v_ru_mult": "매각 예정가 대비 재사용 가치 배수", "hold_mult": "보관비 배수",
          "penalty_mult": "오판정 페널티 배수", "transport_krw": "운송비(원/개·km)", "direct": "직행 재활용 비율",
          "module_h": "모듈 시험 시간", "rack_cost_mult": "랙 가격 배수"}
 BMS = ["low", "mid", "high"]

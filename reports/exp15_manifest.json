@@ -1,0 +1,216 @@
+{
+  "commit": "e9f995eb26a1e1a378604e32b523aadc9328541a",
+  "seed_rule": "training=year; evaluation=15000+year",
+  "N": 50,
+  "out_of_sample_N": 300,
+  "scenarios": [
+    {
+      "year": 2030,
+      "condition": "base",
+      "seed": 2030,
+      "rack_cost_mult": 1.0,
+      "module_test_h": 8.0,
+      "worker_cost_mult": 1.0,
+      "sec": 6.178537499999948,
+      "gap": 0.004929523559850211
+    },
+    {
+      "year": 2030,
+      "condition": "rack_0p5",
+      "seed": 2030,
+      "rack_cost_mult": 0.5,
+      "module_test_h": 8.0,
+      "worker_cost_mult": 1.0,
+      "sec": 52.54306769999994,
+      "gap": 0.004659299482504995
+    },
+    {
+      "year": 2030,
+      "condition": "rack_1p5",
+      "seed": 2030,
+      "rack_cost_mult": 1.5,
+      "module_test_h": 8.0,
+      "worker_cost_mult": 1.0,
+      "sec": 67.33659130000024,
+      "gap": 0.004192997772135667
+    },
+    {
+      "year": 2030,
+      "condition": "rack_2p0",
+      "seed": 2030,
+      "rack_cost_mult": 2.0,
+      "module_test_h": 8.0,
+      "worker_cost_mult": 1.0,
+      "sec": 35.21446130000004,
+      "gap": 0.001262216899054524
+    },
+    {
+      "year": 2030,
+      "condition": "test_4h",
+      "seed": 2030,
+      "rack_cost_mult": 1.0,
+      "module_test_h": 4.0,
+      "worker_cost_mult": 1.0,
+      "sec": 9.577829100000145,
+      "gap": 0.0049511675134944096
+    },
+    {
+      "year": 2030,
+      "condition": "test_6h",
+      "seed": 2030,
+      "rack_cost_mult": 1.0,
+      "module_test_h": 6.0,
+      "worker_cost_mult": 1.0,
+      "sec": 54.43782060000012,
+      "gap": 0.004987525564921493
+    },
+    {
+      "year": 2030,
+      "condition": "rack_0p5_test_4h",
+      "seed": 2030,
+      "rack_cost_mult": 0.5,
+      "module_test_h": 4.0,
+      "worker_cost_mult": 1.0,
+      "sec": 48.75496120000025,
+      "gap": 0.003039165891408549
+    },
+    {
+      "year": 2030,
+      "condition": "rack_2p0_test_4h",
+      "seed": 2030,
+      "rack_cost_mult": 2.0,
+      "module_test_h": 4.0,
+      "worker_cost_mult": 1.0,
+      "sec": 33.03876189999983,
+      "gap": 0.0021904921406388877
+    },
+    {
+      "year": 2030,
+      "condition": "worker_0p8",
+      "seed": 2030,
+      "rack_cost_mult": 1.0,
+      "module_test_h": 8.0,
+      "worker_cost_mult": 0.8,
+      "sec": 44.542250700000295,
+      "gap": 0.0020766763180043502
+    },
+    {
+      "year": 2030,
+      "condition": "worker_1p2",
+      "seed": 2030,
+      "rack_cost_mult": 1.0,
+      "module_test_h": 8.0,
+      "worker_cost_mult": 1.2,
+      "sec": 44.108223499999895,
+      "gap": 0.0019575547238625322
+    },
+    {
+      "year": 2033,
+      "condition": "base",
+      "seed": 2033,
+      "rack_cost_mult": 1.0,
+      "module_test_h": 8.0,
+      "worker_cost_mult": 1.0,
+      "sec": 3.5494102000002385,
+      "gap": 0.0013251408593866172
+    },
+    {
+      "year": 2033,
+      "condition": "rack_2p0",
+      "seed": 2033,
+      "rack_cost_mult": 2.0,
+      "module_test_h": 8.0,
+      "worker_cost_mult": 1.0,
+      "sec": 4.553630500000054,
+      "gap": 2.642927382472072e-05
+    },
+    {
+      "year": 2033,
+      "condition": "test_4h",
+      "seed": 2033,
+      "rack_cost_mult": 1.0,
+      "module_test_h": 4.0,
+      "worker_cost_mult": 1.0,
+      "sec": 6.276781100000335,
+      "gap": 0.0012005820075859477
+    },
+    {
+      "year": 2033,
+      "condition": "rack_2p0_test_4h",
+      "seed": 2033,
+      "rack_cost_mult": 2.0,
+      "module_test_h": 4.0,
+      "worker_cost_mult": 1.0,
+      "sec": 6.41886360000035,
+      "gap": 0.0012005820075859477
+    },
+    {
+      "year": 2033,
+      "condition": "worker_1p2",
+      "seed": 2033,
+      "rack_cost_mult": 1.0,
+      "module_test_h": 8.0,
+      "worker_cost_mult": 1.2,
+      "sec": 3.849428699999862,
+      "gap": 0.0013251408593867521
+    },
+    {
+      "year": 2030,
+      "condition": "demand_low_base",
+      "demand_case": "low",
+      "seed_train": 2030,
+      "seed_oos": 17030,
+      "N": 50,
+      "N_oos": 300,
+      "rack_cost_mult": 1.0,
+      "module_test_h": 8.0,
+      "worker_cost_mult": 1.0,
+      "solve_sec": 58.30807619999996,
+      "gap": 0.002891582341773618
+    },
+    {
+      "year": 2030,
+      "condition": "demand_low_test_4h",
+      "demand_case": "low",
+      "seed_train": 2030,
+      "seed_oos": 17030,
+      "N": 50,
+      "N_oos": 300,
+      "rack_cost_mult": 1.0,
+      "module_test_h": 4.0,
+      "worker_cost_mult": 1.0,
+      "solve_sec": 47.494191099999625,
+      "gap": 0.002603812569464607
+    },
+    {
+      "year": 2030,
+      "condition": "demand_high_base",
+      "demand_case": "high",
+      "seed_train": 2030,
+      "seed_oos": 17030,
+      "N": 50,
+      "N_oos": 300,
+      "rack_cost_mult": 1.0,
+      "module_test_h": 8.0,
+      "worker_cost_mult": 1.0,
+      "solve_sec": 46.71365859999969,
+      "gap": 0.0026439136766509127
+    },
+    {
+      "year": 2030,
+      "condition": "demand_high_test_4h",
+      "demand_case": "high",
+      "seed_train": 2030,
+      "seed_oos": 17030,
+      "N": 50,
+      "N_oos": 300,
+      "rack_cost_mult": 1.0,
+      "module_test_h": 4.0,
+      "worker_cost_mult": 1.0,
+      "solve_sec": 23.869258900000204,
+      "gap": 0.002847915983411334
+    }
+  ],
+  "working_tree_dirty": true,
+  "note": "Run used the checked-out HEAD plus local uncommitted issue15 code changes; git commit field identifies the base HEAD."
+}

@@ -36,6 +36,20 @@ from battery_triage.m10_network import network as net
 C_FULL, C_MOD, C_BMS, C_QUICK = 26.1, 48.9, 18.2, 3.0
 
 
+def rack_cycles_per_window(module_test_h: float) -> float:
+    """Expected rack turns in an 8-hour test window (matches C1 capacity scaling)."""
+    return 8.0 / module_test_h if module_test_h < 8.0 else 1.0
+
+
+def horizon_window_count(window_times: np.ndarray, k: int, t_now: float, horizon_days: int,
+                         calendar_days: bool = False) -> int:
+    """Count planned starts from k, optionally ending at a calendar-day boundary."""
+    if not calendar_days:
+        return 2 * horizon_days
+    end = t_now + 24.0 * horizon_days
+    return max(1, int(np.searchsorted(window_times, end, side="left") - k))
+
+
 @dataclass
 class NetConfig:
     policy: str = "P4"
@@ -69,7 +83,10 @@ class NetConfig:
     horizon_days: int = 7
     milp_time: float = 10.0
     milp_max_wait: int = 600
+    milp_calendar_horizon: bool = False       # opt-in correction; default retains original C2
+    milp_objective: str = "base"              # base | sale | future
     cost_mult: float = 1.0                    # scales C_FULL and C_MOD (DOE)
+    route_lam: dict | None = None              # optional R2-only prices; None reuses lam
 
 
 class Center:
@@ -88,7 +105,7 @@ class Center:
         nW = len(W)
         self.capF, self.capR, self.capB = np.zeros(nW), np.zeros(nW), np.zeros(nW)
         self.offF, self.offR = np.zeros(nW), np.zeros(nW)
-        rack_mult = max(1, int(8.0 // tw.cfg.module_test_h))
+        rack_mult = rack_cycles_per_window(tw.cfg.module_test_h)
         for k in range(nW):
             F, R, B = tw.equip_at(self.W[k, 0], cid)
             self.capF[k] = self.offF[k] = F
@@ -131,7 +148,8 @@ class Center:
         F, R, B = self.tw.equip_at(t, self.id)
         if path == "F":
             return F * (2.0 if self.mode == "auto" else 2.0 * 5 / 7)
-        return min(R * max(1, int(8.0 // self.tw.cfg.module_test_h)), B * net.BENCH_PACKS_PER_DAY) * 5 / 7
+        return min(R * rack_cycles_per_window(self.tw.cfg.module_test_h),
+                   B * net.BENCH_PACKS_PER_DAY) * 5 / 7
 
     def reserve(self, cap: np.ndarray, used: np.ndarray, k: int, rng) -> int:
         """Use one unit in window k; with p_fail it breaks, is repaired and the test is rerun.
@@ -183,6 +201,13 @@ class NetTwin:
         self.daily = []        # (day, occ per center ...)
         self.solve_sec = []
         self.direct = 0
+        # Recognize operating costs in the year they occur, even if no label is posted.
+        self.cost_by_year: dict[int, dict[str, float]] = {}
+
+    def record_cost(self, t: float, category: str, amount: float) -> None:
+        year = self.year(t)
+        costs = self.cost_by_year.setdefault(year, {})
+        costs[category] = costs.get(category, 0.0) + float(amount)
 
     # ---------------- calendar and inputs
     def date(self, t: float) -> dt.date:
@@ -212,6 +237,15 @@ class NetTwin:
             self._lam_cache[key] = tuple(self.cfg.lam[ys[-1]].get(self.ids[j], (0.0, 0.0))) if ys else (0.0, 0.0)
         return self._lam_cache[key]
 
+    def route_lam_at(self, t: float, j: int) -> tuple:
+        """Routing price, optionally separated from the P4 inspection decision price."""
+        prices = self.cfg.route_lam
+        if prices is None:
+            return self.lam_at(t, j)
+        y = self.year(t)
+        ys = [x for x in sorted(prices) if x <= y]
+        return tuple(prices[ys[-1]].get(self.ids[j], (0.0, 0.0))) if ys else (0.0, 0.0)
+
     def ship_time(self, t: float) -> float:
         if not self.cfg.sale:
             return t
@@ -238,7 +272,11 @@ class NetTwin:
     def draw(self, t: float) -> int:
         p = net.bms_share_path(self.year(t), self.cfg.bms_case) if self.cfg.tier1 else 0.0
         src = self.bms_idx if self.rng.random() < p else self.nob_idx
-        return int(src[self.rng.integers(len(src))])
+        i = int(src[self.rng.integers(len(src))])
+        if self.cfg.tier1:
+            category, amount = ("tier1_bms", C_BMS) if self.P["has_bms"][i] else ("tier1_pulse", C_QUICK)
+            self.record_cost(t, category, amount)
+        return i
 
     def gains(self, i: int) -> tuple:
         cm = self.cfg.cost_mult
@@ -258,7 +296,7 @@ class NetTwin:
         nF, nM = self.gains(i)
         best, arg = -math.inf, 0
         for j, c in enumerate(self.C):
-            lF, lM = self.lam_at(t, j)
+            lF, lM = self.route_lam_at(t, j)
             rF, rM = c.rate_per_day("F", t), c.rate_per_day("M", t)
             wF = (len(c.qF) + c.transit) / rF if rF > 0 else math.inf
             wM = (len(c.qM) + c.transit) / rM if rM > 0 else math.inf
@@ -365,6 +403,9 @@ class NetTwin:
         self.C[j].occ -= 1
 
     def result(self, c: Center, k_res: int, pid: int, i: int, cost: float, how: str):
+        cm = self.cfg.cost_mult
+        inspection_cost = (C_FULL if how == "F" else C_MOD) * cm
+        self.record_cost(self.env.now, f"inspection_{how}", inspection_cost)
         t_res = c.Wt[k_res]
         yield self.env.timeout(max(0.0, t_res - self.env.now))
         v = float(self.P["v_best"][i]) if how == "F" else float(self.P["v_mod"][i])
@@ -413,9 +454,14 @@ class NetTwin:
         while c.arr_log and c.arr_log[0] < t - 7 * 24.0:
             c.arr_log.popleft()
         inflow = len(c.arr_log) / max(1.0, min(7.0, t / 24.0))
-        pl = plan_milp(u, P["g_full1"][ii], P["g_mod"][ii], c.W, k, 2 * cfg.horizon_days, c.capF, c.capB, c.capR,
+        horizon = horizon_window_count(c.Wt, k, self.env.now, cfg.horizon_days, cfg.milp_calendar_horizon)
+        lam_tail = self.lam_at(t, c.j) if cfg.milp_objective == "future" else (0.0, 0.0)
+        ship_time_fn = self.ship_time if cfg.milp_objective == "sale" else None
+        if cfg.milp_objective not in ("base", "sale", "future"):
+            raise ValueError(f"unknown milp_objective: {cfg.milp_objective}")
+        pl = plan_milp(u, P["g_full1"][ii], P["g_mod"][ii], c.W, k, horizon, c.capF, c.capB, c.capR,
                        Costs(c_full=C_FULL * cm, c_mod=C_MOD * cm, hold_day=cfg.hold_day), c.Wt[k],
-                       time_limit=cfg.milp_time, inflow=inflow)
+                       time_limit=cfg.milp_time, inflow=inflow, ship_time_fn=ship_time_fn, lambda_tail=lam_tail)
         self.solve_sec.append(pl.sec)
         now_set = set(pl.now.tolist())
         taken = set()
@@ -453,7 +499,7 @@ class NetTwin:
 
 
 def summarize(tw: NetTwin) -> tuple[dict, list[dict]]:
-    """Whole-horizon and per-year KPIs. Net = sale value - test costs - holding - transport (+ outside evaluation)."""
+    """Whole-horizon and per-year KPIs; test costs are booked when tier-1 or center tests start."""
     cfg = tw.cfg
     T = cfg.days * 24.0
     h = cfg.hold_day / 24.0
@@ -477,8 +523,13 @@ def summarize(tw: NetTwin) -> tuple[dict, list[dict]]:
         hold = h * (np.clip(np.minimum(tv, b) - np.maximum(ta, a), 0, None).sum()
                     + (np.clip(b - np.maximum(ua, a), 0, None).sum() if len(ua) else 0.0))
         rf = (ref[:, 0] >= a) & (ref[:, 0] < b) if len(ref) else np.array([], bool)
-        trans_y = trn[arr].sum() + (utr[uarr].sum() if len(ua) else 0.0)
-        net_y = val[lab].sum() - cost[lab].sum() - hold - trans_y + (ref[rf, 1].sum() if len(ref) else 0.0)
+        trans_y = (trn[arr].sum() + (utr[uarr].sum() if len(ua) else 0.0)
+                   + (ref[rf, 2].sum() if len(ref) else 0.0))
+        if hasattr(tw, "cost_by_year"):
+            booked_cost = float(sum(tw.cost_by_year.get(y, {}).values()))
+        else:  # compatibility for lightweight legacy fixtures
+            booked_cost = float(cost[lab].sum())
+        net_y = val[lab].sum() - booked_cost - hold - trans_y + (ref[rf, 1].sum() if len(ref) else 0.0)
         n_arr = int(arr.sum() + (uarr.sum() if len(ua) else 0) + (rf.sum() if len(ref) else 0))
         wl = np.where(tl < T, tl, T)[arr] - ta[arr]
         dd = [x for x in tw.daily if a <= x[0] * 24.0 < b]
@@ -498,13 +549,15 @@ def summarize(tw: NetTwin) -> tuple[dict, list[dict]]:
                          storage_mean=float(np.mean([sum(x[1:]) for x in dd])) if dd else float("nan"),
                          storage_max=int(max(sum(x[1:]) for x in dd)) if dd else 0,
                          unlabelled_end=int(sum(1 for u in U if u[1] < b))))
+    delays = [r["days_to_label"] for r in rows if math.isfinite(r["days_to_label"])]
+    mean_delay = float(np.mean(delays)) if delays else float("nan")
     tot = dict(policy=cfg.policy, routing=cfg.routing, rep=tw.rep,
                net_per_day=float(sum(r["net"] for r in rows) / cfg.days),
                # conservative end value (decision #50): packs still waiting at the end are credited with their
                # label-now value (tier-1 information), so a policy that leaves a backlog is not charged its full value
                terminal_per_day=float(sum(float(tw.P[f"v{int(tw.P['route1'][u[4]])}"][u[4]]) for u in U) / cfg.days),
                arrivals=int(sum(r["arrivals"] for r in rows)), refused=len(tw.refused), unlabelled_end=len(U),
-               days_to_label=float(np.nanmean([r["days_to_label"] for r in rows])),
+               days_to_label=mean_delay,
                over_rate=float(over[how != "UB"].mean()) if len(R) else float("nan"),
                storage_end=int(sum(c.occ for c in tw.C)),
                solve_max=max(tw.solve_sec) if tw.solve_sec else 0.0,

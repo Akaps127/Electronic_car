@@ -1,0 +1,26 @@
+{
+  "reps": 30,
+  "national": {
+    "cur_P0": {
+      "official_net_per_day": -243210.58041299556,
+      "corrected_net_per_day": -243440.7217896072,
+      "correction_per_day": -230.1413766116515,
+      "terminal_official_per_day": -171048.52942440732,
+      "terminal_corrected_per_day": -171278.67080101898
+    },
+    "cur_P4R2": {
+      "official_net_per_day": 164393.4400848668,
+      "corrected_net_per_day": 164392.4348469533,
+      "correction_per_day": -1.0052379134334235,
+      "terminal_official_per_day": 164481.83900120988,
+      "terminal_corrected_per_day": 164480.83376329642
+    }
+  },
+  "single_center_missing_cost_per_run": {
+    "P0": 0.0,
+    "P4": 174.17333333333337
+  },
+  "replay_max_abs_profit_diff": 8.731149137020111e-11,
+  "replay_all_arrivals_match": true,
+  "replay_all_end_unlabelled_match": true
+}

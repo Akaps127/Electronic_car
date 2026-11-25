@@ -1,0 +1,7 @@
+metric,reference_metric,max_abs_difference,tolerance,match
+corrected_net_after_equipment_per_day,net_after_equipment_per_day,1.7171259969472885e-09,1e-08,True
+arrivals,arrivals_audit,0.0,1e-08,True
+refused,refused_audit,0.0,1e-08,True
+unlabelled_end,unlabelled_end_audit,0.0,1e-08,True
+days_to_label,days_to_label_audit,0.0,1e-08,True
+terminal_value_total,terminal_value_total,2.9103830456733704e-11,1e-08,True

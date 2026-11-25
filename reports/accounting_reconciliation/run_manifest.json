@@ -1,0 +1,58 @@
+{
+  "created_utc": "2026-11-17T01:17:29.936818+00:00",
+  "git_head": "e9f995eb26a1e1a378604e32b523aadc9328541a",
+  "git_branch": "yehoon",
+  "exp7_paired": {
+    "paired_reps": 30,
+    "mean_difference": 335758.7594333083,
+    "ci95_low": 335371.67713741807,
+    "ci95_high": 336145.8417291986,
+    "wins": 30,
+    "losses": 0
+  },
+  "issue06_s1_paired": {
+    "paired_reps": 30,
+    "mean_difference": 46606.32437805613,
+    "ci95_low": 46573.23290647577,
+    "ci95_high": 46639.41584963649,
+    "wins": 30,
+    "losses": 0
+  },
+  "experiment7_operational_max_abs_change": 0.0,
+  "issue06_p0_flow_replay_rows": 30,
+  "m7_years_present": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033
+  ],
+  "existing_core_experiment_files_modified": false,
+  "inputs_sha256": {
+    "src/battery_triage/m9_twin/network_twin.py": "4ee1dcec40154a08316c1f6d5d30093519024bee5f71efe5c57b3b3f2d371c8e",
+    "scripts/accounting_reconcile_priority.py": "ea04b34546ba541f3d96273c4de384a5ce24a4836b63c2cbae79476233fe3af8",
+    "reports/exp7_main.csv": "0f9720b72bd663077270b5538ccb4f3357a345f07e57a9496d0c3dd85cb32835",
+    "reports/issue06_storage/replications.csv": "28503d2e632fa65d4bb8d8e10a1f3bc294a20bcd4856a4b12353fc4ee3b8fb6c",
+    "reports/issue08_p4_cost_lambda/issue08d_accounting/before_after_replications.csv": "f85e0296a6b47f224984be507746258ff0a2d6678a605e6bb4905972b4c66d82",
+    "reports/issue14_p4_profit_decomposition/run_level_accounting.csv": "5037b7c17bc0804d8af68a2d4eaa9e5700d4fc7517563fc375a353f145cec983"
+  },
+  "outputs_sha256": {
+    "accounting_reconciliation_final.md": "37a15a938a4c47b62667ad5fd7681d19510b494d70742ccd5a36549b200ff874",
+    "before_after_financial_results.csv": "13daca435f137449a3746868baf9c28f9d9259a3327408220f07cca1f6a0d8de",
+    "document_numbers_to_update.md": "986e45f238fdc5da2ce1bdd9dc8af37a768e6a367e6450a8a55a813baa1f1221",
+    "exp7_corrected_replay.csv": "8af113954d9a186c8c4fce9ca469556e7e0c53f251e3f271fa5480cec7a129ab",
+    "exp7_corrected_replay_yearly.csv": "abc48baafb19b0a48f1b8aa8472e56c26154c57b21a4944edcdeee1480f55e0b",
+    "experiment_accounting_audit.csv": "17a0f695c3e8e44aa16bf0499d3bc863f92cc087eb6f22c6a377288c29cfd9ec",
+    "issue06_s1_p0_corrected_replay.csv": "28275bb242f949b4e488bc264584125a1eb448645e4c8c83dbceda088bb064c8",
+    "issue06_s1_p0_corrected_replay_centers.csv": "027e17e5f2ed5868e003374030f5cd3593053e093abae225e908b119bf446017",
+    "issue06_s1_p0_corrected_replay_yearly.csv": "5d35358967f81e1831c39549495bf1af86f81c1aea58c8cae1ba731df2f2d120",
+    "issue14_profit_decomposition_reconciled.csv": "e91b333c2015f178146da487852d7c59a7eb8108fe1002c111ab4caed13cb7e8",
+    "ledger_correction_proposal.csv": "e8765f4a9a88cd4c8924eadca198af9924522309029d1a3a531c214b1eba4da8",
+    "m7_unfinished_fee_reconciliation_bounds.csv": "eec58294d6c01293200276ed18d2a99c4663e01ecd3ea2038971b79c72bb7ce8",
+    "policy_comparison_paired.csv": "a125fe2569d4dd6b0e233d5bb5db78ea146ca8949f24db42eb654d8aec4b8da8",
+    "priority_replay_manifest.json": "541453067640ef0f0061aaaaa5d3a696de752b7ca3c3e422ca2e2a008bf951ec",
+    "research_claims_validation.csv": "204c6ff07d0123a514d03425bfd46a17fb9389a8c4bcbe1a64de137cccb76bbd"
+  }
+}

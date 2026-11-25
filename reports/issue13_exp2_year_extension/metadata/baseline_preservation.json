@@ -1,0 +1,26 @@
+[
+  {
+    "path": "reports/exp2_runs_2030.csv",
+    "sha256": "1a3dc1ab0b66812a0d4f7d673128a51837d0d778fbc21c58dfa1e381c1931ff8",
+    "bytes": 359627,
+    "preserved_copy": "reports\\issue13_exp2_year_extension\\raw\\exp2_runs_2030.csv"
+  },
+  {
+    "path": "reports/exp2_runs_2033.csv",
+    "sha256": "519573c6982397f11d4483a852e4b3301d3b19c992ca6be1e19fed0aa625ea2f",
+    "bytes": 363972,
+    "preserved_copy": "reports\\issue13_exp2_year_extension\\raw\\exp2_runs_2033.csv"
+  },
+  {
+    "path": "reports/exp3_capacity_by_year.csv",
+    "sha256": "7d947f9ce1213640ed40f25a22c38a6a8f2a058959aea59a440ce05fbfd753d8",
+    "bytes": 708,
+    "preserved_copy": null
+  },
+  {
+    "path": "reports/exp4_main_years.csv",
+    "sha256": "b497ac0a0be6b60760a3318f9bcad042672c67fb8a65f7fd35a711316dd7114d",
+    "bytes": 249755,
+    "preserved_copy": null
+  }
+]

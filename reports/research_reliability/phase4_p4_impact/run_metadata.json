@@ -1,0 +1,20 @@
+{
+  "sim_reps": 30,
+  "days": 365,
+  "start": "2030-01-01",
+  "chambers": 2,
+  "pool_size": 600,
+  "posterior_samples": 400,
+  "voi_samples": 128,
+  "calibration_split_repeat": 0,
+  "datasets": [
+    "LFP_35Ah",
+    "LMO_10Ah",
+    "LMO_25Ah",
+    "LMO_26Ah",
+    "NMC_21Ah"
+  ],
+  "feasible_scenarios": 17,
+  "handoff": "reports/research_reliability/phase123_validation/phase123_p4_handoff_predictions.parquet",
+  "command": "uv run python reports/research_reliability/phase4_p4_impact/run_p4_impact.py"
+}

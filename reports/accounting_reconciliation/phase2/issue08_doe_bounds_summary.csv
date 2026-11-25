@@ -1,0 +1,4 @@
+experiment,scenario,comparison,points,old_gain_median,old_gain_min,corrected_gain_lower_min,points_lower_CI_positive,points_upper_CI_negative,points_CI_ambiguous,interpretation
+Exp8 DOE,200 design points,cur_P4R2-cur_P0,200,237642.930388935,60260.52253429566,60247.43343840524,200,0,0,all points robust positive
+Exp8 DOE,200 design points,des_P4R2-cur_P0,200,248192.13144745998,45951.638700765834,45936.85831720419,200,0,0,all points robust positive
+Exp8 DOE,200 design points,des_P4R2-cur_P4R2,200,8031.311879730594,-24827.888014744316,-24851.62119282651,138,61,1,mixed / inspect points

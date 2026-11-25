@@ -59,7 +59,8 @@ class Plan:
 
 def plan_milp(u: np.ndarray, gF: np.ndarray, gM: np.ndarray, W: np.ndarray, k0: int, horizon: int,
               cap_F: np.ndarray, cap_B: np.ndarray, cap_R: np.ndarray, cost: Costs, t_now: float,
-              time_limit: float = 60.0, hold: bool = True, inflow: float = 0.0) -> Plan:
+              time_limit: float = 60.0, hold: bool = True, inflow: float = 0.0,
+              ship_time_fn=None, lambda_tail: tuple[float, float] = (0.0, 0.0)) -> Plan:
     """One planning step. u, gF, gM: expected values per waiting pack. Windows k0..k0+horizon-1 are plannable.
     cap_*: free capacity per window index (already net of earlier commitments).
     hold: a pack may also wait beyond the horizon (D-12). Its value = best expected net gain, paid for with
@@ -77,12 +78,19 @@ def plan_milp(u: np.ndarray, gF: np.ndarray, gM: np.ndarray, W: np.ndarray, k0: 
     nv = n * (1 + nk + nm)
     c = np.zeros(nv)
     h = cost.hold_day / 24.0
+    # C2-A: charge from this decision point through the same monthly shipment
+    # rule as the network twin. The default path preserves the original C2.
+    ship_now = ship_time_fn(t_now) if ship_time_fn is not None else t_now
     for i in range(n):
-        c[i] = u[i]
+        c[i] = u[i] - h * (ship_now - t_now)
         for j, k in enumerate(ks):
-            c[n + i * nk + j] = u[i] + gF[i] - cost.c_full - h * (W[k + 1, 0] - t_now)
+            t_result = W[k + 1, 0]
+            t_cost = ship_time_fn(t_result) if ship_time_fn is not None else t_result
+            c[n + i * nk + j] = u[i] + gF[i] - cost.c_full - h * (t_cost - t_now)
         for j, k in enumerate(ks_m):
-            c[n + n * nk + i * nm + j] = u[i] + gM[i] - cost.c_mod - h * (W[k + 2, 0] - t_now)
+            t_result = W[k + 2, 0]
+            t_cost = ship_time_fn(t_result) if ship_time_fn is not None else t_result
+            c[n + n * nk + i * nm + j] = u[i] + gM[i] - cost.c_mod - h * (t_cost - t_now)
     if hold:
         # backlog per path: packs that prefer a path beyond its capacity in the horizon wait at its rate (D-12)
         days_h = max((W[ks[-1], 0] - W[ks[0], 0]) / 24.0, 1.0)
@@ -93,13 +101,17 @@ def plan_milp(u: np.ndarray, gF: np.ndarray, gM: np.ndarray, W: np.ndarray, k0: 
         prefF = ~prefM & (nF > 0)
         t_end = W[ks[-1] + 1, 0]
         hv = np.full(n, -np.inf)
-        for net, pref, cap in ((nF, prefF, capFh), (nM, prefM, capMh)):
+        for net, pref, cap, lam in ((nF, prefF, capFh, lambda_tail[0]),
+                                    (nM, prefM, capMh, lambda_tail[1])):
             excess = max(0.0, pref.sum() - cap)
             clear = cap / days_h - inflow * pref.mean()
             if excess > 0 and clear <= 1e-9:
                 continue                                       # backlog of this path never clears: no hold offer
             back = excess / clear if excess > 0 else 0.0
-            v = np.where(net > 0, u + net - h * (t_end + 24.0 * back - t_now), -np.inf)
+            # C2-B: lambda is a terminal shadow cost for service beyond the
+            # explicit horizon only. Current-window resource competition remains
+            # represented solely by the MILP capacity constraints above.
+            v = np.where(net > 0, u + net - h * (t_end + 24.0 * back - t_now) - lam, -np.inf)
             hv = np.maximum(hv, v)
     else:
         hv = np.full(n, -np.inf)

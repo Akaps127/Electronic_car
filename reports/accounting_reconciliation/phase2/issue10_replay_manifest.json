@@ -1,0 +1,28 @@
+{
+  "issue": 10,
+  "seed": 71,
+  "reps": 30,
+  "days": 2557,
+  "executed_arms": [
+    "S0 P4/R0",
+    "S0 P4/R2",
+    "S1 P4/R0"
+  ],
+  "reused_arm": "S1 P4/R2 from exact seed 71 reps 0-29 corrected under 8-D event accounting",
+  "storage": {
+    "KECO_SH": 1253,
+    "KECO_HS": 1253,
+    "KECO_JE": 1253,
+    "KECO_DS": 1252,
+    "POHANG": 3000
+  },
+  "source_head": "e9f995eb26a1e1a378604e32b523aadc9328541a",
+  "script": "scripts/accounting_reconcile_phase2_issue10.py",
+  "runtime_seconds": 634.5145659446716,
+  "outputs": [
+    "issue10_replay_runs.csv",
+    "issue10_replay_yearly.csv",
+    "issue10_replay_routed_flows.csv",
+    "issue10_replay_cost_events.csv"
+  ]
+}

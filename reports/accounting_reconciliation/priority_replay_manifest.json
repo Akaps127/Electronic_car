@@ -1,0 +1,25 @@
+{
+  "git_head": "e9f995eb26a1e1a378604e32b523aadc9328541a",
+  "git_branch": "yehoon",
+  "purpose": "Targeted event-time accounting replay for Experiment 7 and Issue 6 S1",
+  "seed": 71,
+  "reps": 30,
+  "workers": 6,
+  "accounting_code_sha256": "4ee1dcec40154a08316c1f6d5d30093519024bee5f71efe5c57b3b3f2d371c8e",
+  "inputs": {
+    "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+    "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+    "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3",
+    "reports/issue06_storage/replications.csv": "28503d2e632fa65d4bb8d8e10a1f3bc294a20bcd4856a4b12353fc4ee3b8fb6c",
+    "reports/exp7_main.csv": "0f9720b72bd663077270b5538ccb4f3357a345f07e57a9496d0c3dd85cb32835",
+    "reports/issue08_p4_cost_lambda/issue08d_accounting/before_after_replications.csv": "f85e0296a6b47f224984be507746258ff0a2d6678a605e6bb4905972b4c66d82"
+  },
+  "outputs": {
+    "exp7_corrected_replay.csv": "8af113954d9a186c8c4fce9ca469556e7e0c53f251e3f271fa5480cec7a129ab",
+    "exp7_corrected_replay_yearly.csv": "abc48baafb19b0a48f1b8aa8472e56c26154c57b21a4944edcdeee1480f55e0b",
+    "issue06_s1_p0_corrected_replay.csv": "28275bb242f949b4e488bc264584125a1eb448645e4c8c83dbceda088bb064c8",
+    "issue06_s1_p0_corrected_replay_centers.csv": "027e17e5f2ed5868e003374030f5cd3593053e093abae225e908b119bf446017",
+    "issue06_s1_p0_corrected_replay_yearly.csv": "5d35358967f81e1831c39549495bf1af86f81c1aea58c8cae1ba731df2f2d120"
+  },
+  "existing_files_modified": false
+}

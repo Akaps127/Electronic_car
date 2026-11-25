@@ -1,0 +1,10 @@
+check,passed,evidence
+phase1_zip_matches_folder,True,zip_files=11 matching_files=11
+phase1_lodo_48.6_62.5,True,legacy=0.486146 independent_group=0.624685
+phase1_p4_zero_inspection_flips,True,row=0 group=0
+phase1_p4_method_flips_0_and_1,True,row=0 group=1
+fit_predict_fold_saved_prediction_match,True,rows=560 max_quantile_absdiff=0 max_qhat_absdiff=0
+quantile_order_and_soc_band_qhat,True,ordered=True low_qhat=0.010918834 high_qhat=0.008289891
+phase1_legacy_calibration_sorting_difference_isolated,True,"calibration_quantile_crossings=195; original_unsorted_qhat=(0.0109188337,0.00828989105); phase1_sorted_qhat=(0.00954155011,0.00714061238); saved_M2_qhat=(0.0109188337,0.00828989105)"
+phase1_legacy_nonidentity_explained,True,"rows=56 max_endpoint_absdiff=0.00137728; central_quantiles_exact=True; expected_qhat_delta=0.00137728; reason=Phase1 computes calibration scores after sorting raw quantiles, original M2 computes scores before sorting"
+phase1_reported_coverage_reproduced_with_scope,True,"original_M2 pooled_random_one: coverage_all=0.488665, boundary=0.758242; phase1 legacy: coverage_all=0.486146, boundary=0.758242; seed=42, 397 groups/91 boundary groups"

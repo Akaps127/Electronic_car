@@ -1,0 +1,9 @@
+﻿dataset,calibration_n,comparison,n_reps,difference_usd_day,ci95_lo,ci95_hi
+LMO_10Ah,20,B_minus_A_P4,1,-2453.3946648612655,,
+LMO_10Ah,20,B_minus_A_P0,1,0.0,,
+LMO_10Ah,20,P4_minus_P0_B,1,780.9820186897732,,
+LMO_10Ah,20,P4_minus_P0_A,1,3234.3766835510387,,
+LMO_26Ah,10,B_minus_A_P4,1,878.7944201291684,,
+LMO_26Ah,10,B_minus_A_P0,1,0.0,,
+LMO_26Ah,10,P4_minus_P0_B,1,2762.1363897368255,,
+LMO_26Ah,10,P4_minus_P0_A,1,1883.3419696076571,,

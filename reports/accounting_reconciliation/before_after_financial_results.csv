@@ -1,0 +1,5 @@
+﻿experiment,scenario,policy,before_net_terminal_per_day,after_net_terminal_per_day,change_per_day,reps,accounting_basis
+7,current equipment; S0 unlimited,P0/R1,-171048.52942440732,-171278.69121556715,-230.1617911598296,30,event-time cost replay; terminal included
+7,current equipment; S0 unlimited,P4/R2,164481.83900120988,164480.06821774124,-1.7707834686443675,30,event-time cost replay; terminal included
+Supplement 6,S1 current finite storage; terminal included; C1 fixed,P0/R1,88899.78938921423,86762.44981158592,-2137.3395776283173,30,current NetTwin event-time replay
+Supplement 6,S1 current finite storage; terminal included; C1 fixed,P4/R2,134499.14287951138,133368.77418964205,-1130.3686898693131,30,8-D corrected cost events; matched seed/config/flows

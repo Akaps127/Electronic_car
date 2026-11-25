@@ -1,0 +1,47 @@
+{
+  "seed": 71,
+  "reps": 30,
+  "days": 2557,
+  "cases": [
+    "C1+P4+R0",
+    "C1+P4+R2"
+  ],
+  "scenarios": [
+    "S0_unlimited",
+    "S1_current"
+  ],
+  "storage": {
+    "KECO_SH": 1253,
+    "KECO_HS": 1253,
+    "KECO_JE": 1253,
+    "KECO_DS": 1252,
+    "POHANG": 3000
+  },
+  "workers": 6,
+  "reused_exact_issue06_arm": "S1_current P4+R2 seed 71 rep 0-29 from reports/issue06_storage/replications.csv and center_yearly.csv",
+  "git_head": "60e5779895f5a79d192625cff17a7bbcbffaf659",
+  "source_snapshot": "working tree copied to separate issue10-analysis workspace",
+  "artifacts_readonly": [
+    "reports/exp7_main.csv",
+    "reports/exp5_plan.csv",
+    "reports/exp5_centers.csv",
+    "reports/issue06_storage/*",
+    "reports/issue11_r2/*"
+  ],
+  "runtime_seconds": 2318.921332836151,
+  "sha256": {
+    "src/battery_triage/m9_twin/network_twin.py": "bdd1879c3c37a7a7d8c19f708bbb62cfcb0dbe5e407e8aa7879aa65869507191",
+    "src/battery_triage/m10_network/saa.py": "8146d384594e2b6c43f780ab3523e7de491145a3ff0857e4299d4645c7e2a70e",
+    "scripts/issue10_accounting.py": "5fbba58971a0f501ff370ef4eb2097c8280a10b4f1be508e8a091ef9a96cbc43",
+    "scripts/issue10_finalize.py": "07d6db8208831571c63bf160d0f9f2dc3d7fa8e603de62bb6b8bb75bce7a70f2",
+    "scripts/issue10_operating_tables.py": "826500908ba98821878fe81a9584898fff51c2156905d37da2791eaeec97c9a8",
+    "scripts/issue10_make_figures.py": "dafa22525d356d45b7aa6ea383ff69e7bb14d3839de2e013d591505799561813",
+    "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+    "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3",
+    "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+    "reports/exp7_main.csv": "0f9720b72bd663077270b5538ccb4f3357a345f07e57a9496d0c3dd85cb32835",
+    "reports/issue06_storage/replications.csv": "28503d2e632fa65d4bb8d8e10a1f3bc294a20bcd4856a4b12353fc4ee3b8fb6c",
+    "reports/issue06_storage/center_yearly.csv": "149fabe505404f0712d7f5e33a187e3a02ca6500e5d236dba3fb52af137cd57f",
+    "reports/issue11_r2/c1_routing_paired.csv": "0a0a5fbc68665d1d8ffed57dedd69602fffae839f26b609e8987c2d382666313"
+  }
+}

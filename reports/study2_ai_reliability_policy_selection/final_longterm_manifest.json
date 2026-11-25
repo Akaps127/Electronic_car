@@ -1,0 +1,55 @@
+{
+  "phase": "final",
+  "reps": 30,
+  "seed": "Twin(seed=42, rep=0..reps-1); common arrivals and pool sampling across P4/P0",
+  "calibration_split_repeat": 0,
+  "conditions": [
+    {
+      "dataset": "LMO_10Ah",
+      "n_cal": 20
+    },
+    {
+      "dataset": "LMO_26Ah",
+      "n_cal": 10
+    }
+  ],
+  "policies": {
+    "P4": "existing P4 unchanged",
+    "P0": "existing P0 comparator unchanged"
+  },
+  "horizon": {
+    "start": "2027-01-01",
+    "end_exclusive": "2034-01-01",
+    "days": 2557,
+    "rate_periods": "existing scripts.exp4_twin.rate_periods()",
+    "chambers": {
+      "day_0": 2
+    },
+    "base_parameters": "scripts.exp4_twin.base_cfg('P4')"
+  },
+  "pool": {
+    "size": 600,
+    "posterior_samples": 400,
+    "voi_samples": 128,
+    "seed": "42000 + dataset index*100 + calibration split repeat",
+    "crn_seed": "pool seed + 9000"
+  },
+  "code_commit_at_run": "afb909c41907491782d9f2a55404626b48d47ceb",
+  "source_sha256": {
+    "scripts/study2_longterm_policy.py": "6d1fd878020d4ff13795dc973bc91f6f07f7d33e1313a81f33c1af8a99fb32f9",
+    "reports/research_reliability/phase4_p4_impact/run_metadata.json": "61d36b77ea1e855509a109cfd2783d8a91d29ac782a8d8340f0fb0db0ea55796",
+    "reports/research_reliability/phase4_p4_impact/p4_paired_comparison.csv": "0d8070e648c3017bbf67d88f32a6eb23720a34baf79abf00cdb41b1ca07fe061",
+    "reports/research_reliability/phase123_validation/phase123_p4_handoff_predictions.parquet": "5d3b0d345d8588c8c6789c1b9e8ffa87dda8ebd222aa41d8dd9cf1d1c5744e11",
+    "reports/research_reliability/phase1_closeout/recalibration_split_details.csv": "7fe52d2ea81598b2bb5a9947974077f9b132306819ecce89d370dcba3daf2b58"
+  },
+  "outputs": [
+    "reports/study2_ai_reliability_policy_selection/final_longterm_replicates.csv",
+    "reports/study2_ai_reliability_policy_selection/final_longterm_yearly.csv",
+    "reports/study2_ai_reliability_policy_selection/final_longterm_paired_differences.csv"
+  ],
+  "limitations": [
+    "calibration split uncertainty excluded (repeat 0 fixed)",
+    "calibration acquisition is preloaded; completion-gated activation and acquisition queue/cost are not modeled",
+    "virtual stream resamples 13-25 held-out PulseBat physical groups, not field packs"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033
+  ],
+  "policies": [
+    "P0",
+    "P4"
+  ],
+  "reps_per_year": 30,
+  "evaluation_days": 335,
+  "source_csv": "reports/issue14_p4_profit_decomposition/run_level_accounting.csv",
+  "simulation_rerun": false,
+  "fees_usd": {
+    "quick": 3.0,
+    "bms": 18.2,
+    "full": 26.1
+  },
+  "accounting_basis": "Completed tests on post-warm-up arrival packs unfinished at horizon; exclude tests merely requested but not completed",
+  "source_sha256": "5037b7c17bc0804d8af68a2d4eaa9e5700d4fc7517563fc375a353f145cec983",
+  "m7_sha256": "842a60a16be793cbada03f3f028b3a7a07c38185c36dc30e7774d9fd59a665b5"
+}

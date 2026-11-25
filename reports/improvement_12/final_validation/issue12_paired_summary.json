@@ -1,0 +1,73 @@
+{
+  "generated_from": "reports\\improvement_12\\final_validation\\raw\\issue12_followup_experiments.csv",
+  "confidence_interval": "two-sided paired Student t, 95%",
+  "s0_reps": [
+    0,
+    1,
+    2
+  ],
+  "s1_reps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "summaries": {
+    "S0 C2-B minus C2-Base net, terminal excluded": {
+      "n": 3,
+      "mean": 2564.9087866737973,
+      "sd": 80.29392590430732,
+      "ci95_low": 2365.447617310421,
+      "ci95_high": 2764.369956037174,
+      "positive_pairs": 3,
+      "negative_pairs": 0,
+      "zero_pairs": 0
+    },
+    "S0 C2-B minus P4 net, terminal excluded": {
+      "n": 3,
+      "mean": -1358.4527826414076,
+      "sd": 11.722402317415117,
+      "ci95_low": -1387.5728443104078,
+      "ci95_high": -1329.3327209724073,
+      "positive_pairs": 0,
+      "negative_pairs": 3,
+      "zero_pairs": 0
+    },
+    "S0 C2-Base minus P4 net, terminal excluded": {
+      "n": 3,
+      "mean": -3923.3615693152046,
+      "sd": 84.80335385883562,
+      "ci95_low": -4134.024778718846,
+      "ci95_high": -3712.6983599115633,
+      "positive_pairs": 0,
+      "negative_pairs": 3,
+      "zero_pairs": 0
+    },
+    "S1 C2-Base minus P4 net, terminal excluded": {
+      "n": 10,
+      "mean": -63.814478743338256,
+      "sd": 37.02525820453947,
+      "ci95_low": -90.30075289530258,
+      "ci95_high": -37.32820459137393,
+      "positive_pairs": 0,
+      "negative_pairs": 10,
+      "zero_pairs": 0
+    },
+    "S1 C2-Base minus P4 net, terminal included": {
+      "n": 10,
+      "mean": 127.30915543031297,
+      "sd": 37.341680069404134,
+      "ci95_low": 100.5965267121176,
+      "ci95_high": 154.02178414850835,
+      "positive_pairs": 10,
+      "negative_pairs": 0,
+      "zero_pairs": 0
+    }
+  }
+}

@@ -1,0 +1,2 @@
+scenario,metric,R2_minus_R0,ci95_low,ci95_high,wins,paired_reps
+S0_unlimited,net_terminal_after_equip,-2810.0605343597836,-2816.5852523178282,-2803.535816401739,0,30

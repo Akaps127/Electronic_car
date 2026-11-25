@@ -1,0 +1,184 @@
+[
+  {
+    "year": 2027,
+    "reps": 30,
+    "policies": [
+      "P0",
+      "P4"
+    ],
+    "streams": [
+      "MIXED5"
+    ],
+    "seed": 42,
+    "lambda_full": 0.0,
+    "raw_csv": "reports\\issue13_exp2_year_extension\\raw\\exp2_runs_2027.csv",
+    "raw_sha256": "319cccb750cb1f9189bfaef2ff6f438ad68b7cbf7cff461eab253fba3ceb74b6",
+    "run_json": "reports\\issue13_exp2_year_extension\\metadata\\run_2027\\run.json",
+    "run_json_sha256": "aef3a4d33cde9d460bd05a8c085f2b22df7961ad040041e3d04466a7d2bd7630",
+    "code_sha256": "ecddbf1fa2369fab0ff58fa25158ae39f90a96cdfb631a2bd6b53014e6e3978a",
+    "sim_sha256": "842a60a16be793cbada03f3f028b3a7a07c38185c36dc30e7774d9fd59a665b5",
+    "voi_sha256": "f900b14e2f8a67aa50626d55b4f64ebe8e6035507330edad9bcab0bdc31973c6",
+    "exp2_runner_sha256": "47dfda0f87acc11c6b5495e272a7c8dcf465e105c83a6d404fd9afe3232d9815",
+    "m2_oof_sha256": "f10ba5465c5d3d80d7032c509bbb97f8a25b586810e00d22f954692810980658",
+    "base_config_sha256": "a72cd904d5c80a738aa3ac625052f0a6ab67127b2a35a0f92d5f2d7fe2c026ad",
+    "runner_sha256": "4dedf2a73d49ba43b94f28e285943ec4d3baf1d6f12510ddb9d55da239508dfc",
+    "analyzer_sha256": "f8bf370f1e430c099770db72a1b82423df769ea7e0a1a7b4c4aae9d1eb72ea88",
+    "repository_commit": "e9f995eb26a1e1a378604e32b523aadc9328541a"
+  },
+  {
+    "year": 2028,
+    "reps": 30,
+    "policies": [
+      "P0",
+      "P4"
+    ],
+    "streams": [
+      "MIXED5"
+    ],
+    "seed": 42,
+    "lambda_full": 0.0078033774209047,
+    "raw_csv": "reports\\issue13_exp2_year_extension\\raw\\exp2_runs_2028.csv",
+    "raw_sha256": "909d337e8074703595a59e823d6be24ed7be05f56a251c25279c6774a71df847",
+    "run_json": "reports\\issue13_exp2_year_extension\\metadata\\run_2028\\run.json",
+    "run_json_sha256": "71f5a5befa45bb92e7bd6ac78e6e2197e75cb5f2745b73fb388f73ffd893a560",
+    "code_sha256": "ecddbf1fa2369fab0ff58fa25158ae39f90a96cdfb631a2bd6b53014e6e3978a",
+    "sim_sha256": "842a60a16be793cbada03f3f028b3a7a07c38185c36dc30e7774d9fd59a665b5",
+    "voi_sha256": "f900b14e2f8a67aa50626d55b4f64ebe8e6035507330edad9bcab0bdc31973c6",
+    "exp2_runner_sha256": "47dfda0f87acc11c6b5495e272a7c8dcf465e105c83a6d404fd9afe3232d9815",
+    "m2_oof_sha256": "f10ba5465c5d3d80d7032c509bbb97f8a25b586810e00d22f954692810980658",
+    "base_config_sha256": "a72cd904d5c80a738aa3ac625052f0a6ab67127b2a35a0f92d5f2d7fe2c026ad",
+    "runner_sha256": "4dedf2a73d49ba43b94f28e285943ec4d3baf1d6f12510ddb9d55da239508dfc",
+    "analyzer_sha256": "f8bf370f1e430c099770db72a1b82423df769ea7e0a1a7b4c4aae9d1eb72ea88",
+    "repository_commit": "e9f995eb26a1e1a378604e32b523aadc9328541a"
+  },
+  {
+    "year": 2029,
+    "reps": 30,
+    "policies": [
+      "P0",
+      "P4"
+    ],
+    "streams": [
+      "MIXED5"
+    ],
+    "seed": 42,
+    "lambda_full": 0.6285748729176677,
+    "raw_csv": "reports\\issue13_exp2_year_extension\\raw\\exp2_runs_2029.csv",
+    "raw_sha256": "82910ce3851efa536dbf0d5047a3e1b82069ebc9eb377ea875e3a9af935bc0f9",
+    "run_json": "reports\\issue13_exp2_year_extension\\metadata\\run_2029\\run.json",
+    "run_json_sha256": "c137bddc27fe3720a1c29c399f2b784e890cf8c417a2ce7fc6af9c17e34089f4",
+    "code_sha256": "ecddbf1fa2369fab0ff58fa25158ae39f90a96cdfb631a2bd6b53014e6e3978a",
+    "sim_sha256": "842a60a16be793cbada03f3f028b3a7a07c38185c36dc30e7774d9fd59a665b5",
+    "voi_sha256": "f900b14e2f8a67aa50626d55b4f64ebe8e6035507330edad9bcab0bdc31973c6",
+    "exp2_runner_sha256": "47dfda0f87acc11c6b5495e272a7c8dcf465e105c83a6d404fd9afe3232d9815",
+    "m2_oof_sha256": "f10ba5465c5d3d80d7032c509bbb97f8a25b586810e00d22f954692810980658",
+    "base_config_sha256": "a72cd904d5c80a738aa3ac625052f0a6ab67127b2a35a0f92d5f2d7fe2c026ad",
+    "runner_sha256": "4dedf2a73d49ba43b94f28e285943ec4d3baf1d6f12510ddb9d55da239508dfc",
+    "analyzer_sha256": "f8bf370f1e430c099770db72a1b82423df769ea7e0a1a7b4c4aae9d1eb72ea88",
+    "repository_commit": "e9f995eb26a1e1a378604e32b523aadc9328541a"
+  },
+  {
+    "year": 2030,
+    "reps": 30,
+    "policies": [
+      "P0",
+      "P4"
+    ],
+    "streams": [
+      "MIXED5"
+    ],
+    "seed": 42,
+    "lambda_full": 4.358788651396364,
+    "raw_csv": "reports\\issue13_exp2_year_extension\\raw\\exp2_runs_2030.csv",
+    "raw_sha256": "fa616f01984551d7be5426b2dc6640fa2a79b93fb67bef683e92743f76e8b98f",
+    "run_json": "reports\\issue13_exp2_year_extension\\metadata\\run_2030\\run.json",
+    "run_json_sha256": "65ce7bf96c5206e1bdc121f71e5b3aac52f46fdccae7de927c35bb56517b0992",
+    "code_sha256": "ecddbf1fa2369fab0ff58fa25158ae39f90a96cdfb631a2bd6b53014e6e3978a",
+    "sim_sha256": "842a60a16be793cbada03f3f028b3a7a07c38185c36dc30e7774d9fd59a665b5",
+    "voi_sha256": "f900b14e2f8a67aa50626d55b4f64ebe8e6035507330edad9bcab0bdc31973c6",
+    "exp2_runner_sha256": "47dfda0f87acc11c6b5495e272a7c8dcf465e105c83a6d404fd9afe3232d9815",
+    "m2_oof_sha256": "f10ba5465c5d3d80d7032c509bbb97f8a25b586810e00d22f954692810980658",
+    "base_config_sha256": "a72cd904d5c80a738aa3ac625052f0a6ab67127b2a35a0f92d5f2d7fe2c026ad",
+    "runner_sha256": "4dedf2a73d49ba43b94f28e285943ec4d3baf1d6f12510ddb9d55da239508dfc",
+    "analyzer_sha256": "f8bf370f1e430c099770db72a1b82423df769ea7e0a1a7b4c4aae9d1eb72ea88",
+    "repository_commit": "e9f995eb26a1e1a378604e32b523aadc9328541a"
+  },
+  {
+    "year": 2031,
+    "reps": 30,
+    "policies": [
+      "P0",
+      "P4"
+    ],
+    "streams": [
+      "MIXED5"
+    ],
+    "seed": 42,
+    "lambda_full": 10.771581037355686,
+    "raw_csv": "reports\\issue13_exp2_year_extension\\raw\\exp2_runs_2031.csv",
+    "raw_sha256": "e24ec345a443b7e23b3351b40a5668ca350c5a52ac847362919931f53cdea1c1",
+    "run_json": "reports\\issue13_exp2_year_extension\\metadata\\run_2031\\run.json",
+    "run_json_sha256": "2f1388e9733c7565db8626daab8c62a0fa90abbd5309549c1c38b7125ca35d5d",
+    "code_sha256": "ecddbf1fa2369fab0ff58fa25158ae39f90a96cdfb631a2bd6b53014e6e3978a",
+    "sim_sha256": "842a60a16be793cbada03f3f028b3a7a07c38185c36dc30e7774d9fd59a665b5",
+    "voi_sha256": "f900b14e2f8a67aa50626d55b4f64ebe8e6035507330edad9bcab0bdc31973c6",
+    "exp2_runner_sha256": "47dfda0f87acc11c6b5495e272a7c8dcf465e105c83a6d404fd9afe3232d9815",
+    "m2_oof_sha256": "f10ba5465c5d3d80d7032c509bbb97f8a25b586810e00d22f954692810980658",
+    "base_config_sha256": "a72cd904d5c80a738aa3ac625052f0a6ab67127b2a35a0f92d5f2d7fe2c026ad",
+    "runner_sha256": "4dedf2a73d49ba43b94f28e285943ec4d3baf1d6f12510ddb9d55da239508dfc",
+    "analyzer_sha256": "f8bf370f1e430c099770db72a1b82423df769ea7e0a1a7b4c4aae9d1eb72ea88",
+    "repository_commit": "e9f995eb26a1e1a378604e32b523aadc9328541a"
+  },
+  {
+    "year": 2032,
+    "reps": 30,
+    "policies": [
+      "P0",
+      "P4"
+    ],
+    "streams": [
+      "MIXED5"
+    ],
+    "seed": 42,
+    "lambda_full": 13.974352509538173,
+    "raw_csv": "reports\\issue13_exp2_year_extension\\raw\\exp2_runs_2032.csv",
+    "raw_sha256": "99545930b3368fb2b7f3234a7c0a0c240f3d09c4e8f36084b6cb6545bfe2cb59",
+    "run_json": "reports\\issue13_exp2_year_extension\\metadata\\run_2032\\run.json",
+    "run_json_sha256": "c2c6a7d669573d44e03872eef54b436976688f53554ac117ae116b48d19524a1",
+    "code_sha256": "ecddbf1fa2369fab0ff58fa25158ae39f90a96cdfb631a2bd6b53014e6e3978a",
+    "sim_sha256": "842a60a16be793cbada03f3f028b3a7a07c38185c36dc30e7774d9fd59a665b5",
+    "voi_sha256": "f900b14e2f8a67aa50626d55b4f64ebe8e6035507330edad9bcab0bdc31973c6",
+    "exp2_runner_sha256": "47dfda0f87acc11c6b5495e272a7c8dcf465e105c83a6d404fd9afe3232d9815",
+    "m2_oof_sha256": "f10ba5465c5d3d80d7032c509bbb97f8a25b586810e00d22f954692810980658",
+    "base_config_sha256": "a72cd904d5c80a738aa3ac625052f0a6ab67127b2a35a0f92d5f2d7fe2c026ad",
+    "runner_sha256": "4dedf2a73d49ba43b94f28e285943ec4d3baf1d6f12510ddb9d55da239508dfc",
+    "analyzer_sha256": "f8bf370f1e430c099770db72a1b82423df769ea7e0a1a7b4c4aae9d1eb72ea88",
+    "repository_commit": "e9f995eb26a1e1a378604e32b523aadc9328541a"
+  },
+  {
+    "year": 2033,
+    "reps": 30,
+    "policies": [
+      "P0",
+      "P4"
+    ],
+    "streams": [
+      "MIXED5"
+    ],
+    "seed": 42,
+    "lambda_full": 14.29403549902896,
+    "raw_csv": "reports\\issue13_exp2_year_extension\\raw\\exp2_runs_2033.csv",
+    "raw_sha256": "31861da000c799565d8524a523c770b0f94a054499a00b36d7046bf10259b757",
+    "run_json": "reports\\issue13_exp2_year_extension\\metadata\\run_2033\\run.json",
+    "run_json_sha256": "781c948eb20ac9d7b3144c81dec40f25f293bddf3b663edea5c464718f380a6f",
+    "code_sha256": "ecddbf1fa2369fab0ff58fa25158ae39f90a96cdfb631a2bd6b53014e6e3978a",
+    "sim_sha256": "842a60a16be793cbada03f3f028b3a7a07c38185c36dc30e7774d9fd59a665b5",
+    "voi_sha256": "f900b14e2f8a67aa50626d55b4f64ebe8e6035507330edad9bcab0bdc31973c6",
+    "exp2_runner_sha256": "47dfda0f87acc11c6b5495e272a7c8dcf465e105c83a6d404fd9afe3232d9815",
+    "m2_oof_sha256": "f10ba5465c5d3d80d7032c509bbb97f8a25b586810e00d22f954692810980658",
+    "base_config_sha256": "a72cd904d5c80a738aa3ac625052f0a6ab67127b2a35a0f92d5f2d7fe2c026ad",
+    "runner_sha256": "4dedf2a73d49ba43b94f28e285943ec4d3baf1d6f12510ddb9d55da239508dfc",
+    "analyzer_sha256": "f8bf370f1e430c099770db72a1b82423df769ea7e0a1a7b4c4aae9d1eb72ea88",
+    "repository_commit": "e9f995eb26a1e1a378604e32b523aadc9328541a"
+  }
+]

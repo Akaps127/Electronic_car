@@ -1,0 +1,18 @@
+{
+  "replications_complete": true,
+  "paired_seed_sets_identical": true,
+  "max_legacy_net_rebuild_error_usd_per_day": 2.9103830456733704e-11,
+  "max_corrected_net_identity_error_usd_per_day": 2.9103830456733704e-11,
+  "max_decision_metric_change": 0.0,
+  "max_tier1_status_reconciliation_error_usd": 1.4741625818714965e-05,
+  "max_started_direct_reconciliation_error_usd": 0.0,
+  "max_generated_battery_status_count_error": 2.4354085326194763e-07,
+  "max_same_seed_tier1_cost_spread_across_arms_usd": 0.0,
+  "tier1_type_audit_complete": true,
+  "max_tier1_bms_pulse_status_reconciliation_error_usd": 3.344845026731491e-06,
+  "max_tier1_type_count_reconciliation_error_packs": 0.0,
+  "max_tier1_type_generated_cost_error_usd": 9.313225746154785e-10,
+  "c1_lambda_is_not_cash_cost_category": true,
+  "outside_service_fee_per_refused_pack_usd": 450.0,
+  "ledger_csv_modified_by_this_task": false
+}

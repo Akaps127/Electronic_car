@@ -1,0 +1,37 @@
+{
+  "mode": "flow_price",
+  "rebuild_only": true,
+  "created_at": "2026-11-23T01:47:39",
+  "seed": 71,
+  "years": [
+    2030
+  ],
+  "pool_sha256": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+  "source_replications_sha256": "67f3ab0311f0d0cebe7c30f0829cb8f1694b0af4547f55744f40841ccd0116eb",
+  "analysis_script_sha256": "56533401e3eef3ba12a90e31a2fd5bfda1844874aa31253a50d8abfe7ca629b2",
+  "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+  "rows": 250,
+  "repetitions_by_condition": {
+    "flow_0.75_price_0.5": 5,
+    "flow_0.75_price_1": 5,
+    "flow_0.75_price_1.5": 5,
+    "flow_0.75_price_2": 5,
+    "flow_1.25_price_0.5": 5,
+    "flow_1.25_price_1": 5,
+    "flow_1.25_price_1.5": 5,
+    "flow_1.25_price_2": 5,
+    "flow_1.5_price_0.5": 5,
+    "flow_1.5_price_1": 5,
+    "flow_1.5_price_1.5": 5,
+    "flow_1.5_price_2": 5,
+    "flow_1_price_0.5": 5,
+    "flow_1_price_1": 30,
+    "flow_1_price_1.5": 5,
+    "flow_1_price_2": 5,
+    "flow_2_price_0.5": 5,
+    "flow_2_price_1": 5,
+    "flow_2_price_1.5": 5,
+    "flow_2_price_2": 5
+  },
+  "note": "Statistics rebuilt from checkpointed per-replication rows; no simulations rerun."
+}

@@ -1,0 +1,548 @@
+{
+  "runs": [
+    {
+      "stage": "storage",
+      "reps": 5,
+      "years": "7",
+      "seed": 811,
+      "capacities": [
+        "0.5",
+        "0.75",
+        "1",
+        "1.25",
+        "1.5",
+        "2",
+        "3",
+        "unlimited"
+      ],
+      "shares": [
+        "base",
+        "0.3",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "a870757d4ee1eb774258856f9936fd2adba097634b456a62dea627d15f394df5",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      }
+    },
+    {
+      "stage": "storage",
+      "reps": 1,
+      "years": "7",
+      "seed": 811,
+      "capacities": [
+        "0.5",
+        "0.75",
+        "1",
+        "1.25",
+        "1.5",
+        "2",
+        "3",
+        "unlimited"
+      ],
+      "shares": [
+        "base",
+        "0.3",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7"
+      ],
+      "include_noncapital": false,
+      "max_cells": 1,
+      "workers": 2,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "9eb523cb07385767c3b6960564e057b64ef19f1fa0243e7fc749cb1273e0cfef",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 2
+    },
+    {
+      "stage": "storage",
+      "reps": 5,
+      "years": "7",
+      "seed": 811,
+      "capacities": [
+        "0.5",
+        "0.75",
+        "1",
+        "1.25",
+        "1.5",
+        "2",
+        "3",
+        "unlimited"
+      ],
+      "shares": [
+        "base",
+        "0.3",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "9eb523cb07385767c3b6960564e057b64ef19f1fa0243e7fc749cb1273e0cfef",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 78
+    },
+    {
+      "stage": "demand",
+      "reps": 5,
+      "years": "2033",
+      "seed": 811,
+      "capacities": [
+        "0.5",
+        "0.75",
+        "1",
+        "1.25",
+        "1.5",
+        "2",
+        "3",
+        "unlimited"
+      ],
+      "shares": [
+        "base",
+        "0.3",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7"
+      ],
+      "include_noncapital": true,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "9eb523cb07385767c3b6960564e057b64ef19f1fa0243e7fc749cb1273e0cfef",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 70
+    },
+    {
+      "stage": "storage",
+      "reps": 1,
+      "years": "7",
+      "seed": 71,
+      "capacities": [
+        "unlimited",
+        "1"
+      ],
+      "shares": [
+        "base",
+        "0.3",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 4,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "9eb523cb07385767c3b6960564e057b64ef19f1fa0243e7fc749cb1273e0cfef",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 4
+    },
+    {
+      "stage": "storage",
+      "reps": 30,
+      "years": "7",
+      "seed": 71,
+      "capacities": [
+        "unlimited",
+        "1"
+      ],
+      "shares": [
+        "base",
+        "0.3",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "d0bbaa37142c1b5b7271cb24ddbbb970719df80e72a86000ce376b2c477a4f79",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 116
+    },
+    {
+      "stage": "demand",
+      "reps": 30,
+      "years": "2033",
+      "seed": 811,
+      "capacities": [
+        "0.5",
+        "0.75",
+        "1",
+        "1.25",
+        "1.5",
+        "2",
+        "3",
+        "unlimited"
+      ],
+      "shares": [
+        "base",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "d0bbaa37142c1b5b7271cb24ddbbb970719df80e72a86000ce376b2c477a4f79",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 250
+    },
+    {
+      "stage": "storage",
+      "reps": 30,
+      "years": "7",
+      "seed": 71,
+      "capacities": [
+        "0.75",
+        "3"
+      ],
+      "shares": [
+        "base",
+        "0.3",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "d0bbaa37142c1b5b7271cb24ddbbb970719df80e72a86000ce376b2c477a4f79",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 120
+    },
+    {
+      "stage": "joint",
+      "reps": 5,
+      "years": "2033",
+      "seed": 811,
+      "capacities": [
+        "0.75",
+        "1",
+        "3",
+        "unlimited"
+      ],
+      "shares": [
+        "base",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "ef04b8a0e2d6ef312ffde07a71f9f44e9c902a004b3269373b6cd614e0013f9a",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 200
+    },
+    {
+      "stage": "joint",
+      "reps": 5,
+      "years": "2033",
+      "seed": 811,
+      "capacities": [
+        "0.75",
+        "1",
+        "3",
+        "unlimited"
+      ],
+      "shares": [
+        "base",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "db1e52455dd24c3cb9e58ab7b8e7b3ab219f1be99af1c40d495382600ba091a9",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 200
+    },
+    {
+      "stage": "joint",
+      "reps": 30,
+      "years": "2033",
+      "seed": 811,
+      "capacities": [
+        "0.75",
+        "1",
+        "3",
+        "unlimited"
+      ],
+      "shares": [
+        "base",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "db1e52455dd24c3cb9e58ab7b8e7b3ab219f1be99af1c40d495382600ba091a9",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 1000
+    },
+    {
+      "stage": "storage",
+      "reps": 5,
+      "years": "7",
+      "seed": 71,
+      "capacities": [
+        "0.85",
+        "0.9",
+        "0.95"
+      ],
+      "shares": [
+        "base",
+        "0.3",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "db1e52455dd24c3cb9e58ab7b8e7b3ab219f1be99af1c40d495382600ba091a9",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 30
+    },
+    {
+      "stage": "demand",
+      "reps": 5,
+      "years": "2033",
+      "seed": 811,
+      "capacities": [
+        "0.5",
+        "0.75",
+        "1",
+        "1.25",
+        "1.5",
+        "2",
+        "3",
+        "unlimited"
+      ],
+      "shares": [
+        "0.45",
+        "0.47",
+        "0.48",
+        "0.49"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "db1e52455dd24c3cb9e58ab7b8e7b3ab219f1be99af1c40d495382600ba091a9",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 40
+    },
+    {
+      "stage": "storage",
+      "reps": 30,
+      "years": "7",
+      "seed": 71,
+      "capacities": [
+        "0.9"
+      ],
+      "shares": [
+        "base",
+        "0.3",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "db1e52455dd24c3cb9e58ab7b8e7b3ab219f1be99af1c40d495382600ba091a9",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 50
+    },
+    {
+      "stage": "demand",
+      "reps": 30,
+      "years": "2033",
+      "seed": 811,
+      "capacities": [
+        "0.5",
+        "0.75",
+        "1",
+        "1.25",
+        "1.5",
+        "2",
+        "3",
+        "unlimited"
+      ],
+      "shares": [
+        "0.49",
+        "0.495"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "db1e52455dd24c3cb9e58ab7b8e7b3ab219f1be99af1c40d495382600ba091a9",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 110
+    },
+    {
+      "stage": "joint",
+      "reps": 30,
+      "years": "7",
+      "seed": 811,
+      "capacities": [
+        "1"
+      ],
+      "shares": [
+        "0.4",
+        "0.6"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_routing_boundary.py": "db1e52455dd24c3cb9e58ab7b8e7b3ab219f1be99af1c40d495382600ba091a9",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 120
+    }
+  ],
+  "seven_year_equipment_annualization": "mean annual C1 cost / 365, matching Issue 10"
+}

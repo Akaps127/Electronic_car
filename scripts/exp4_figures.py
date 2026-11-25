@@ -130,14 +130,14 @@ def fig_error():
     for p, col, lab in [("P4", P4C, LBL["P4"]), ("P1", P1C, LBL["P1"]), ("P0", viz.BASELINE_GRAY, LBL["P0"])]:
         a1.plot(m.index, m[p] * 100, marker="o", ms=6, color=col, lw=2.4 if p == "P4" else 1.8, label=lab)
     a1.axhline(5, color=viz.GRADE_COLORS["RC"], lw=1.4, ls="--")
-    a1.text(5.0, 4.3, "법 기준 5% (F05, 결정 #33)", color=viz.GRADE_COLORS["RC"], fontsize=8.8, ha="right", va="top")
+    a1.text(5.0, 4.3, "연구상 품질관리 기준 5% (결정 #34)", color=viz.GRADE_COLORS["RC"], fontsize=8.8, ha="right", va="top")
     xs = np.linspace(1, 5, 401); yi = np.interp(xs, m.index, m["P4"])
     k5 = float(xs[np.argmax(yi > 0.05)])
     a1.axvline(k5, color=P4C, lw=1, ls=":")
     a1.text(k5 + 0.08, 0.6, f"P4가 기준을 넘는 지점\n실제 오차 = 모델 생각의 {k5:.1f}배", fontsize=8.8, color=viz.TEXT_SECONDARY, va="bottom")
     a1.set_xlabel("모델이 과신하는 정도 (실제 오차 ÷ 모델이 생각하는 오차)"); a1.set_ylabel("과대 판정률 (%)")
     a1.set_xticks([1, 1.5, 2, 3, 5]); a1.legend(loc="upper left", fontsize=8.3)
-    viz.titled(a1, f"모델이 자기 오차를 {k5:.1f}배 넘게 과신하면 법 기준이 깨진다", "합성 ②: 실제 SOH를 모델 범위보다 더 흩뜨림 (10회)")
+    viz.titled(a1, f"모델이 자기 오차를 {k5:.1f}배 넘게 과신하면 연구상 5% 기준을 넘는다", "합성 ②: 실제 SOH를 모델 범위보다 더 흩뜨림 (10회)")
     for kind, ls, lab in [("miscal", "-", "과신하는 모델"), ("widen", "--", "자기 오차를 아는 모델(범위가 넓어짐)")]:
         s = e[e.kind == kind].pivot_table(index=["mult", "rep"], columns="policy_label", values="net_per_day")
         d = (s.P4 - s.P0).groupby("mult")

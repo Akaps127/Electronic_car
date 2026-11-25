@@ -1,0 +1,9 @@
+experiment,implementation,scope,basis,priority
+1–3 배터리 SOH·VOI 데이터/모형 검증,데이터 요약·M4 VOI,A,센터 도착·거절·종료 재고를 처리하는 NetTwin 비용 요약을 사용하지 않음,이번 회계 수정 영향 없음
+4 수도권 트윈,m9_twin.twin.Twin,B,별도 flow()에서도 검사비는 라벨 게시 시 rec에 저장; 종료 전 시작·미완료 비용 수치 영향 가능,중간; 짧은 종료 tail 비용과 정책별 차이 확인
+6 단일센터 전국 용량 비교,m9_twin.network_twin.NetTwin,B,같은 summarize 회계; 위탁 및 종료 미판정 비용이 정책별 순이익에 반영되지 않음,높음; 기존 raw로 재회계 후 차이가 큰 비교만 재실행
+7 전국 7년,NetTwin,B,같은 회계 경로; 7년 누적 위탁·미판정 비용 영향,최고; 핵심 정책 차이와 정책 순위 재검산
+5 C1 설비 SAA 최적화,m10_network.saa,A,NetTwin 종료상태·rec 전용 비용 인식을 쓰지 않고 최적화 목적함수에서 비용을 직접 평가,이번 회계 수정 영향 없음
+8 전국 DOE,NetTwin,B,8A 신규 실험에서 누락액 및 정책별 격차 실측; 8C는 별도 보정 계산,완료; 핵심 8A/8C 비교 보고
+보완점 6 유한 보관,NetTwin,B,storage refusal에서 draw()의 1차 검사비가 발생하나 기존 rec에 미기록,높음; paired raw 보정 및 기존 기준표 재검산
+보완점 9·10·11·12,NetTwin 또는 NetTwin 하위 클래스,B,동일한 draw()/result()/summarize() 비용 인식 경로 사용,중간~높음; 정책 차이 절대값에 따라 재회계 우선순위화

@@ -1,0 +1,96 @@
+{
+  "created_utc": "2026-11-15T07:08:23.655262+00:00",
+  "git_head": "60e5779895f5a79d192625cff17a7bbcbffaf659",
+  "worktree_dirty_at_run": true,
+  "script_sha256": "39dd0538bf6a058a4c9414772f68fae7a499071f8d22a72f9ee0c985cb829a01",
+  "inputs_sha256": {
+    "data\\derived\\twin_pools\\net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+    "reports\\exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+    "reports\\exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3",
+    "reports\\issue06_storage\\replications.csv": "28503d2e632fa65d4bb8d8e10a1f3bc294a20bcd4856a4b12353fc4ee3b8fb6c"
+  },
+  "seed": 71,
+  "replication_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "policies": {
+    "P0_R1": [
+      "P0",
+      "R1"
+    ],
+    "P4_R2": [
+      "P4",
+      "R2"
+    ]
+  },
+  "capacities": {
+    "A0_equal_5011": {
+      "KECO_SH": 1253,
+      "KECO_HS": 1253,
+      "KECO_JE": 1253,
+      "KECO_DS": 1252,
+      "POHANG": 3000
+    },
+    "A1_weighted_5011": {
+      "KECO_SH": 1592,
+      "KECO_HS": 923,
+      "KECO_JE": 1916,
+      "KECO_DS": 580,
+      "POHANG": 3000
+    },
+    "A2_disclosed_3453": {
+      "KECO_SH": 1097,
+      "KECO_HS": 636,
+      "KECO_JE": 1320,
+      "KECO_DS": 400,
+      "POHANG": 3000
+    },
+    "A3_disclosed_plus50": {
+      "KECO_SH": 1646,
+      "KECO_HS": 954,
+      "KECO_JE": 1980,
+      "KECO_DS": 600,
+      "POHANG": 3000
+    }
+  },
+  "days": 2557,
+  "shared_conditions": "base 2027-2033 demand, net_base.npz pool, C1 equipment and design duals, issue06 accounting",
+  "outsourcing_accounting": "post-hoc; quality haircuts and fees do not affect routing; delay shifts revenue recognition to existing monthly sale dispatch after evaluation delay; referral fee and inbound transport charged at referral; no external terminal value for delayed sales after horizon",
+  "shared_simulation_code_sha256": {
+    "scripts/exp9_storage_capacity.py": "50dae34d6a5c94cb2b5228fec926312c84ed6a3812b7cc31f4caad32df1762a5",
+    "src/battery_triage/m9_twin/network_twin.py": "bdd1879c3c37a7a7d8c19f708bbb62cfcb0dbe5e407e8aa7879aa65869507191"
+  },
+  "fresh_simulation_runs": 180,
+  "reused_issue06_baseline_runs": 60,
+  "simulation_elapsed_seconds_reported": 1391,
+  "post_run_script_update": "Only sensitivity baseline rows, manifest hashes, and plotting/rebuild helpers were added after simulation; NetTwin simulation logic and raw replication rows were unchanged."
+}

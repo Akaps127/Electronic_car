@@ -217,11 +217,11 @@ def fig_doe():
     a2.scatter(res.miscal, res.over_prop * 100, s=18, color=P4C, alpha=0.8, label="제안 (C1 + P4 + R2)", edgecolor="none")
     a2.scatter(res.miscal, res.over_cur * 100, s=14, color=GRAY, alpha=0.6, label="현행 P0", edgecolor="none")
     a2.axhline(5, color=viz.GRADE_COLORS["RC"], lw=1.4, ls="--")
-    a2.text(res.miscal.max(), 5.2, "법 기준 5%", ha="right", va="bottom", fontsize=9, color=viz.GRADE_COLORS["RC"])
+    a2.text(res.miscal.max(), 5.2, "연구상 기준 5%", ha="right", va="bottom", fontsize=9, color=viz.GRADE_COLORS["RC"])
     a2.set_xlabel("예측 과신 배수 (1 = 정직)"); a2.set_ylabel("과대 판정률 (%)")
     a2.legend(fontsize=8.5, loc="upper left", frameon=True, facecolor=viz.SURFACE, edgecolor=viz.GRID)
     ok = int((res.over_prop <= 0.05).sum())
-    viz.titled(a2, f"제안은 {ok}/200 조건에서 법 기준을 지킨다", "점 하나 = 조건 하나 (5회 평균)")
+    viz.titled(a2, f"제안은 {ok}/200 조건에서 연구상 기준을 충족한다", "점 하나 = 조건 하나 (5회 평균)")
     viz.source_note(fig, "실험 8, R-710·R-711")
     viz.save(fig, "fig6-06_network_doe")
 

@@ -1,0 +1,292 @@
+{
+  "created_local": "2026-11-16T15:34:30.194559+09:00",
+  "repository": "D:\\종설 최종_전기차\\battery-triage",
+  "git_head": "e9f995eb26a1e1a378604e32b523aadc9328541a",
+  "git_branch": "yehoon",
+  "preflight_head": "e9f995eb26a1e1a378604e32b523aadc9328541a",
+  "isolation_worktree": "D:\\종설 최종_전기차\\audit-worktrees\\issue08d-accounting",
+  "isolation_branch": "codex/issue08d-accounting",
+  "python": "3.13.11",
+  "experiment": {
+    "days": 2557,
+    "years": [
+      2027,
+      2028,
+      2029,
+      2030,
+      2031,
+      2032,
+      2033
+    ],
+    "seed": 71,
+    "replications_per_arm": 30,
+    "arms": [
+      "R1_lambda0",
+      "R1_C1lambda",
+      "R2_lambda0",
+      "R2_C1lambda"
+    ],
+    "new_simulation_runs": 120,
+    "same_seed_verification_runs": 1,
+    "storage": {
+      "KECO_SH": 1253,
+      "KECO_HS": 1253,
+      "KECO_JE": 1253,
+      "KECO_DS": 1252,
+      "POHANG": 3000
+    }
+  },
+  "tests": {
+    "command": "python -m pytest -q",
+    "result": "46 passed"
+  },
+  "ledger": {
+    "touched_by_this_task": false,
+    "preflight_sha256": "4D51131FA2198E3F0B729E62538A07665DAC14FD9E5B1C142B1D53E3952DAE13",
+    "current_sha256": "4d51131fa2198e3f0b729e62538a07665dac14fd9e5b1c142b1d53e3952dae13",
+    "same_hash_as_preflight": true
+  },
+  "preflight_protected_hashes": {
+    "reports/issue08_p4_cost_lambda/c_yearly.csv": {
+      "before_sha256": "7CABB386E23E16F4C4EAF1DB610970AAD386FE6151EA10C879D06AFB712128AA",
+      "current_sha256": "7cabb386e23e16f4c4eaf1db610970aad386fe6151ea10c879d06afb712128aa",
+      "same_as_preflight": true
+    },
+    "reports/issue08_p4_cost_lambda/c_accounting_reps.csv": {
+      "before_sha256": "C7B3E64C195E2D6C02006E0E2F972F0D45D4047847893BA5D411A9DFD74F9764",
+      "current_sha256": "c7b3e64c195e2d6c02006e0e2f972f0d45d4047847893ba5d411a9dfd74f9764",
+      "same_as_preflight": true
+    },
+    "docs/02_decisions.md": {
+      "before_sha256": "CF49C2148C5F2BD925DD9FCC9E113C0AF40F9AEBB744168D7951CACDD7FAD291",
+      "current_sha256": "cf49c2148c5f2bd925dd9fcc9e113c0af40f9aebb744168d7951cacdd7fad291",
+      "same_as_preflight": true
+    },
+    "src/battery_triage/m9_twin/twin.py": {
+      "before_sha256": "7C972732E8DFD7F5F8A642240D201262458C0E993AC478837745EF8B10F8615C",
+      "current_sha256": "7c972732e8dfd7f5f8a642240d201262458c0e993ac478837745ef8b10f8615c",
+      "same_as_preflight": true
+    },
+    "docs/01_module_spec.md": {
+      "before_sha256": "570BCA960D2CFB5AAADE5F8A8D51C5997BA9816A08586E1DD45DD1248F802C40",
+      "current_sha256": "570bca960d2cfb5aaade5f8a8d51c5997ba9816a08586e1dd45dd1248f802c40",
+      "same_as_preflight": true
+    },
+    "reports/issue08_p4_cost_lambda/c_replications.csv": {
+      "before_sha256": "6E24BE0F1C15409095FA266AF7957487CE1ABF9D9DD7F56FFA575E16ECA534ED",
+      "current_sha256": "6e24be0f1c15409095fa266af7957487ce1abf9d9dd7f56ffa575e16eca534ed",
+      "same_as_preflight": true
+    },
+    "reports/issue11_r2/issue11_final_report.md": {
+      "before_sha256": "A2B01E77E9CD6D46C2D2642308F689C01F83B462A714380825CBF2CC87CD4DD7",
+      "current_sha256": "a2b01e77e9cd6d46c2d2642308f689c01f83b462a714380825cbf2cc87cd4dd7",
+      "same_as_preflight": true
+    },
+    "reports/issue08_p4_cost_lambda/c_recompute_paired_effects.csv": {
+      "before_sha256": "221DD9DFAE28BF9A57BA8AE9510BD656572F2857168019BFFBAA4E81C10DB4F9",
+      "current_sha256": "221dd9dfae28bf9a57ba8ae9510bd656572f2857168019bffbaa4e81c10db4f9",
+      "same_as_preflight": true
+    },
+    "reports/issue08_p4_cost_lambda/issue08_final_validation.md": {
+      "before_sha256": "DED2CBD22ABEEA12AB4CA677954F69666B578E8668067732887E0F74499933C8",
+      "current_sha256": "ded2cbd22abeea12ab4ca677954f69666b578e8668067732887e0f74499933c8",
+      "same_as_preflight": true
+    },
+    "reports/issue08_p4_cost_lambda/a_replications.csv": {
+      "before_sha256": "913074C62B7CD70C813A4E3A24A7F45F8DCE0D5B79D1470B28543532889569F3",
+      "current_sha256": "913074c62b7cd70c813a4e3a24a7f45f8dce0d5b79d1470b28543532889569f3",
+      "same_as_preflight": true
+    },
+    "reports/ledger.csv": {
+      "before_sha256": "4D51131FA2198E3F0B729E62538A07665DAC14FD9E5B1C142B1D53E3952DAE13",
+      "current_sha256": "4d51131fa2198e3f0b729e62538a07665dac14fd9e5b1c142b1d53e3952dae13",
+      "same_as_preflight": true
+    },
+    "reports/issue08_p4_cost_lambda/a_accounting_reps.csv": {
+      "before_sha256": "416B6C678DC87F6767FDD4148CA201A03CE3B6A0B1F18BB5A5EE7785A4CDAA94",
+      "current_sha256": "416b6c678dc87f6767fdd4148ca201a03ce3b6a0b1f18bb5a5ee7785a4cdaa94",
+      "same_as_preflight": true
+    },
+    "reports/issue08_p4_cost_lambda/a_yearly.csv": {
+      "before_sha256": "2C6AA28FEAAE4A2184BF7D32733B1B0308EE7DDF2E65507C8912ADFC0F9468A4",
+      "current_sha256": "2c6aa28feaae4a2184bf7d32733b1b0308ee7ddf2e65507c8912adfc0f9468a4",
+      "same_as_preflight": true
+    },
+    "reports/issue11_r2/storage_economic_replications.csv": {
+      "before_sha256": "0573817D01719C755D351B41C70EA9E16A4DF906AAA43D71376D54C02FD7457C",
+      "current_sha256": "0573817d01719c755d351b41c70ea9e16a4df906aaa43d71376d54c02fd7457c",
+      "same_as_preflight": true
+    },
+    "src/battery_triage/m9_twin/network_twin.py": {
+      "before_sha256": "A8B75183BE44E03E68908D0384BC5A81A724C6C9DE782CA3847AD1A9CC61811F",
+      "current_sha256": "4ee1dcec40154a08316c1f6d5d30093519024bee5f71efe5c57b3b3f2d371c8e",
+      "same_as_preflight": false
+    }
+  },
+  "git_status_at_finalize": [
+    " M STATUS.md",
+    " M app/app.py",
+    " M docs/02_decisions.md",
+    " M docs/ppt_talking_points.md",
+    " M docs/report/00_summary.md",
+    " M docs/report/01_current_state.md",
+    " M docs/report/02_problem.md",
+    " M docs/report/05_results.md",
+    " M docs/report/06_conclusion.md",
+    " M reports/figures/fig5-01_coverage_by_dataset.svg",
+    " M reports/figures/fig5-02_mae_seen_vs_unseen.svg",
+    " M reports/figures/fig5-03_straddle_085.png",
+    " M reports/figures/fig5-03_straddle_085.svg",
+    " M reports/figures/fig5-56_doe_importance.png",
+    " M reports/figures/fig5-56_doe_importance.svg",
+    " M reports/figures/fig5-57_doe_map.svg",
+    " M reports/figures/fig5-58_doe_misgrade.png",
+    " M reports/figures/fig5-58_doe_misgrade.svg",
+    " M reports/figures/fig6-06_network_doe.png",
+    " M reports/figures/fig6-06_network_doe.svg",
+    " M reports/ledger.csv",
+    " M reports/site/report.html",
+    " M scripts/exp1_figures.py",
+    " M scripts/exp4_doe_analysis.py",
+    " M scripts/exp4_figures.py",
+    " M scripts/exp8_network_doe.py",
+    " M scripts/phase2_figures.py",
+    " M src/battery_triage/m10_network/saa.py",
+    " M src/battery_triage/m9_twin/network_twin.py",
+    " M tests/test_issue06_storage.py",
+    "?? docs/R3_feasibility_review.md",
+    "?? docs/research_reliability_improvement_plan.md",
+    "?? docs/superpowers/",
+    "?? reports/exp15_assumption_audit.csv",
+    "?? reports/exp15_centers.csv",
+    "?? reports/exp15_investment_comparison.csv",
+    "?? reports/exp15_investment_comparison_summary.csv",
+    "?? reports/exp15_manifest.json",
+    "?? reports/exp15_reoptimization.csv",
+    "?? reports/issue08_p4_cost_lambda/",
+    "?? reports/issue09_factorial/current_s0_effects.csv",
+    "?? reports/issue09_factorial/current_s0_manifest.json",
+    "?? reports/issue09_factorial/current_s0_paired.csv",
+    "?? reports/issue09_factorial/current_s0_progress.csv",
+    "?? reports/issue09_factorial/current_s0_replications.csv",
+    "?? reports/issue09_factorial/replications_progress.csv",
+    "?? reports/issue09_factorial/replications_progress_unaligned.csv",
+    "?? reports/issue10/issue10_diagnostics.svg",
+    "?? reports/issue11_r2/",
+    "?? reports/issue13_exp2_year_extension/",
+    "?? reports/issue13_exp2_year_extension_review.md",
+    "?? reports/research_reliability/existing_evidence_mincheck.csv",
+    "?? reports/research_reliability/issue17_18/pools/",
+    "?? reports/research_reliability/phase1.zip",
+    "?? reports/research_reliability/phase1/",
+    "?? reports/research_reliability/phase123_validation/factorial_lodo_predictions.csv",
+    "?? reports/research_reliability/phase1_closeout.zip",
+    "?? reports/research_reliability/phase1_closeout/recalibration_split_details.csv",
+    "?? reports/research_reliability/phase1_closeout/test_recalibration_core.py",
+    "?? reports/research_reliability/phase1_closeout/verify_phase1_completion.py",
+    "?? reports/research_reliability/validate_existing_evidence.py",
+    "?? reports/review/issue05_operational_robustness/issue05_capacity_policy.svg",
+    "?? reports/review/issue05_operational_robustness/issue05_outsourcing_sensitivity.svg",
+    "?? scripts/analyse_issue11_r2.py",
+    "?? scripts/exp15_c1_investment.py",
+    "?? scripts/issue08_analyse.py",
+    "?? scripts/issue08_common.py",
+    "?? scripts/issue08_run.py",
+    "?? scripts/issue08d_analyse.py",
+    "?? scripts/issue08d_manifest.py",
+    "?? scripts/issue08d_run.py",
+    "?? scripts/issue08d_type_audit.py",
+    "?? scripts/issue08d_verify.py",
+    "?? scripts/issue11_center_summary.py",
+    "?? scripts/issue11_exp8_lambda.py",
+    "?? scripts/issue11_exp8_lambda_corrected.py",
+    "?? scripts/issue11_exp8_lambda_finalize.py",
+    "?? scripts/issue11_exp8_pool_smoke.py",
+    "?? scripts/issue11_final_metrics.py",
+    "?? scripts/issue11_manifest_final.py",
+    "?? scripts/issue11_r0_stress.py",
+    "?? scripts/issue11_r2_robustness.py",
+    "?? scripts/issue11_rack_fault.py",
+    "?? scripts/issue11_storage_cost_summary.py",
+    "?? scripts/issue11_storage_economics.py",
+    "?? scripts/issue11_storage_economics_reconcile.py",
+    "?? scripts/issue11_stress_cases.py",
+    "?? src/battery_triage/m9_twin/factorial.py",
+    "?? src/battery_triage/m9_twin/issue08.py",
+    "?? tests/test_issue08_cost_lambda.py",
+    "?? tests/test_issue09_factorial.py",
+    "?? tests/test_issue15_c1_reoptimization.py",
+    "?? tests/test_m9_accounting_events.py",
+    "?? \"서론 부분을 페이지별로.docx\""
+  ],
+  "artifacts": {
+    "accounting_checks.json": {
+      "bytes": 912,
+      "sha256": "d673ea0f9c12f5a4d3ad9a33d55403ecb3fb6ea31b223ef7b56e00db9c8e9765"
+    },
+    "annual.csv": {
+      "bytes": 68010,
+      "sha256": "6e2879f86fbab27e70f19f1fc1b0e6a6a4180af5718b61e0d112d9f0643a448c"
+    },
+    "annual_impacts.csv": {
+      "bytes": 9914,
+      "sha256": "0a40c27074a81c48b8d50bed5cce11ca312ce45fdac5fe5f10048cd76d511e1f"
+    },
+    "battery_state_accounting.csv": {
+      "bytes": 73479,
+      "sha256": "f673ea7c773f1bf60322f43745a638b561eff920bd5595f60e647887baed2874"
+    },
+    "before_after_replications.csv": {
+      "bytes": 66814,
+      "sha256": "f85e0296a6b47f224984be507746258ff0a2d6678a605e6bb4905972b4c66d82"
+    },
+    "c_recalculation_accounting_impact.csv": {
+      "bytes": 1711,
+      "sha256": "c895238fa577772b003c3d0f752f046487854b5e645b8a417db0f9259829af52"
+    },
+    "c_recomputed_replications.csv": {
+      "bytes": 202834,
+      "sha256": "8d0d09caaa007e21cd1ff176385403b9ceb38404c3835cefee284aa6e59a88e8"
+    },
+    "cost_audit_summary.csv": {
+      "bytes": 6985,
+      "sha256": "5cdaf2c876272aa682df278713ce2b22d5d3d1e44297774ed034f1d9fee58903"
+    },
+    "cost_events.csv": {
+      "bytes": 230673,
+      "sha256": "a9adf61736713599ca3e88ac4380f719a04615922eab8187f7fc2378dd15524a"
+    },
+    "issue08d_final_validation.md": {
+      "bytes": 19464,
+      "sha256": "c03f95f5cc9e11f719b1236bd0aa82a95bec3da3b8f3129b18255776ff641330"
+    },
+    "paired_effects.csv": {
+      "bytes": 2618,
+      "sha256": "ab9dd56fae4a3b2973ffeebd50720039a011291f34bee36d2268ba83e4fa48cd"
+    },
+    "preflight_snapshot.json": {
+      "bytes": 5913,
+      "sha256": "0c9e1bf99cc94edb6724626d426d6d563e5cc7915515aa8b37f53649c38fd9b5"
+    },
+    "replications.csv": {
+      "bytes": 44514,
+      "sha256": "2b50e226e9e95f6e763ada265178ac9004a7cd9e48445b801b757c72408a9de3"
+    },
+    "reproducibility_check.json": {
+      "bytes": 1030,
+      "sha256": "d95c25be61a9272bee01a8fe1f7c62ad7067ee3d23b26e69032912c21873ec6a"
+    },
+    "research_scope.csv": {
+      "bytes": 1610,
+      "sha256": "65135bdef56524fe5e0a3794377ce36bd53a92fff4d016d2f93847f4f974843c"
+    },
+    "tier1_type_audit.csv": {
+      "bytes": 31214,
+      "sha256": "6db74fc78a3add622b944510030314a8d4a4d35853b80135a71692be89bf8897"
+    },
+    "tier1_type_summary.csv": {
+      "bytes": 1249,
+      "sha256": "b25bed3b72687ff5323a56fdc1ee04f64697569c7650a886a6600dbb3b2cd100"
+    }
+  }
+}

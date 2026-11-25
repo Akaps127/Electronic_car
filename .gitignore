@@ -11,3 +11,8 @@ reports/runs/
 
 # experiment 8 per-point pools: rebuilt by scripts/exp8_network_doe.py (about 5 min)
 data/derived/twin_pools/ndoe_*.npz
+
+# Issue 14 exact observer replay emits large uncompressed duplicate event logs.
+# The published per-year gzip partitions are tracked alongside the manifest.
+reports/accounting_reconciliation/phase2/issue14_service_events.csv
+reports/accounting_reconciliation/phase2/issue14_exact_checkpoints/*.events.csv

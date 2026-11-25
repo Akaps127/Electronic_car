@@ -1,0 +1,10 @@
+simulator,config,category,event_rows,cost_usd,in_progress_at_horizon_count,in_progress_cost_if_fully_charged_usd,cross_calendar_year_count,cross_year_cost_usd,completed_tests_omitted,omitted_cost_usd
+single_center,P0+P4 combined,inspection_bms,257830.0,4692506.000022774,0.0,0.0,418.0,7607.5999999999485,131.0,2384.2000000000003
+single_center,P0+P4 combined,inspection_full,378002.0,9865852.199929614,0.0,0.0,106451.0,2778371.100005512,,
+single_center,P0+P4 combined,inspection_quick,771661.0,2314983.0,0.0,0.0,132.0,396.0,947.0,2841.0
+network,cur_P0,inspection_F,282939.0,7384707.899965027,60.0,1565.9999999999989,664.0,17330.400000000107,,
+network,cur_P0,tier1_bms,210.0,161931551.5998682,,,,,,
+network,cur_P0,tier1_pulse,210.0,18502782.0,,,,,,
+network,cur_P4R2,inspection_F,6674385.0,174201448.47824776,2250.0,58724.9999999978,9119.0,238005.90000003588,,
+network,cur_P4R2,tier1_pulse,210.0,18502782.0,,,,,,
+network,cur_P4R2,tier1_bms,210.0,161931551.59986818,,,,,,

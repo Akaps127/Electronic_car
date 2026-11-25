@@ -1,0 +1,107 @@
+{
+  "git_sha": "60e5779895f5a79d192625cff17a7bbcbffaf659",
+  "seed": 42,
+  "replicates": 30,
+  "bootstrap_draws": 1000,
+  "requested_calibration_group_sizes": [
+    10,
+    20,
+    40,
+    60
+  ],
+  "test_holdout": "max(10, ceil(25% of physical groups)) fixed per repeat",
+  "target_soc_row": "one seeded random SOC row per group, same per split and all methods",
+  "target_domains": [
+    {
+      "evaluation": "leave_one_dataset_out",
+      "target": "LMO_10Ah",
+      "source_datasets": [
+        "LFP_35Ah",
+        "LMO_25Ah",
+        "LMO_26Ah",
+        "NMC_2.1Ah",
+        "NMC_21Ah"
+      ],
+      "target_groups": 95
+    },
+    {
+      "evaluation": "leave_one_dataset_out",
+      "target": "NMC_21Ah",
+      "source_datasets": [
+        "LFP_35Ah",
+        "LMO_10Ah",
+        "LMO_25Ah",
+        "LMO_26Ah",
+        "NMC_2.1Ah"
+      ],
+      "target_groups": 52
+    },
+    {
+      "evaluation": "leave_one_dataset_out",
+      "target": "LFP_35Ah",
+      "source_datasets": [
+        "LMO_10Ah",
+        "LMO_25Ah",
+        "LMO_26Ah",
+        "NMC_2.1Ah",
+        "NMC_21Ah"
+      ],
+      "target_groups": 56
+    },
+    {
+      "evaluation": "leave_one_dataset_out",
+      "target": "LMO_25Ah",
+      "source_datasets": [
+        "LFP_35Ah",
+        "LMO_10Ah",
+        "LMO_26Ah",
+        "NMC_2.1Ah",
+        "NMC_21Ah"
+      ],
+      "target_groups": 96
+    },
+    {
+      "evaluation": "leave_one_dataset_out",
+      "target": "LMO_26Ah",
+      "source_datasets": [
+        "LFP_35Ah",
+        "LMO_10Ah",
+        "LMO_25Ah",
+        "NMC_2.1Ah",
+        "NMC_21Ah"
+      ],
+      "target_groups": 98
+    },
+    {
+      "evaluation": "batch1_to_batch2",
+      "target": "LMO_25Ah",
+      "source_datasets": [
+        "LFP_35Ah",
+        "LMO_10Ah",
+        "NMC_2.1Ah",
+        "NMC_21Ah"
+      ],
+      "target_groups": 96
+    },
+    {
+      "evaluation": "batch1_to_batch2",
+      "target": "LMO_26Ah",
+      "source_datasets": [
+        "LFP_35Ah",
+        "LMO_10Ah",
+        "NMC_2.1Ah",
+        "NMC_21Ah"
+      ],
+      "target_groups": 98
+    }
+  ],
+  "lab_NMC_2.1Ah": {
+    "groups": 12,
+    "status": "excluded from 10-cal experiment: cannot retain 10 disjoint test groups"
+  },
+  "model": "LightGBM quantile model fixed after source-only training; C reuses independent-group model",
+  "soc_rule": "separate <=20 and >20 qhat only if both calibration bands have at least 10 physical groups; otherwise pooled",
+  "conformal_rank": "ceil((n+1)*0.90), 1-indexed order statistic; qhat=inf if rank>n",
+  "precision_test_cost_usd_per_group": 26.1,
+  "base_yaml_seed": 42
+}

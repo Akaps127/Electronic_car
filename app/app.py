@@ -108,7 +108,7 @@ with tab2:
                                                                    "full": "정밀검사 비율", "over": "과대 판정률"})
         show.index = [POL[p] for p in show.index]
         st.dataframe(show.style.format("{:.2f}"), width="stretch")
-        st.caption("과대 판정률이 5%를 넘는 정책은 법 기준(높은 등급 사용 금지, F05)을 어긴다 (결정 #34).")
+        st.caption("과대 판정률 5%는 정책 비교에 쓰는 연구상 품질관리 기준이다. 법정 오류율 한계로 확인되지 않았다 (결정 #34).")
 
 # ---------------- ③ sensitivity
 with tab3:
@@ -160,7 +160,7 @@ with tab5:
         k1, k2, k3, k4 = st.columns(4)
         k1.metric("조건 10가지를 흔든 대규모 실험", f"{n_pt * 6 * 30:,}회")
         k2.metric("제안이 이긴 조건", f"{win}/{n_pt}", f"{win / n_pt:.0%}")
-        k3.metric(f"법 기준 통과 (과신 {thr:.1f}배 미만)", f"{int((safe & (dp.over4 <= 0.05)).sum())}/{int(safe.sum())}")
+        k3.metric(f"연구상 5% 기준 충족 (과신 {thr:.1f}배 미만)", f"{int((safe & (dp.over4 <= 0.05)).sum())}/{int(safe.sum())}")
         k4.metric("하루 이득 중앙값 (제안 − 현행)", f"${dp.gain.median():,.0f}")
     pool_name = st.radio("배터리 분포", ["연구 데이터(PulseBat)", "한국형 (국내 공고 50개)"], horizontal=True)
     name = "main" if pool_name.startswith("연구") else "korea"
@@ -202,9 +202,9 @@ with tab5:
         for p_ in ["P4", "P1", "P0"]:
             fig.add_scatter(x=m.index, y=m[p_] * 100, name=TW_LBL[p_], mode="lines+markers",
                             line=dict(color=TW_COL[p_], dash=TW_DASH[p_], width=3))
-        fig.add_hline(y=5, line_dash="dash", line_color=viz.GRADE_COLORS["RC"], annotation_text="법 기준 5%")
+        fig.add_hline(y=5, line_dash="dash", line_color=viz.GRADE_COLORS["RC"], annotation_text="연구상 기준 5%")
         fig.update_xaxes(title="모델이 과신하는 정도 (배)"); fig.update_yaxes(title="과대 판정률 (%)")
-        c2.plotly_chart(layout(fig, "예측 오차를 과신할 때 어디서 법 기준이 깨지나", 380), width="stretch")
+        c2.plotly_chart(layout(fig, "예측 오차를 과신할 때 연구상 5% 기준을 넘는 지점", 380), width="stretch")
     st.caption("결정 #39 · 결과 장부 R-601~R-610 · 현실 요소: 교대 근무, 트럭 입고, 월 1회 매각, 보관 한도, 고장, 새 차종")
 
 # ---------------------------------------------------------------- ⑥ national two-tier network (Phase 2)

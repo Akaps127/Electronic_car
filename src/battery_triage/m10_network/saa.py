@@ -28,6 +28,35 @@ HOLD_MONTH = 5.5 * 365 / 12          # decision #37 holding cost per pack-month
 DEMAND_SIGMA = 0.10                  # year-level demand uncertainty inside a scenario case (assumption, decision #50)
 
 
+def carry_forward_equipment(previous: np.ndarray, additions: np.ndarray) -> np.ndarray:
+    """Keep prior-year equipment and add this year's integer investment."""
+    previous, additions = np.asarray(previous, float), np.asarray(additions, float)
+    if previous.shape != additions.shape:
+        raise ValueError("previous equipment and additions must have the same shape")
+    return previous + additions
+
+
+def equipment_additions(previous: np.ndarray, current: np.ndarray) -> np.ndarray:
+    """Recover new purchases from consecutive-year equipment totals."""
+    previous, current = np.asarray(previous, float), np.asarray(current, float)
+    if previous.shape != current.shape:
+        raise ValueError("previous equipment and current totals must have the same shape")
+    additions = current - previous
+    if np.any(additions < -1e-9):
+        raise ValueError("equipment totals cannot decrease in the C1 carry-forward model")
+    return np.maximum(additions, 0.0)
+
+
+def annualized_equipment_cost(current: np.ndarray, initial: np.ndarray, unit_cost: np.ndarray) -> float:
+    """Annual charge for all added units, excluding equipment already installed initially."""
+    current, initial = np.asarray(current, float), np.asarray(initial, float)
+    unit_cost = np.asarray(unit_cost, float)
+    if current.shape != initial.shape or current.ndim != 2 or current.shape[1] != len(unit_cost):
+        raise ValueError("equipment arrays must be center x equipment, matching unit_cost")
+    added = equipment_additions(initial, current)
+    return float((added * unit_cost[None, :]).sum())
+
+
 @dataclass
 class Classes:
     """Pack classes for the LP: share among packs with / without BMS, mean net gains of the two test paths."""
@@ -84,7 +113,8 @@ class Instance:
 
 def make_instance(year: int, cls: Classes, N: int, seed: int, case: str = "base", bms_case: str = "mid",
                   direct: float = net.DIRECT_RECYCLE, transport_case: str = "base", base: np.ndarray | None = None,
-                  rack_cost_mult: float = 1.0, module_test_h: float = 8.0, keco_other_F: int = 0) -> Instance:
+                  rack_cost_mult: float = 1.0, module_test_h: float = 8.0, keco_other_F: int = 0,
+                  worker_cost_mult: float = 1.0) -> Instance:
     rng = np.random.default_rng([seed, year, 77])
     ct = net.center_table(keco_other_F)
     lam_s = net.sido_demand(year, case).to_numpy() * (1 - direct) / 12.0
@@ -94,7 +124,8 @@ def make_instance(year: int, cls: Classes, N: int, seed: int, case: str = "base"
     cap[:, 1] *= 8.0 / module_test_h if module_test_h < 8.0 else 1.0     # shorter module test: rack also turns
     b0 = ct[["F0", "R0", "B0"]].to_numpy(float) if base is None else np.asarray(base, float)
     ub = np.tile([200.0, 600.0, 120.0], (len(ct), 1))                    # loose: never binding in exp5 (checked)
-    cost = np.array([net.CHAMBER_USD_YEAR, net.RACK_USD_YEAR * rack_cost_mult, net.WORKER_USD_YEAR])
+    cost = np.array([net.CHAMBER_USD_YEAR, net.RACK_USD_YEAR * rack_cost_mult,
+                     net.WORKER_USD_YEAR * worker_cost_mult])
     return Instance(year, D, cls.mix(net.bms_share_path(year, bms_case)), cls,
                     net.transport_usd(transport_case).to_numpy(), cap, b0, ub, ct["storage"].to_numpy(float), cost,
                     list(ct.index), list(net.SIDO))
@@ -127,7 +158,8 @@ def _build(inst: Instance, fix: tuple | None = None):
     const = 0.0
     if fix:
         add, a = fix
-        const += float((add * inst.cost[None, :]).sum()) + float((a * inst.D.sum(axis=1).mean(axis=0)[:, None] * inst.tr).sum())
+        const += annualized_equipment_cost(add, np.zeros_like(add), inst.cost)
+        const += float((a * inst.D.sum(axis=1).mean(axis=0)[:, None] * inst.tr).sum())
     else:
         obj[:J * 3] = np.tile(inst.cost, J)
         ED = inst.D.sum(axis=1).mean(axis=0)                                  # expected packs per year per province
@@ -214,7 +246,7 @@ def evaluate(inst: Instance, add: np.ndarray, a: np.ndarray, duals: bool = True)
     J, C = len(inst.centers), len(inst.pi)
     x = res.x.reshape(N, T, J, C, 3)
     tests = x[..., 0].sum(axis=(1, 3)).mean(0), x[..., 1].sum(axis=(1, 3)).mean(0)
-    equip = float((add * inst.cost[None, :]).sum())
+    equip = annualized_equipment_cost(add, np.zeros_like(add), inst.cost)
     transport = const - equip
     gain = -float(obj[obj < 0] @ res.x[obj < 0])
     hold = float(obj[obj > 0] @ res.x[obj > 0])

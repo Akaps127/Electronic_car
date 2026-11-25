@@ -1,0 +1,79 @@
+{
+  "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033
+  ],
+  "policies": [
+    "P0",
+    "P4"
+  ],
+  "reps": 30,
+  "seed": 42,
+  "days": 365,
+  "warmup_days": 30,
+  "fees_usd": {
+    "quick": 3.0,
+    "bms": 18.2,
+    "full": 26.1
+  },
+  "source": "M7 Center observer replay; same arrival/pack/service streams; no model source edits",
+  "service_start_definition": "resource request granted; time is recorded immediately after yield req",
+  "output_rows": 420,
+  "event_rows": 7700556,
+  "runtime_seconds": 709.5242471694946,
+  "outputs": [
+    "issue14_exact_incomplete_inspection_cost.csv",
+    "issue14_service_events.csv",
+    "issue14_exact_paired_summary.csv"
+  ],
+  "published_event_files": [
+    {
+      "path": "reports/accounting_reconciliation/phase2/issue14_service_events_by_year/issue14_service_events_2027.csv.gz",
+      "rows": 404565,
+      "bytes": 4932587,
+      "sha256": "49dfe4972c26202cdba084516756c7eee99a00109a16338d8390debee41d7eb6"
+    },
+    {
+      "path": "reports/accounting_reconciliation/phase2/issue14_service_events_by_year/issue14_service_events_2028.csv.gz",
+      "rows": 586626,
+      "bytes": 7194565,
+      "sha256": "6327951b3b513752f7a4f29fc1ce50c111dec996830ec5c946a206155e75a5e4"
+    },
+    {
+      "path": "reports/accounting_reconciliation/phase2/issue14_service_events_by_year/issue14_service_events_2029.csv.gz",
+      "rows": 834098,
+      "bytes": 10487854,
+      "sha256": "b7d1ecd27179f0d04be885f369f0861139b6cd718f65d7b5bd0ba74a37bbd2fe"
+    },
+    {
+      "path": "reports/accounting_reconciliation/phase2/issue14_service_events_by_year/issue14_service_events_2030.csv.gz",
+      "rows": 1104976,
+      "bytes": 14344609,
+      "sha256": "4cbf82c935feed313591530e3e908c64ed4a93732893745117059dcfb7eaedca"
+    },
+    {
+      "path": "reports/accounting_reconciliation/phase2/issue14_service_events_by_year/issue14_service_events_2031.csv.gz",
+      "rows": 1458911,
+      "bytes": 18674117,
+      "sha256": "cc06b4af475438b32b2a0d7b8c0b194d957cc1409b1d3f12cd92997aad414d5e"
+    },
+    {
+      "path": "reports/accounting_reconciliation/phase2/issue14_service_events_by_year/issue14_service_events_2032.csv.gz",
+      "rows": 1645337,
+      "bytes": 20958800,
+      "sha256": "298e63709a840349c8f24513c7e287341f204ecda78b6e9470ad4b561d99502a"
+    },
+    {
+      "path": "reports/accounting_reconciliation/phase2/issue14_service_events_by_year/issue14_service_events_2033.csv.gz",
+      "rows": 1666043,
+      "bytes": 21208415,
+      "sha256": "55e3676b635d64fee6ce791c4852c076d5c4d65530b6367966719ccd47cc3128"
+    }
+  ],
+  "published_event_packaging": "Per-year gzip CSV partitions of issue14_service_events.csv; raw per-rep CSVs and the combined uncompressed CSV remain regenerable outputs and are omitted from Git to keep the repository below hosting limits."
+}

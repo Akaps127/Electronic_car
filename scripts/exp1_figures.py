@@ -65,10 +65,10 @@ ax.errorbar(s["straddle_0.85"], y, xerr=[s["straddle_0.85"] - s["straddle_0.85_l
 for yi, v in zip(y, s["straddle_0.85"]):
     ax.text(0.015, yi, f"{v:.0%}", va="center", fontsize=9.5, color="white", fontweight="bold")
 ax.set_yticks(y, [LABEL[x] for x in ORDER]); ax.set_ylim(len(ORDER) - 0.5, -0.5); ax.set_xlim(0, 1.0)
-ax.set_xlabel("90% 예측 범위가 재제조 경계 0.85에 걸친 배터리 비율")
+ax.set_xlabel("90% 예측 범위가 연구 경계 0.85에 걸친 배터리 비율")
 ax.grid(axis="y", visible=False); ax.grid(axis="x", visible=True)
 viz.titled(ax, f"빠른 진단만으로는 절반({p['straddle_0.85']:.0%})의 배터리 등급을 확신할 수 없다",
-           "이 배터리들이 정밀검사 후보다. 선 = 95% 신뢰구간, 회색 띠 = 10% 미만(선별 가치 작음). 측정 SOC 무작위")
+           "연구에서 채택한 0.85 경계(법정 확정 SOH 기준 아님). 이 배터리들이 정밀검사 후보다. 선 = 95% 신뢰구간, 회색 띠 = 10% 미만(선별 가치 작음). 측정 SOC 무작위")
 viz.source_note(fig, "R-106 · reports/exp1_metrics.csv")
 viz.save(fig, "fig5-03_straddle_085")
 print("ratios", ratios.round(1).to_dict())

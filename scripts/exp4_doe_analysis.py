@@ -2,7 +2,7 @@
 
 Responses per point (mean over reps, common random numbers):
   gain    = P4 - P0 net USD/day (paired by rep)       -> is the proposal better than the current rule?
-  over4   = P4 high-grade misgrade rate                 -> legal limit 5% (decision #33)
+  over4   = P4 high-grade misgrade rate                 -> research quality criterion 5% (decision #34)
   eff4    = P4 / UB net                                 -> share of the perfect-information upper bound
 Analysis: second-order response surface (main + quadratic + two-way interactions, factors scaled to [-1, 1]) by
 least squares; factor importance = drop in R^2 when every term containing the factor is removed (type-II style);
@@ -18,7 +18,7 @@ import pandas as pd
 from battery_triage import viz
 
 LABEL = {"vol_mult": "물량 배수", "p_bms": "BMS 가능 비율", "miscal": "예측 과신 배수", "chambers": "체임버 수",
-         "shifts": "교대 수", "p_fail": "고장률", "batch_mean": "트럭 묶음 크기", "v_ru_mult": "재사용 가치 배수",
+         "shifts": "교대 수", "p_fail": "고장률", "batch_mean": "트럭 묶음 크기", "v_ru_mult": "매각 예정가 대비 재사용 가치 배수",
          "hold_mult": "보관비 배수", "penalty_mult": "오판정 페널티 배수"}
 
 d = pd.read_csv("reports/exp4_doe_design.csv")
@@ -33,7 +33,7 @@ res = pd.DataFrame({"gain": g.mean(), "gain_ci": 1.96 * g.std() / np.sqrt(g.coun
                     "eff4": (w.P4 / w.UB).groupby("point").mean(), "p4_minus_p1": (w.P4 - w.P1).groupby("point").mean(),
                     "net_P0": w.P0.groupby("point").mean(), "net_P4": w.P4.groupby("point").mean(),
                     "best_feasible": None}).reset_index()
-# best legal policy at each point (misgrade <= 5%), excluding the upper bound
+# best policy at each point under the research 5% criterion, excluding the upper bound
 legal = []
 for p_, sub in t[t.policy != "UB"].groupby("point"):
     m = sub.groupby("policy").agg(net=("net_per_day", "mean"), over=("over_rate", "mean"))
@@ -151,15 +151,15 @@ ax.scatter(res.miscal, res.over4 * 100, s=18, color=viz.POLICY_COLORS["P4"], lab
 ax.scatter(res.miscal, res.over1 * 100, s=14, color=viz.POLICY_COLORS["P1"], alpha=0.6, label="P1 빠른 검사만")
 ax.axhline(5, color=viz.GRADE_COLORS["RC"], ls="--", lw=1.4)
 from matplotlib.transforms import blended_transform_factory
-ax.text(1.01, 5, "법 기준\n5%", color=viz.GRADE_COLORS["RC"], fontsize=9, ha="left", va="center",
+ax.text(1.01, 5, "연구상 기준\n5%", color=viz.GRADE_COLORS["RC"], fontsize=9, ha="left", va="center",
         transform=blended_transform_factory(ax.transAxes, ax.transData))
 thr = res.loc[res.over4 > 0.05, "miscal"].min() if (res.over4 > 0.05).any() else res.miscal.max()
 safe = res.miscal < thr
 ax.axvspan(res.miscal.min() - 0.05, thr, color=viz.GRID, alpha=0.35, lw=0, zorder=0)
-ax.text(thr - 0.03, 15.2, f"과신 {thr:.1f}배까지 P4 법 기준 초과 0건", ha="right", fontsize=8.8, color=viz.TEXT_SECONDARY)
+ax.text(thr - 0.03, 15.2, f"과신 {thr:.1f}배까지 P4 연구상 기준 초과 0건", ha="right", fontsize=8.8, color=viz.TEXT_SECONDARY)
 ax.set_xlabel("예측 과신 배수 (실제 오차 ÷ 모델이 생각하는 오차)"); ax.set_ylabel("과대 판정률 (%)")
 ax.legend(loc="upper left", fontsize=8.5)
-viz.titled(ax, f"모델이 정직하면 법 기준을 지킨다: 과신 {thr:.1f}배 아래 {safe.sum()}/{safe.sum()}개 조건 통과",
+viz.titled(ax, f"모델이 정직하면 연구상 기준을 충족한다: 과신 {thr:.1f}배 아래 {safe.sum()}/{safe.sum()}개 조건",
            f"전체 통과: P4 {n - summary['over4_gt5']}/{n}, 빠른 검사만(P1) {n - summary['over1_gt5']}/{n} · 각 조건 30회 평균")
 viz.source_note(fig, "R-609 · 결정 #33·#39")
 viz.save(fig, "fig5-58_doe_misgrade")

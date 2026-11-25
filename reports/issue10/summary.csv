@@ -1,0 +1,16 @@
+scenario,metric,routing,mean,std
+S0_unlimited,net_terminal_after_equip,R0,167893.28855320744,315.1176068821761
+S0_unlimited,net_terminal_after_equip,R2,165083.2280188476,311.64226582651804
+S0_unlimited,days_to_label,R0,1.2593780026385792,0.0054569233111794214
+S0_unlimited,days_to_label,R2,1.243642134830881,0.02014516491421665
+S0_unlimited,refused,R0,0.0,0.0
+S0_unlimited,refused,R2,0.0,0.0
+S0_unlimited,unlabelled_end,R0,441.73333333333335,21.358892734656788
+S0_unlimited,unlabelled_end,R2,376.76666666666665,17.488288363503667
+S0_unlimited,accounting_residual_per_day,R0,1.767237701435907e-08,6.3822648098145e-10
+S0_unlimited,accounting_residual_per_day,R2,-4.829833287177038e-08,8.611575287235175e-10
+S1_current,net_terminal_after_equip,R0,134353.8192051324,268.65329651163705
+S1_current,days_to_label,R0,1.1067264414398743,0.005838822070227598
+S1_current,refused,R0,265931.1666666667,624.8415569281254
+S1_current,unlabelled_end,R0,383.93333333333334,21.63001320536739
+S1_current,accounting_residual_per_day,R0,6.7576795152075655e-09,3.219726174176107e-10

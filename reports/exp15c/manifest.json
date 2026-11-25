@@ -1,0 +1,117 @@
+{
+  "commit": "e9f995eb26a1e1a378604e32b523aadc9328541a",
+  "source_pool_sha256": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+  "source_exp5_plan_sha256": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+  "source_issue15_operational_sha256": "be7f088b45a84b8efe51b2afd134f50990d7b0d275cff8138207836b815fe9d5",
+  "grid": [
+    {
+      "price_mult": 0.5,
+      "module_test_h": 4.0
+    },
+    {
+      "price_mult": 1.0,
+      "module_test_h": 4.0
+    },
+    {
+      "price_mult": 1.5,
+      "module_test_h": 4.0
+    },
+    {
+      "price_mult": 2.0,
+      "module_test_h": 4.0
+    },
+    {
+      "price_mult": 0.5,
+      "module_test_h": 6.0
+    },
+    {
+      "price_mult": 1.0,
+      "module_test_h": 6.0
+    },
+    {
+      "price_mult": 1.5,
+      "module_test_h": 6.0
+    },
+    {
+      "price_mult": 2.0,
+      "module_test_h": 6.0
+    },
+    {
+      "price_mult": 0.5,
+      "module_test_h": 8.0
+    },
+    {
+      "price_mult": 1.0,
+      "module_test_h": 8.0
+    },
+    {
+      "price_mult": 1.5,
+      "module_test_h": 8.0
+    },
+    {
+      "price_mult": 2.0,
+      "module_test_h": 8.0
+    }
+  ],
+  "screen_reps": 5,
+  "seed": 71,
+  "K": 600,
+  "worker_cost_mult": 1.0,
+  "issue16_baseline": "24 modules; sigma=0.023; minimum module; unchanged",
+  "output_description": "K=600 operational/finance screen; 15-B anchors reused; annualized investment separated from cash-flow sensitivities",
+  "issue15c_grid_repetitions": {
+    "screen": 5,
+    "boundary": 30,
+    "seed": 71,
+    "base_demand_year": 2030,
+    "C1_train_N": 50,
+    "C1_train_seed": 2030,
+    "OOS_N": 300,
+    "OOS_seed": 17030
+  },
+  "longterm": {
+    "years": [
+      2027,
+      2033
+    ],
+    "strategies": [
+      "S0_current",
+      "S1_legacy_C1",
+      "S2_defer_one_year",
+      "S3_half_step",
+      "S4_annual_reopt_at_1.5x"
+    ],
+    "paired_repetitions": 10,
+    "operation_seed": 71,
+    "rack_cost_usd_per_year": 42536,
+    "implied_capex_usd_per_rack": 212680,
+    "implied_capex_method": "annualized rack cost × 5 years at 0% discount; scenario proxy, not quote",
+    "cost_scenarios": {
+      "life_years": [
+        3,
+        5,
+        8
+      ],
+      "discount_rates": [
+        0.03,
+        0.07,
+        0.12
+      ],
+      "installation_rates": [
+        0,
+        0.1,
+        0.2
+      ],
+      "maintenance_rates": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "worker_cost_usd_per_year": 37782
+    }
+  },
+  "boundary_design_file": "break_even_refine_designs.csv",
+  "analysis_script_sha256": "b1612817d686d404549e604bc92309ed422e14b68fa631c2235532d439540ba4",
+  "source_pool_sha256_current": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+  "baseline_preservation": "issue16 baseline remains 24 modules, sigma=0.023, minimum-module SOH; no prior results overwritten"
+}

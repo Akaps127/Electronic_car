@@ -1,0 +1,7 @@
+issue,scenario,comparison,before,after,ci_low,ci_high,wins,basis
+Supplement 9,S0 current equipment / unlimited storage,P4+R2 minus P0+R1,356751.4788,356976.8284,356591.0242,357362.6325,30/30,replayed; corrected Shapley; exact accounting
+Supplement 9,S1 finite storage / C1,P4+R2 minus P0+R1,45599.3535,46606.3244,46573.2329,46639.4159,30/30,replayed/reused exact matched arms; corrected Shapley; exact accounting
+Supplement 10,S0 C1 P4,R2 minus R0,-2810.0605,-2809.6614,-2816.1802,-2803.1425,0/30,exact event-time replay
+Supplement 10,S1 finite storage C1 P4,R2 minus R0,145.3237,246.6176,232.1648,261.0704,30/30,exact event-time; 8-D matched R2 arm
+Supplement 11,"C1, base/concentration/fault/lambda",R2-R1 robust; R2-R0 conditional,,,,,30/30 for R2-R1,worst-case fee bounds; see scenario-level CSV; λ/configuration issue distinguished
+Supplement 12,"S0 national 2027-2033, C1 R0",C2 minus P4,-3310.5221,,-3430.0546,-3240.8605,0/10 under worst bound,"bounded, not exact; detailed cause bridge only representative starts"

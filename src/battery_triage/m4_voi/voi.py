@@ -78,11 +78,32 @@ class Posterior:
     """Monte Carlo posterior of pack SOH = min over modules of (mean + module deviation)."""
 
     def __init__(self, q: np.ndarray, rng: np.random.Generator, K: int = 1000,
-                 n_modules: int = 24, sigma_mod: float = 0.023):
-        u = rng.random(K)
+                 n_modules: int = 24, sigma_mod: float = 0.023,
+                 common_u: np.ndarray | None = None,
+                 common_module_z: np.ndarray | None = None,
+                 soh_method: str = "min"):
+        u = rng.random(K) if common_u is None else np.asarray(common_u, float)[:K]
+        if u.shape != (K,):
+            raise ValueError("common_u must contain at least K values")
         mu = sample_mean_from_quantiles(np.asarray(q, float), u)
-        gap = rng.normal(0, sigma_mod, (K, n_modules)).min(axis=1)
-        self.s = np.clip(mu + gap, 0.0, 1.05)
+        if common_module_z is None:
+            module_z = rng.standard_normal((K, n_modules))
+        else:
+            module_z = np.asarray(common_module_z, float)[:K]
+            if module_z.shape != (K, n_modules):
+                raise ValueError("common_module_z must have shape (K, n_modules)")
+        if soh_method == "min":
+            # Preserve the original default calculation order for baseline reproducibility.
+            aggregate = mu + (module_z * sigma_mod).min(axis=1)
+        elif soh_method in ("p10", "mean"):
+            module_soh = np.clip(mu[:, None] + module_z * sigma_mod, 0.0, 1.05)
+            if soh_method == "p10":
+                aggregate = np.quantile(module_soh, 0.10, axis=1)
+            else:
+                aggregate = module_soh.mean(axis=1)
+        else:
+            raise ValueError("soh_method must be one of: min, p10, mean")
+        self.s = np.clip(aggregate, 0.0, 1.05)
         self.w = np.full(K, 1.0 / K)
 
     def update_bms(self, t: float, sigma: float):
@@ -116,15 +137,27 @@ def decide_now(eco: Economics, chem: str, post: Posterior, beta: float = 0.05) -
 
 
 def voi(eco: Economics, chem: str, post: Posterior, rng: np.random.Generator, n_outer: int = 200,
-        beta: float = 0.05) -> dict:
+        beta: float = 0.05, common_outer_u: np.ndarray | None = None,
+        common_outer_z: np.ndarray | None = None) -> dict:
     """Expected value gain of each test before deciding (myopic, one test), under the labelling rule #33."""
     V = value_matrix(eco, chem, post.s)
     _, u0 = decide_now(eco, chem, post, beta)
     # full test: perfect information -> the true best feasible route can always be labelled
     u_full = float(np.max(V, axis=0) @ post.w)
     # BMS: preposterior with Gaussian measurement noise, constrained decision per outcome
-    js = rng.choice(len(post.s), size=n_outer, p=post.w)
-    t = post.s[js] + rng.normal(0, eco.sigma_bms, n_outer)
+    if common_outer_u is None and common_outer_z is None:
+        js = rng.choice(len(post.s), size=n_outer, p=post.w)
+        noise = rng.normal(0, eco.sigma_bms, n_outer)
+    elif common_outer_u is not None and common_outer_z is not None:
+        outer_u = np.asarray(common_outer_u, float)[:n_outer]
+        outer_z = np.asarray(common_outer_z, float)[:n_outer]
+        if outer_u.shape != (n_outer,) or outer_z.shape != (n_outer,):
+            raise ValueError("common_outer_u and common_outer_z must each contain n_outer values")
+        js = np.searchsorted(np.cumsum(post.w), outer_u, side="right").clip(max=len(post.s) - 1)
+        noise = outer_z * eco.sigma_bms
+    else:
+        raise ValueError("provide both common outer random arrays or neither")
+    t = post.s[js] + noise
     lw = -0.5 * ((t[:, None] - post.s[None, :]) / eco.sigma_bms) ** 2
     W = np.exp(lw - lw.max(axis=1, keepdims=True)) * post.w[None, :]
     W /= W.sum(axis=1, keepdims=True)

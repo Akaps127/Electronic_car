@@ -59,7 +59,7 @@
 
 ## M4. 검사 수단 선택 — 정보가치
 - 상태 정보 I_i: quick 결과(항상) + bms 결과(있으면) + full 결과(있으면).
-- 팩 SOH 사후분포 P(S_i | I_i): 몬테카를로 K = 2,000 표본.
+- 팩 SOH 사후분포 P(S_i | I_i): 몬테카를로 표본 수 K는 실행 경로별 설정값을 쓴다. `Posterior` 함수 기본값 1,000, M7 `SimConfig.K`와 M9 `build_pool.K` 기본값 600, 앱 단건 화면 2,000, 전국 DOE(실험 8) 400이다. M9 배터리 풀의 크기 n은 별도 값이며 실험 8은 n=2,000이다. `voi()`의 BMS 외부 관측 표본 기본값은 `n_outer=200`으로 K와 별개다. 과거 설계값 K=2,000의 VOI 표준오차 목표는 실험 전 근거였으며 본 실험에서 충족되지 않았다; 자세한 비교는 `docs/review/issue17_18_final_review.md` 참조.
   - quick만: μ ~ F_i^q (분위수 선형 보간), 모듈 편차를 더해 S = min_m(μ + ε_m).
   - bms 있음: 위 표본을 우도 N(T_i; S, 0.025²)로 가중 (중요도 가중).
 - 판정 가치: V(g, S) = E·v_g − 1[g > grade(S)]·penalty(g, S), penalty = c_full + (v_g − v_grade(S))·E, 배수 MISCLASS_PENALTY_MULT.

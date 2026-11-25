@@ -1,0 +1,4 @@
+metric,comparison,mean,ci95_low,ci95_high,paired_reps,wins
+net_terminal_per_day,current_lambda - zero_lambda,-23.58427702128829,-25.939800283756984,-21.228753758819597,30,0
+days_to_label,current_lambda - zero_lambda,-0.030936856862640714,-0.031129274796503823,-0.030744438928777606,30,0
+unlabelled_end,current_lambda - zero_lambda,-9.566666666666666,-10.222162947286712,-8.91117038604662,30,0

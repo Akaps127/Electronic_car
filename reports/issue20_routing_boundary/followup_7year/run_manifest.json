@@ -1,0 +1,114 @@
+{
+  "runs": [
+    {
+      "stage": "joint",
+      "reps": 30,
+      "years": "7",
+      "seed": 811,
+      "capacities": [
+        "0.75",
+        "3"
+      ],
+      "shares": [
+        "0.5",
+        "0.4"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "running",
+      "hashes": {
+        "scripts/issue20_followup_7year.py": "463245be62f1a169cb087ee5e8464f12d1155af779f59ec581e440e71ff5ec62",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      }
+    },
+    {
+      "stage": "joint",
+      "reps": 30,
+      "years": "7",
+      "seed": 811,
+      "capacities": [
+        "0.75",
+        "3"
+      ],
+      "shares": [
+        "0.5",
+        "0.4"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_followup_7year.py": "e491084d82a2a4d379e39e0dec58dcd0d7dbb9babe597eb0739a43ab4edf342b",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 180
+    },
+    {
+      "stage": "joint",
+      "reps": 30,
+      "years": "7",
+      "seed": 811,
+      "capacities": [
+        "0.75",
+        "3"
+      ],
+      "shares": [
+        "0.5",
+        "0.4"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "running",
+      "hashes": {
+        "scripts/issue20_followup_7year.py": "e491084d82a2a4d379e39e0dec58dcd0d7dbb9babe597eb0739a43ab4edf342b",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      }
+    },
+    {
+      "stage": "joint",
+      "reps": 30,
+      "years": "7",
+      "seed": 811,
+      "capacities": [
+        "0.75",
+        "3"
+      ],
+      "shares": [
+        "0.5",
+        "0.4"
+      ],
+      "include_noncapital": false,
+      "max_cells": null,
+      "workers": 6,
+      "commit": "afb909c41907491782d9f2a55404626b48d47ceb",
+      "status": "complete",
+      "hashes": {
+        "scripts/issue20_followup_7year.py": "9c606da92b44ff61706e15d14255b3aa80da7f9d3283da6799191bfd965386e7",
+        "src/battery_triage/m9_twin/network_twin.py": "1814953ea602fc1feb678dee9239541b25fee38ac1df026d1edbcbee148eb31e",
+        "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384",
+        "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+        "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+        "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+      },
+      "completed_arms": 117
+    }
+  ]
+}

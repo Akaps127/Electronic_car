@@ -1,0 +1,18 @@
+{
+  "issue": 9,
+  "seed": 71,
+  "reps": 30,
+  "days": 2557,
+  "executed_arms": [
+    "S0/S1 P0/R1",
+    "S0/S1 P0/R2 BMS-aware score",
+    "S0/S1 P4/R1"
+  ],
+  "reused_arms": [
+    "S0 P4/R2 from Issue 10 replay",
+    "S1 P4/R1 and P4/R2 from exact Issue 8-D event-cost audit"
+  ],
+  "source_head": "e9f995eb26a1e1a378604e32b523aadc9328541a",
+  "script": "scripts/accounting_reconcile_phase2_issue09.py",
+  "runtime_seconds": 577.5209596157074
+}
