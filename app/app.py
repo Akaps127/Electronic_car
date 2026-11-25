@@ -264,5 +264,8 @@ with tab6:
                                 marker_color=[viz.POLICY_COLORS["P4"] if "P4" in k else viz.BASELINE_GRAY for k in order],
                                 text=[f"${m[k] / 1e3:,.0f}k" for k in order], textposition="outside"))
         fig2.update_yaxes(autorange="reversed")
+        xs = [m[k] for k in order]
+        fig2.update_traces(cliponaxis=False)          # keep outside labels visible (e.g. -$717k)
+        fig2.update_xaxes(range=[min(0, min(xs)) * 1.35, max(xs) * 1.6])
         bcol.plotly_chart(layout(fig2, "전국 7년 하루 순이익 (30회 평균, 추가 설비비 차감)", 380), width="stretch")
     st.caption("결정 #40~#51 · 결과 장부 R-701~R-709 · 현행 설비 = 실측이 가리키는 가동 설비(수도권 2·포항 75) · 지도는 시군구청 좌표 근사")

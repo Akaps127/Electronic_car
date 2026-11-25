@@ -34,6 +34,7 @@ Python 3.13 + uv (가상환경: `UV_PROJECT_ENVIRONMENT=%LOCALAPPDATA%\venvs\bat
 - `src/battery_triage/m1_…m11_` 모듈 (m9 = 디지털 트윈, m10 = 전국 네트워크, m11 = 센터 스케줄링), `viz.py` 그림 스타일, `app/` Streamlit, `tests/`, `scripts/`(`build_report.py` 등)
 - `reports/` `ledger.csv` 결과 장부, `figures/` 그림, `runs/` 실행 결과(git 제외), `site/` 보고서 HTML
 - `tasks/` 단계별 작업 지시서
+- `presentation/` 발표 준비 (구성 결정, 장별 내용, 캡처 목록, 그림 사본). PPT 파일은 거노가 만든다
 
 ## 작업 시작할 때
 1. `STATUS.md`에서 지금 단계 확인
