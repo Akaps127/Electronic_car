@@ -87,6 +87,16 @@ class NetConfig:
     milp_objective: str = "base"              # base | sale | future
     cost_mult: float = 1.0                    # scales C_FULL and C_MOD (DOE)
     route_lam: dict | None = None              # optional R2-only prices; None reuses lam
+    # operational twin hooks (M12, decision #53); every default leaves earlier runs unchanged
+    shocks: list | None = None                 # [(day0, day1, province indices or None, inflow multiplier)]
+    outages: list | None = None                # [(center id, day0, day1, share of F/R/B capacity lost)]
+    rate_sido: list | None = None              # packs per calendar day by province (forecast twin input)
+    init_queue: dict = field(default_factory=dict)  # {center: {"F": [pool idx], "M": [pool idx]}} waiting tests
+    init_sale: dict = field(default_factory=dict)   # {center: [hours until the pack leaves at a sale]}
+    init_cap: dict = field(default_factory=dict)    # {center: {"capF": array, ...}} residual capacity by window
+    closed: dict = field(default_factory=dict)      # {center: day until which routing sends nothing there}
+    skip_full: bool = False                    # reactive rule: routing skips centers whose yard is full
+    sale_days: tuple = (1,)                    # bid cutoffs by day of month (F55: once a month, on the 1st)
 
 
 class Center:
@@ -111,6 +121,14 @@ class Center:
             self.capF[k] = self.offF[k] = F
             self.capR[k] = self.offR[k] = R * rack_mult
             self.capB[k] = B * net.BENCH_PACKS_PER_DAY if self.W[k, 1] == 1 else 0
+        for cid_o, d0, d1, frac in (tw.cfg.outages or []):
+            if cid_o == cid:
+                m = (self.Wt >= 24.0 * d0) & (self.Wt < 24.0 * d1)
+                for a in (self.capF, self.capR, self.capB, self.offF, self.offR):
+                    a[m] = np.floor(a[m] * (1.0 - frac))
+        for key, arr in tw.cfg.init_cap.get(cid, {}).items():
+            n = min(len(arr), nW)
+            getattr(self, key)[:n] = arr[:n]
         self.p_fail = 0.0 if mode == "auto" else tw.cfg.p_fail
         self.qF: deque = deque()
         self.qM: deque = deque()
@@ -203,6 +221,11 @@ class NetTwin:
         self.direct = 0
         # Recognize operating costs in the year they occur, even if no label is posted.
         self.cost_by_year: dict[int, dict[str, float]] = {}
+        # operational twin state (M12): routing closures, observed dispatches, packs in test / awaiting sale
+        self.closed = {ids.index(cid): 24.0 * d for cid, d in cfg.closed.items() if cid in ids}
+        self.disp = []         # (day, packs dispatched by province)
+        self.inprog = {}       # pid -> (center, result time)
+        self.leaving = {}      # pid -> (center, leave time)
 
     def record_cost(self, t: float, category: str, amount: float) -> None:
         year = self.year(t)
@@ -250,12 +273,18 @@ class NetTwin:
         if not self.cfg.sale:
             return t
         d = self.date(t)
-        nxt = dt.date(d.year + (d.month == 12), d.month % 12 + 1, 1)
+        later = [x for x in sorted(getattr(self.cfg, "sale_days", (1,))) if x > d.day and x != 1]
+        if later:                                   # another cutoff later this month (M12 plan option)
+            nxt = dt.date(d.year, d.month, later[0])
+        else:
+            nxt = dt.date(d.year + (d.month == 12), d.month % 12 + 1, 1)
         return ((nxt - self.d0).days + self.cfg.sale_lead_days) * 24.0
 
     def daily_rate(self, t: float) -> np.ndarray:
         """Packs per calendar day reaching the network, by province (after direct recycling)."""
         cfg = self.cfg
+        if cfg.rate_sido is not None:
+            return np.asarray(cfg.rate_sido, dtype=float)
         if cfg.rate_periods:
             day = t / 24.0
             r = cfg.rate_periods[0][1]
@@ -282,10 +311,25 @@ class NetTwin:
         cm = self.cfg.cost_mult
         return (float(self.P["g_full1"][i]) - C_FULL * cm, float(self.P["g_mod"][i]) - C_MOD * cm)
 
+    def blocked(self, t: float) -> set:
+        """Centers routing must avoid now: operator closures (M12) and, with skip_full, full yards."""
+        out = {j for j, until in self.closed.items() if t < until}
+        if self.cfg.skip_full:
+            out |= {j for j, c in enumerate(self.C) if c.occ + c.transit >= c.storage}
+        return out if len(out) < len(self.C) else set()
+
     def route(self, s: int, i: int, t: float) -> int:
         cfg = self.cfg
-        if cfg.routing == "R1":
-            return int(self.nearest[s])
+        bl = self.blocked(t) if (getattr(self, "closed", None) or getattr(cfg, "skip_full", False)) else set()
+        if cfg.routing == "R1" or (cfg.routing == "R0" and bl):
+            if int(self.nearest[s]) not in bl:
+                return int(self.nearest[s])
+            if cfg.routing == "R0":
+                y = self.year(t)
+                ys = [x for x in sorted(cfg.assign) if x <= y]
+                if ys and int(np.argmax(cfg.assign[ys[-1]][s])) not in bl:
+                    return int(np.argmax(cfg.assign[ys[-1]][s]))
+            return int(min((j for j in range(len(self.C)) if j not in bl), key=lambda j: self.tr[s, j]))
         if cfg.routing == "R0":
             y = self.year(t)
             ys = [x for x in sorted(cfg.assign) if x <= y]
@@ -296,6 +340,8 @@ class NetTwin:
         nF, nM = self.gains(i)
         best, arg = -math.inf, 0
         for j, c in enumerate(self.C):
+            if j in bl:
+                continue
             lF, lM = self.route_lam_at(t, j)
             rF, rM = c.rate_per_day("F", t), c.rate_per_day("M", t)
             wF = (len(c.qF) + c.transit) / rF if rF > 0 else math.inf
@@ -320,7 +366,15 @@ class NetTwin:
             wd = (self.start_wd + day) % 7
             if wd < 5:
                 lam = self.daily_rate(day * 24.0) * 7 / 5
+                for d0, d1, idx, mult in (cfg.shocks or []):
+                    if d0 <= day < d1:
+                        lam = lam.copy()
+                        if idx is None:
+                            lam *= mult
+                        else:
+                            lam[list(idx)] *= mult
                 n = self.rng_t.poisson(lam)
+                self.disp.append((day, n.copy()))
                 t_dep = day * 24.0 + 18.0
                 for s in np.flatnonzero(n):
                     groups: dict = {}
@@ -394,19 +448,26 @@ class NetTwin:
 
     def label(self, pid, i, how, value, cost, t_lab, over=False):
         j, t_arr, trans, s, _ = self.unlab.pop(pid)
+        self.inprog.pop(pid, None)
         t_leave = self.ship_time(t_lab)
         self.rec.append((j, s, t_arr, t_lab, t_leave, how, value, cost, trans, over))
-        self.env.process(self._leave(j, t_leave))
+        self.leaving[pid] = (j, t_leave)
+        self.env.process(self._leave(j, t_leave, pid))
 
-    def _leave(self, j, t_leave):
+    def _leave(self, j, t_leave, pid=None):
         yield self.env.timeout(max(0.0, t_leave - self.env.now))
         self.C[j].occ -= 1
+        if pid is not None:
+            self.leaving.pop(pid, None)
 
     def result(self, c: Center, k_res: int, pid: int, i: int, cost: float, how: str):
         cm = self.cfg.cost_mult
         inspection_cost = (C_FULL if how == "F" else C_MOD) * cm
         self.record_cost(self.env.now, f"inspection_{how}", inspection_cost)
         t_res = c.Wt[k_res]
+        inprog = getattr(self, "inprog", None)    # lightweight test fixtures have no M12 state
+        if inprog is not None:
+            inprog[pid] = (getattr(c, "j", -1), float(t_res))
         yield self.env.timeout(max(0.0, t_res - self.env.now))
         v = float(self.P["v_best"][i]) if how == "F" else float(self.P["v_mod"][i])
         self.label(pid, i, how, v, cost, self.env.now)
@@ -482,7 +543,8 @@ class NetTwin:
             self.daily.append((int(self.env.now // 24),) + tuple(c.occ for c in self.C))
             yield self.env.timeout(24.0)
 
-    def run(self):
+    def start(self):
+        """Create the initial stock and processes; the caller advances env (run() or step-wise, M12)."""
         cfg = self.cfg
         for c in self.C:
             for _ in range(int(cfg.init_labelled.get(c.id, 0))):
@@ -491,10 +553,27 @@ class NetTwin:
             for _ in range(int(cfg.init_uneval.get(c.id, 0))):
                 s = int(np.argmax(np.where(self.nearest == c.j, 1.0, 0.0) * net.sido_share().to_numpy()))
                 self.arrive(c, self.draw(0.0), s, 0.0, initial=True)
+            for t_leave in cfg.init_sale.get(c.id, []):
+                c.occ += 1
+                self.env.process(self._leave(c.j, float(t_leave)))
+            q = cfg.init_queue.get(c.id, {})
+            if q:
+                s = int(np.argmax(np.where(self.nearest == c.j, 1.0, 0.0) * self._share))
+                for path in ("F", "M"):
+                    for i in q.get(path, []):
+                        c.occ += 1
+                        pid = self.n
+                        self.n += 1
+                        self.unlab[pid] = (c.j, 0.0, 0.0, s, int(i))
+                        (c.qF if path == "F" else c.qM).append((pid, int(i), 0.0))
             self.env.process(self.dispatcher(c))
         self.env.process(self.monitor())
         self.env.process(self.provinces())
-        self.env.run(until=cfg.days * 24.0)
+        return self
+
+    def run(self):
+        self.start()
+        self.env.run(until=self.cfg.days * 24.0)
         return self
 
 
