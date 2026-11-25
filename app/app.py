@@ -38,7 +38,7 @@ def read(name):
 
 st.title("사용후 전기차 배터리 검사·분해·경로 판정 지원")
 st.caption("동국대 산업시스템공학 종합설계 · 모든 숫자의 출처는 보고서와 결과 장부(R-ID)에 있다")
-tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(["① 배터리 판정", "② 센터 운영 비교", "③ 민감도·손익분기", "④ 연도별 물량·설비", "⑤ 디지털 트윈 2027~2033", "⑥ 전국 네트워크"])
+tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(["① 배터리 판정", "② 센터 운영 비교", "③ 민감도·손익분기", "④ 연도별 물량·설비", "⑤ 디지털 트윈 2027~2033", "⑥ 전국 네트워크", "⑦ 운영 트윈"])
 
 # ---------------- ① single battery
 with tab1:
@@ -269,3 +269,98 @@ with tab6:
         fig2.update_xaxes(range=[min(0, min(xs)) * 1.35, max(xs) * 1.6])
         bcol.plotly_chart(layout(fig2, "전국 7년 하루 순이익 (30회 평균, 추가 설비비 차감)", 380), width="stretch")
     st.caption("결정 #40~#51 · 결과 장부 R-701~R-709 · 현행 설비 = 실측이 가리키는 가동 설비(수도권 2·포항 75) · 지도는 시군구청 좌표 근사")
+
+# ---------------- ⑦ operational twin (M12, experiment 10)
+OPS = ROOT / "reports" / "exp10_ops_twin"
+SCEN_KO = {"base": "평상시", "surge": "수도권 물량 급증 (×1.3, 2029.3~5)", "outage": "수도권 설비 절반 고장 (2029.9)"}
+
+
+@st.cache_data
+def load_shadow(scen, rep):
+    import pickle
+    f = OPS / "raw" / f"B_{scen}_{rep}.pkl"
+    return pickle.load(open(f, "rb")) if f.exists() else None
+
+
+with tab7:
+    import datetime as _dt
+    st.markdown("매주 월요일, 트윈이 센터 5곳의 **지금 상태**(창고, 검사 대기, 검사 중, 판매 대기, 남은 설비 일정)와 "
+                "**최근 4주 도착량**을 받아 그 상태에서 21일 앞을 10번 돌린다. 아래는 2028~2030년을 다시 재생한 화면이다. "
+                "'현실'에는 트윈이 미리 모르는 사건을 넣었다.")
+    c1, c2, c3 = st.columns([1.4, 0.6, 1])
+    scen = c1.radio("현실에 넣은 사건", list(SCEN_KO), format_func=SCEN_KO.get, horizontal=True)
+    rep = c2.selectbox("현실 반복", [0, 1, 2])
+    sync = c3.radio("물량 추정", ["s", "p"], horizontal=True,
+                    format_func=lambda k: {"s": "동기화 (최근 4주 관측)", "p": "계획값만"}[k])
+    res = load_shadow(scen, rep)
+    if res is None:
+        st.info("실험 10-B 결과가 아직 없다: uv run python scripts/exp10_ops_twin.py B")
+    else:
+        d0 = _dt.date(2027, 1, 1)
+        days = [r["day"] for r in res["log"]]
+        wk = st.select_slider("주 (월요일)", options=list(range(len(days))), value=min(60, len(days) - 1),
+                              format_func=lambda i: str(d0 + _dt.timedelta(days=days[i])))
+        rec, d = res["log"][wk], days[wk]
+        ids, sto = res["ids"], np.array(res["storage"])
+        p14 = rec[f"p14_{sync}"]
+        cols = st.columns(len(ids))
+        for j, cid in enumerate(ids):
+            warn = p14[j] >= 0.5
+            cols[j].metric(CEN_KO[cid] + " 창고", f"{rec['occ_now'][j]:,} / {sto[j]:,}")
+            cols[j].markdown(f"{'⚠️ **경고**' if warn else '정상'} · 14일 안에 외부 위탁 확률 **{p14[j]:.0%}**")
+        fig = go.Figure()
+        for j, cid in enumerate(ids):
+            col = viz.CATEGORICAL[j]
+            real = [res["daily"].get(d + k, [np.nan] * len(ids))[j] for k in range(0, 15)]
+            q7, q14 = rec[f"q_{sync}7"], rec[f"q_{sync}14"]
+            x = [0, 7, 14]
+            lo = [rec["occ_now"][j], q7[0, j], q14[0, j]]
+            hi = [rec["occ_now"][j], q7[2, j], q14[2, j]]
+            mid = [rec["occ_now"][j], q7[1, j], q14[1, j]]
+            fig.add_scatter(x=x + x[::-1], y=hi + lo[::-1], fill="toself", fillcolor=col, opacity=0.15,
+                            line=dict(width=0), hoverinfo="skip", showlegend=False)
+            fig.add_scatter(x=x, y=mid, mode="lines+markers", line=dict(color=col, width=2, dash="dash"),
+                            name=f"{CEN_KO[cid]} 예측", legendgroup=cid)
+            fig.add_scatter(x=list(range(15)), y=real, mode="lines", line=dict(color=col, width=2),
+                            name=f"{CEN_KO[cid]} 실제", legendgroup=cid)
+            fig.add_hline(y=sto[j], line=dict(color=col, width=1, dash="dot"))
+        fig.update_xaxes(title="오늘부터 며칠 뒤")
+        fig.update_yaxes(title="창고에 있는 배터리 (개)")
+        st.plotly_chart(layout(fig, "14일 예측 (점선 = 예측 중앙값, 띠 = 80% 범위, 실선 = 실제, 점 수평선 = 창고 한도)", 460),
+                        width="stretch")
+        st.caption(f"물량 추정: 동기화 {rec['rate_sync']:,.0f}개/일 · 계획 {rec['rate_plan']:,.0f}개/일")
+
+    st.divider()
+    k1, k2 = st.columns(2)
+    acc = read("exp10_ops_twin/B_accuracy.csv")
+    sk = read("exp10_ops_twin/B_warning_skill.csv")
+    if acc is not None and sk is not None:
+        t = acc.assign(상황=acc.scen.map(lambda s: SCEN_KO[s].split(" (")[0]),
+                       물량=acc.forecast.map({"s": "동기화", "p": "계획값"}))
+        k1.markdown("**예측 정확도** (2028~2030 매주, 센터 5곳, 현실 3회)")
+        k1.dataframe(t[["상황", "물량", "lead", "mae", "coverage80"]].rename(
+            columns={"lead": "며칠 뒤", "mae": "평균 오차(개)", "coverage80": "80% 범위 적중"}).style.format(
+            {"평균 오차(개)": "{:,.0f}", "80% 범위 적중": "{:.0%}"}), width="stretch", hide_index=True)
+        s2 = sk.assign(상황=sk.scen.map(lambda s: SCEN_KO[s].split(" (")[0]),
+                       물량=sk.forecast.map({"s": "동기화", "p": "계획값"}))
+        k2.markdown("**14일 안 외부 위탁 경고** (확률 0.5 이상이면 경고)")
+        k2.dataframe(s2[["상황", "물량", "events", "hit_rate", "false_alarm_ratio", "brier"]].rename(
+            columns={"events": "실제 위탁 발생(센터·주)", "hit_rate": "적중률", "false_alarm_ratio": "오경보 비율", "brier": "브라이어 점수"}
+        ).style.format({"적중률": "{:.0%}", "오경보 비율": "{:.0%}", "브라이어 점수": "{:.3f}"}), width="stretch", hide_index=True)
+        k2.caption("적중률 100%에는 2030년처럼 이미 계속 위탁 중인 주가 많이 섞여 있다. 위탁이 새로 시작되는 133건만 보면 "
+                   "트윈은 평균 10.2일 전, 지난 7일 추세를 연장하는 단순 방법은 9.5일 전에 경고했다 (R-745).")
+    cp = read("exp10_ops_twin/C_plan_summary.csv")
+    if cp is not None:
+        PL = {"as_is": "지금 그대로", "bid_twice": "매각 월 2회 (1일·16일)", "all_x1.5": "모든 창고 ×1.5",
+              **{f"add_{c}": f"{CEN_KO[c]} 창고 +250" for c in CEN_KO}}
+        cp = cp[cp.plan != "as_is"].sort_values("gain_per_day")
+        fig3 = go.Figure(go.Bar(y=[PL[p] for p in cp.plan], x=cp.gain_per_day, orientation="h",
+                                marker_color=[viz.POLICY_COLORS["P4"] if v > 0 else viz.BASELINE_GRAY for v in cp.gain_per_day],
+                                error_x=dict(type="data", symmetric=False, array=cp.ci_high - cp.gain_per_day,
+                                             arrayminus=cp.gain_per_day - cp.ci_low, color=viz.TEXT_SECONDARY),
+                                text=[f"${v:,.0f}" for v in cp.gain_per_day], textposition="outside"))
+        fig3.update_traces(cliponaxis=False)
+        st.plotly_chart(layout(fig3, "2029.7 상태에서 18개월 앞: 계획별 하루 이득 (비용 미포함 = 손익분기 금액, 95% 신뢰구간)", 420),
+                        width="stretch")
+    st.caption("결정 #53 · 실험 10 (`scripts/exp10_ops_twin.py`) · '현실'은 실제 현장 자료가 없어 시뮬레이션으로 대신한다")
+
