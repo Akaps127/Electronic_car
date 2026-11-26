@@ -1,5 +1,7 @@
 # 실험 10. 운영형 디지털 트윈 (M12, 결정 #53)
 
+> 원 결과는 `origin/geonho_share`의 산출물이며, 이 파일 및 수치는 원 결과 그대로 보존한다. 원 구현 커밋 `5069aee`, 결과 커밋 `4285be0`, 원 manifest 기준 커밋 `148fcf0`. yehoon의 ledger에서는 원 ID R740–R753을 R751–R764로 crosswalk했다. 최신 회계 기준 재검증 결과는 `reports/exp10_ops_twin_revalidation/final/`에 별도로 저장했다. 검증 비교와 제한은 `docs/reviews/m12_integration_validation_review.md` 참조.
+
 2026-11-26 · 코드 커밋 `5069aee` · 결과 장부 R-751~R-764
 
 ## 한 줄 결론

@@ -1,0 +1,51 @@
+{
+  "baseline_commit": "af638850c0b53771dc8031a43d41d43128f89ee5",
+  "source_commits": {
+    "m12_implementation": "5069aeecf11e7db462fb593db2991f045fccf6dc",
+    "original_exp10_result": "4285be002041b6cc19b6d62b7db30938d7bba469",
+    "original_manifest": "148fcf0d3803fb3324029c757ff6902d593524be"
+  },
+  "output_dir": "D:\\종설 최종_전기차\\battery-triage\\reports\\exp10_ops_twin_revalidation\\pilot",
+  "runs": {
+    "A": "--quick: 2 paired reps, 7-year horizon",
+    "B": [
+      {
+        "scenario": "surge",
+        "reality_rep": 0,
+        "forecast_reps": 3,
+        "end": "2029-06-15"
+      },
+      {
+        "scenario": "outage",
+        "reality_rep": 0,
+        "forecast_reps": 3,
+        "end": "2029-10-15"
+      }
+    ],
+    "C": {
+      "snapshot_rep": 0,
+      "plans": [
+        "as_is",
+        "bid_twice",
+        "all_x1.5",
+        "add_KECO_SH"
+      ],
+      "paired_reps": 2,
+      "horizon_days": 60,
+      "hold_day": 5.5
+    }
+  },
+  "code_sha256": {
+    "scripts/exp10_ops_twin.py": "29ebdad04d5c267743a8a770df05d104b22ac8919d810b2056d2ae4226cacd90",
+    "scripts/exp9_storage_capacity.py": "50dae34d6a5c94cb2b5228fec926312c84ed6a3812b7cc31f4caad32df1762a5",
+    "src/battery_triage/m9_twin/network_twin.py": "41bfc08cdffbb0c0f4476ade0853a2c204c0ce34e12cae3b53b72b917b0e8319",
+    "src/battery_triage/m12_ops/ops_twin.py": "5c9159ee156c692842ad44545cadd389fd4b430ff3eb47c36e284fcdbc2a2409",
+    "src/battery_triage/m10_network/network.py": "c92ccaa6be6bcdae5c63ded9bd5f07435c07331b146256fff918e0e4befba384"
+  },
+  "input_sha256": {
+    "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+    "data/params/parameters.csv": "3102c1ff5e4e7b46d6e93d5f4f38ac48baa945efe11c3aa6f6f3c810586b491d",
+    "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+    "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+  }
+}

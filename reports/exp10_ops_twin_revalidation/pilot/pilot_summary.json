@@ -1,0 +1,163 @@
+{
+  "stage": "pilot; not official result",
+  "A": {
+    "gain_per_day": 3174.8366732969444,
+    "ci_low": 2375.019126856632,
+    "ci_high": 3974.654219737257,
+    "wins": 2,
+    "n": 2,
+    "refused_static": 233365.0,
+    "refused_rule": 213655.0,
+    "refused_change_by_year": {
+      "2027": -984.0,
+      "2028": -5377.5,
+      "2029": -12225.0,
+      "2030": -1115.0,
+      "2031": 0.0,
+      "2032": 1.5,
+      "2033": -10.0
+    },
+    "net_static": 133266.77538577723,
+    "net_rule": 136441.61205907416
+  },
+  "B_surge_window": [
+    {
+      "window": "2029-02-15..2029-06-15",
+      "forecast": "p",
+      "mae": 38.05714285714286,
+      "coverage80": 0.4,
+      "n": 70
+    },
+    {
+      "window": "2029-02-15..2029-06-15",
+      "forecast": "s",
+      "mae": 22.685714285714287,
+      "coverage80": 0.37142857142857144,
+      "n": 70
+    }
+  ],
+  "B_accuracy": [
+    {
+      "scen": "outage",
+      "forecast": "p",
+      "lead": 7,
+      "mae": 9.63111111111111,
+      "mae_share_of_storage": 0.0065423612387187,
+      "coverage80": 0.4711111111111111,
+      "n": 450
+    },
+    {
+      "scen": "outage",
+      "forecast": "p",
+      "lead": 14,
+      "mae": 12.606666666666667,
+      "mae_share_of_storage": 0.0084880121101853,
+      "coverage80": 0.5022222222222222,
+      "n": 450
+    },
+    {
+      "scen": "outage",
+      "forecast": "s",
+      "lead": 7,
+      "mae": 10.882222222222222,
+      "mae_share_of_storage": 0.007370493111645,
+      "coverage80": 0.4533333333333333,
+      "n": 450
+    },
+    {
+      "scen": "outage",
+      "forecast": "s",
+      "lead": 14,
+      "mae": 15.813333333333333,
+      "mae_share_of_storage": 0.0107303720588986,
+      "coverage80": 0.4333333333333333,
+      "n": 450
+    },
+    {
+      "scen": "surge",
+      "forecast": "p",
+      "lead": 7,
+      "mae": 11.572602739726028,
+      "mae_share_of_storage": 0.0078556053913573,
+      "coverage80": 0.4602739726027397,
+      "n": 365
+    },
+    {
+      "scen": "surge",
+      "forecast": "p",
+      "lead": 14,
+      "mae": 17.232876712328768,
+      "mae_share_of_storage": 0.011348563316743,
+      "coverage80": 0.473972602739726,
+      "n": 365
+    },
+    {
+      "scen": "surge",
+      "forecast": "s",
+      "lead": 7,
+      "mae": 11.663013698630136,
+      "mae_share_of_storage": 0.0079380101856817,
+      "coverage80": 0.4273972602739726,
+      "n": 365
+    },
+    {
+      "scen": "surge",
+      "forecast": "s",
+      "lead": 14,
+      "mae": 18.315068493150687,
+      "mae_share_of_storage": 0.0123231494725582,
+      "coverage80": 0.3972602739726027,
+      "n": 365
+    }
+  ],
+  "C": [
+    {
+      "plan": "bid_twice",
+      "n": 2,
+      "gain_per_day": 3716.021509190881,
+      "ci_low": 565.1981667367418,
+      "ci_high": 6866.844851645021,
+      "wins": 2,
+      "refused_mean": 0.0,
+      "refused_2030_mean": 0.0,
+      "added_slots": NaN,
+      "gain_per_slot_day": NaN
+    },
+    {
+      "plan": "add_KECO_SH",
+      "n": 2,
+      "gain_per_day": 374.9368089044467,
+      "ci_low": 52.35897533237437,
+      "ci_high": 697.514642476519,
+      "wins": 2,
+      "refused_mean": 0.0,
+      "refused_2030_mean": 0.0,
+      "added_slots": 250.0,
+      "gain_per_slot_day": 1.4997472356177868
+    },
+    {
+      "plan": "all_x1.5",
+      "n": 2,
+      "gain_per_day": 348.9173541835742,
+      "ci_low": -945.1853809672716,
+      "ci_high": 1643.02008933442,
+      "wins": 2,
+      "refused_mean": 0.0,
+      "refused_2030_mean": 0.0,
+      "added_slots": 4005.5,
+      "gain_per_slot_day": 0.0871095628969103
+    },
+    {
+      "plan": "as_is",
+      "n": 2,
+      "gain_per_day": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "wins": 0,
+      "refused_mean": 0.0,
+      "refused_2030_mean": 0.0,
+      "added_slots": NaN,
+      "gain_per_slot_day": NaN
+    }
+  ]
+}
