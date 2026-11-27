@@ -1,0 +1,3 @@
+capacity,share,arm,metric,n,mean,ci_low,ci_high,wins,win_rate
+0.75,0.5,R2_ON-R0_ON,7year_operating_net_after_equip_total,30,6569757.320031212,6508211.6152395215,6631303.024822902,30,1.0
+3.0,0.4,R2_ON-R0_ON,7year_operating_net_after_equip_total,30,17729047.015430592,17680418.620845784,17777675.4100154,30,1.0

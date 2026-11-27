@@ -1,0 +1,34 @@
+{
+  "stage": "factorial",
+  "reps": 30,
+  "seed": 941,
+  "years": 1,
+  "year": 2033,
+  "cells": [
+    [
+      "0.9",
+      "base"
+    ],
+    [
+      "1",
+      "0.495"
+    ]
+  ],
+  "workers": 6,
+  "route_skip_arms": [
+    "R0_OFF",
+    "R2_OFF",
+    "R0_ON",
+    "R2_ON"
+  ],
+  "pairing": "common demand-count stream and per-pack pool draw sequence; same exogenous configuration; service failures endogenous",
+  "source_issue20_report": "reports/issue20_routing_boundary/issue20_routing_boundary_report.md",
+  "commit": "cd935f3f16e7eedd8b24a0da7f8d8660ccce9bdc",
+  "hashes": {
+    "scripts/issue20_m12_routing.py": "d406c34ea37821522562561fdfd1cb38edacb0f6f66e3b859be85fca573c7e8a",
+    "src/battery_triage/m9_twin/network_twin.py": "41bfc08cdffbb0c0f4476ade0853a2c204c0ce34e12cae3b53b72b917b0e8319",
+    "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+    "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+    "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+  }
+}
