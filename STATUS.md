@@ -94,10 +94,10 @@
 | 보고서 | ✅ 0~6장·부록 | `reports/site/report.html` |
 
 ## 숫자로 본 현재
-- 결정 38개 — `docs/02_decisions.md`
+- 결정 54개 — `docs/02_decisions.md`
 - 사실 장부 F01~F71 — `docs/06_research_update_1108.md`
 - 파라미터 66개: 확인 36 · 확인(범위) 3 · 계산 11 · 가정 14 · 미정 2 — `data/params/parameters.csv`
-- 결과 장부: 정식 결과 R-001~R-776 (M12 원 결과 R-751~R-764, 재검증 R-765~R-776 포함) (`reports/ledger.csv`)
+- 결과 장부: 정식 결과 R-001~R-795 (M12 원 결과 R-751~R-764, 재검증 R-765~R-776, 보완점 20 M12 R-777~R-784, 연구 2×M12 R-785~R-795 포함) (`reports/ledger.csv`)
 - 결함 기록 9건 (D-01~D-09, 모두 수정·재실행)
 
 ## 변경 기록
