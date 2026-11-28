@@ -1,0 +1,24 @@
+{
+  "snapshot_date": "2029-07-01",
+  "snapshot_policy": "P4-Legacy live history; R2 + skip_full; finite S1",
+  "candidate_scope": "future arrivals only; queued/in-progress inspections remapped to saved legacy pool rows",
+  "forecast_horizon_days": 21,
+  "forecast_reps": 5,
+  "validation_reps": 5,
+  "forecast_seed": 10000,
+  "heldout_21day_seed": 20000,
+  "heldout_180day_seed": 30000,
+  "hidden_validation_events": "capital-region inflow +30% days 30-60; Pohang capacity -50% days 90-120",
+  "choice": {
+    "n": 5,
+    "mean": -52924.1809777678,
+    "ci_low": -75186.82366920156,
+    "ci_high": -30661.53828633404,
+    "wins": 0,
+    "win_rate": 0.0,
+    "policy": "Legacy"
+  },
+  "fallback": "Legacy when paired forecast CI includes zero",
+  "accounting": "same-state restoration via M12 ops_twin; terminal value uses current NetTwin accounting",
+  "limitation": "simulation snapshot and PulseBat held-out pool; no field data"
+}

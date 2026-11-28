@@ -1,0 +1,4 @@
+﻿horizon_days,sample,forecast_choice,applied_choice,selected_value,delta_n,delta_mean,delta_ci_low,delta_ci_high,delta_wins,delta_win_rate
+21,forecast,Legacy,Legacy,2343485.4613248874,10,-55927.2237772102,-65092.11131764818,-46762.33623677222,0,0.0
+21,heldout,Legacy,Legacy,2329315.1460905815,30,-60360.57528980534,-66049.50212343165,-54671.64845617903,0,0.0
+180,heldout,Legacy,Legacy,16337224.573873946,30,-350519.366842892,-376412.9363804367,-324625.79730534734,0,0.0

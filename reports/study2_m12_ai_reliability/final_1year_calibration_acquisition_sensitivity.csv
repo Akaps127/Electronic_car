@@ -1,0 +1,11 @@
+﻿dataset,calibration_n,acquisition_cost_usd,amortization_years,amortized_usd_per_day,inspection_hours,assumption
+LFP_35Ah,10,261.0,1,0.7145790554414785,80.0,additional tests only if labels must be newly acquired; existing labels are sunk
+LFP_35Ah,10,261.0,7,0.10208272220592549,80.0,additional tests only if labels must be newly acquired; existing labels are sunk
+LMO_10Ah,20,522.0,1,1.429158110882957,160.0,additional tests only if labels must be newly acquired; existing labels are sunk
+LMO_10Ah,20,522.0,7,0.20416544441185097,160.0,additional tests only if labels must be newly acquired; existing labels are sunk
+LMO_26Ah,10,261.0,1,0.7145790554414785,80.0,additional tests only if labels must be newly acquired; existing labels are sunk
+LMO_26Ah,10,261.0,7,0.10208272220592549,80.0,additional tests only if labels must be newly acquired; existing labels are sunk
+NMC_21Ah,10,261.0,1,0.7145790554414785,80.0,additional tests only if labels must be newly acquired; existing labels are sunk
+NMC_21Ah,10,261.0,7,0.10208272220592549,80.0,additional tests only if labels must be newly acquired; existing labels are sunk
+LMO_25Ah,60,1566.0,1,4.287474332648871,480.0,additional tests only if labels must be newly acquired; existing labels are sunk
+LMO_25Ah,60,1566.0,7,0.612496333235553,480.0,additional tests only if labels must be newly acquired; existing labels are sunk

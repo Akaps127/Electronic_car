@@ -1,0 +1,46 @@
+{
+  "experiment_id": "study2_m12_final_1year",
+  "source_commit": "c6975e2dcbc30622ef1a241a81592b6f5b1f5bd1",
+  "reps": 30,
+  "years": 1,
+  "cases": [
+    {
+      "dataset": "LFP_35Ah",
+      "calibration_n": 10
+    },
+    {
+      "dataset": "LMO_10Ah",
+      "calibration_n": 20
+    },
+    {
+      "dataset": "LMO_26Ah",
+      "calibration_n": 10
+    },
+    {
+      "dataset": "NMC_21Ah",
+      "calibration_n": 10
+    },
+    {
+      "dataset": "LMO_25Ah",
+      "calibration_n": 60
+    }
+  ],
+  "policies": {
+    "P0": "legacy pool comparator",
+    "P4-Legacy": "existing P4, LODO pool",
+    "P4-Recal": "existing P4, target qhat recalibrated pool"
+  },
+  "operating": {
+    "equipment": "C1",
+    "lambda": "C1",
+    "routing": "R2",
+    "skip_full": true,
+    "storage": "finite S1",
+    "accounting": "current M9 terminal accounting"
+  },
+  "pairing": "same battery_id, SOC, SOH, module realization, BMS state and per-rep pool-index trace; separate demand and pool RNG streams",
+  "limitations": [
+    "P4 metrics condition on fixed calibration split 0",
+    "network pool resamples held-out PulseBat groups, not field packs"
+  ]
+}

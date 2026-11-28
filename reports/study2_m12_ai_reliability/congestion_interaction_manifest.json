@@ -1,0 +1,22 @@
+{
+  "experiment_id": "congestion_interaction",
+  "source_commit": "c6975e2dcbc30622ef1a241a81592b6f5b1f5bd1",
+  "reps": 30,
+  "years": 1,
+  "conditions": [
+    {
+      "dataset": "LMO_10Ah",
+      "calibration_n": 20
+    },
+    {
+      "dataset": "LMO_26Ah",
+      "calibration_n": 10
+    }
+  ],
+  "factorial": "P4 Legacy/Recal \u00d7 volume 0.7/1.3; C1, lambda, finite S1, R2, skip_full ON fixed",
+  "paired_streams": "identical demand counts and battery-ID draw trace within each volume and rep; the two volume arms have different demand rates",
+  "outputs": [
+    "congestion_interaction_replicates.csv",
+    "congestion_interaction_effects.csv"
+  ]
+}

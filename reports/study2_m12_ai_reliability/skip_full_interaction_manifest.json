@@ -1,0 +1,22 @@
+{
+  "experiment_id": "skip_full_interaction",
+  "source_commit": "c6975e2dcbc30622ef1a241a81592b6f5b1f5bd1",
+  "reps": 30,
+  "years": 1,
+  "conditions": [
+    {
+      "dataset": "LMO_10Ah",
+      "calibration_n": 20
+    },
+    {
+      "dataset": "LMO_26Ah",
+      "calibration_n": 10
+    }
+  ],
+  "factorial": "P4 Legacy/Recal \u00d7 skip_full ON/OFF; R2, C1, lambda, finite S1 fixed",
+  "paired_streams": "same arrivals and battery-ID draw trace across all four arms",
+  "outputs": [
+    "skip_full_interaction_replicates.csv",
+    "skip_full_interaction_effects.csv"
+  ]
+}

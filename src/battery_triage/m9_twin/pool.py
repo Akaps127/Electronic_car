@@ -109,7 +109,7 @@ def build_pool(preds: pd.DataFrame, datasets: list[str] | None = None, n: int = 
     has[rng.permutation(len(packs))[:round(p_bms * len(packs))]] = True
     for p, h in zip(packs, has):
         p["has_bms"] = bool(h)
-    cols = {k: [] for k in ["ds", "chem", "mu", "module_sd", "soh", "kwh", "has_bms", "grade", "route_exact", "route_bmspt",
+    cols = {k: [] for k in ["battery_id", "soc", "bms", "modules", "ds", "chem", "mu", "module_sd", "soh", "kwh", "has_bms", "grade", "route_exact", "route_bmspt",
                             "g_full0", "g_bms0", "route0", "g_full1", "route1", "route_p1", "p2_full", "p2_route",
                             "v0", "v1", "v2", "v_best", "u_now", "g_mod", "v_mod"]}
     for i, p in enumerate(packs):
@@ -158,7 +158,9 @@ def build_pool(preds: pd.DataFrame, datasets: list[str] | None = None, n: int = 
         e_mod = _module_expect(e, chem, q, bool(p["has_bms"]), float(p["bms"]), r, K,
                                model_sigma_mod, model_n_modules, model_soh_method)
         v_mod = float(unit_value(e, chem, np.asarray(p["modules"]), np.full(len(p["modules"]), kwh / len(p["modules"]))).sum())
-        for k, v in dict(ds=p["dataset"], chem=chem, mu=p["mu"], module_sd=float(np.std(p["modules"], ddof=1)),
+        for k, v in dict(battery_id=str(p["battery_id"]), soc=int(p["soc"]), bms=float(p["bms"]),
+                         modules=np.asarray(p["modules"], dtype=float), ds=p["dataset"], chem=chem,
+                         mu=p["mu"], module_sd=float(np.std(p["modules"], ddof=1)),
                          soh=s, kwh=kwh, has_bms=p["has_bms"], grade=grade,
                          route_exact=_label(e, chem, s), route_bmspt=_label(e, chem, p["bms"]),
                          g_full0=g0["full"], g_bms0=gb0, route0=route0, g_full1=gf1, route1=route1,

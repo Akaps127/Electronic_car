@@ -1,0 +1,22 @@
+{
+  "experiment_id": "routing_interaction",
+  "source_commit": "c6975e2dcbc30622ef1a241a81592b6f5b1f5bd1",
+  "reps": 30,
+  "years": 1,
+  "conditions": [
+    {
+      "dataset": "LMO_10Ah",
+      "calibration_n": 20
+    },
+    {
+      "dataset": "LMO_26Ah",
+      "calibration_n": 10
+    }
+  ],
+  "factorial": "P4 Legacy/Recal \u00d7 R0/R2; skip_full fixed ON; C1 and lambda fixed",
+  "paired_streams": "same province arrivals and battery identity draw trace; service failure draws endogenous",
+  "outputs": [
+    "routing_interaction_replicates.csv",
+    "routing_interaction_effects.csv"
+  ]
+}
