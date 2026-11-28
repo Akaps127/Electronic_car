@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import dataclasses
 import datetime as dt
+import copy
 
 import numpy as np
 
@@ -75,7 +76,45 @@ def snapshot(tw: NetTwin) -> dict:
             occ=int(c.occ), transit=int(c.transit), storage=int(c.storage),
             qF=[i for _, i, _ in c.qF], qM=[i for _, i, _ in c.qM], sale=sale,
             in_progress=in_progress, in_transit=in_transit,
-            cap={k: getattr(c, k)[k0:].copy() for k in ("capF", "capR", "capB", "offF", "offR")})
+            cap={k: getattr(c, k)[k0:].copy() for k in ("capF", "capR", "capB", "offF", "offR")},
+            window_time=c.Wt[k0:].copy(), bench_window=(c.W[k0:, 1] == 1))
+    return out
+
+
+def investment_snapshot(snap: dict, capacity_delta: dict, install_after_days: float,
+                        module_test_h: float = 8.0) -> dict:
+    """Return an M12 state with new inspection capacity available after its install date.
+
+    ``capacity_delta`` is keyed by center and equipment kind (F channels, R racks,
+    B workbenches/workers). Queues, transit, active tests and pre-installation
+    capacity are copied unchanged. Storage is intentionally a separate resource.
+    """
+    delay = float(install_after_days)
+    if not np.isfinite(delay) or delay < 0:
+        raise ValueError("installation delay must be finite and nonnegative")
+    rack_mult = 8.0 / float(module_test_h) if float(module_test_h) < 8.0 else 1.0
+    if not np.isfinite(rack_mult) or rack_mult <= 0:
+        raise ValueError("module_test_h must be positive and finite")
+    out = copy.deepcopy(snap)
+    install_time = float(snap["t"]) + 24.0 * delay
+    for cid, delta in capacity_delta.items():
+        if cid not in out["centers"]:
+            raise KeyError(f"investment center is absent from snapshot: {cid}")
+        values = {kind: float(delta.get(kind, 0)) for kind in ("F", "R", "B")}
+        if any(not np.isfinite(value) or value < 0 or value != int(value) for value in values.values()):
+            raise ValueError("capacity additions must be nonnegative integers")
+        center = out["centers"][cid]
+        times = np.asarray(center.get("window_time", []), dtype=float)
+        if len(times) == 0:
+            raise ValueError("snapshot must include future window_time for investment evaluation")
+        active = times >= install_time - 1e-9
+        cap = center["cap"]
+        cap["capF"][active] += values["F"]
+        cap["offF"][active] += values["F"]
+        cap["capR"][active] += values["R"] * rack_mult
+        cap["offR"][active] += values["R"] * rack_mult
+        bench = np.asarray(center.get("bench_window", cap["capB"] > 0), dtype=bool)
+        cap["capB"][active & bench] += values["B"] * net.BENCH_PACKS_PER_DAY
     return out
 
 
@@ -112,6 +151,39 @@ def look_ahead(base: NetConfig, snap: dict, pool: dict, reps: int, seed: int,
                closed: dict | None = None, days: int = HORIZON, sync: bool = True, **plan) -> list[dict]:
     cfg = twin_config(base, snap, days, closed, sync, **plan)
     return [_one(cfg, pool, seed, r) for r in range(reps)]
+
+
+def compare_investment_candidates(base: NetConfig, snap: dict, pool: dict, candidates: dict,
+                                  reps: int, seed: int, days: int = HORIZON) -> list[dict]:
+    """Evaluate investment candidates from one state with matched forecast replications.
+
+    Candidate specs accept ``capacity_delta``, ``install_after_days``, ``capex`` and
+    ``maintenance_per_day``. CAPEX is reported separately because a short M12 forecast
+    cannot stand in for a multi-year discounted cash-flow calculation.
+    """
+    if reps < 1:
+        raise ValueError("reps must be positive")
+    rows = []
+    for name, spec in candidates.items():
+        candidate_snap = investment_snapshot(
+            snap, spec.get("capacity_delta", {}), spec.get("install_after_days", 0.0),
+            module_test_h=base.module_test_h,
+        )
+        cfg = twin_config(base, candidate_snap, days)
+        for rep in range(reps):
+            result = _one(cfg, pool, seed, rep)
+            active_days = max(0.0, days - float(spec.get("install_after_days", 0.0)))
+            upkeep = float(spec.get("maintenance_per_day", 0.0)) * active_days
+            labor = float(spec.get("worker_per_day", 0.0)) * active_days
+            rows.append(dict(candidate=str(name), rep=rep,
+                             operating_value=float(result["value"]),
+                             maintenance_cost=upkeep,
+                             labor_cost=labor,
+                             forecast_net_after_investment_opex=float(result["value"] - upkeep - labor),
+                             capex=float(spec.get("capex", 0.0)),
+                             install_after_days=float(spec.get("install_after_days", 0.0)),
+                             refused=int(result["refused"])))
+    return rows
 
 
 def decide(base: NetConfig, snap: dict, pool: dict, reps: int, seed: int, act: bool = True,

@@ -4,6 +4,8 @@ import pytest
 
 from battery_triage.study3_capacity_investment import (
     classify_ci,
+    investment_cashflow,
+    validate_paired_draws,
     paired_delta,
     scale_instance_demand,
     select_mode_rows,
@@ -73,3 +75,50 @@ def test_reused_15c_rows_preserve_rack_price_multiplier():
     standardized = standardize_reused_price_rows(rows)
 
     assert standardized["rack_price_mult"].tolist() == [0.5, 1.0]
+
+
+def test_investment_cashflow_separates_operating_value_capex_wages_and_terminal_values():
+    initial = {"C": (1, 1, 1)}
+    schedule = {2027: {"C": (1, 1, 1)}, 2028: {"C": (2, 2, 2)},
+                2029: {"C": (2, 2, 2)}, 2030: {"C": (2, 2, 2)}}
+    operation = {2027: 0.0, 2028: 100.0, 2029: 100.0, 2030: 100.0}
+
+    flow = investment_cashflow(schedule, initial, operation, unit_capex=(100.0, 200.0),
+                               worker_annual_cost=10.0, life_years=3, discount_rate=0.0,
+                               installation_rate=0.10, maintenance_rate=0.05,
+                               terminal_battery_value=20.0)
+
+    assert flow.loc[flow.year.eq(2028), "capex"].item() == pytest.approx(330.0)
+    assert flow.loc[flow.year.eq(2028), "worker_cost"].item() == pytest.approx(10.0)
+    assert flow.loc[flow.year.eq(2028), "maintenance"].item() == pytest.approx(15.0)
+    assert flow.loc[flow.year.eq(2030), "terminal_battery_value"].item() == pytest.approx(20.0)
+    assert flow.loc[flow.year.eq(2030), "equipment_salvage"].item() == pytest.approx(100.0)
+    assert flow.discounted_cashflow.sum() == pytest.approx(15.0)
+
+
+def test_investment_cashflow_rejects_equipment_schedule_that_shrinks():
+    with pytest.raises(ValueError, match="cannot decrease"):
+        investment_cashflow({2027: {"C": (2, 1, 1)}, 2028: {"C": (1, 1, 1)}},
+                            {"C": (1, 1, 1)}, {2027: 0.0, 2028: 0.0},
+                            unit_capex=(100.0, 200.0), worker_annual_cost=10.0,
+                            life_years=5, discount_rate=0.07, installation_rate=0.1,
+                            maintenance_rate=0.05)
+
+
+def test_investment_cashflow_allows_negative_incremental_inventory_terminal_value():
+    flow = investment_cashflow({2027: {"C": (1, 1, 1)}}, {"C": (1, 1, 1)},
+                               {2027: 100.0}, unit_capex=(0.0, 0.0),
+                               worker_annual_cost=0.0, life_years=5,
+                               discount_rate=0.0, installation_rate=0.0,
+                               maintenance_rate=0.0, terminal_battery_value=-10.0)
+    assert flow.terminal_battery_value.item() == pytest.approx(-10.0)
+    assert flow.discounted_cashflow.item() == pytest.approx(90.0)
+
+
+def test_validate_paired_draws_checks_each_experiment_pair():
+    rows = pd.DataFrame({"dataset": ["LMO", "LMO", "NMC", "NMC"],
+                         "rep": [0, 0, 0, 0], "draw_sha": ["a", "a", "b", "b"]})
+    assert validate_paired_draws(rows, ["dataset", "rep"], "draw_sha") == 2
+    rows.loc[1, "draw_sha"] = "different"
+    with pytest.raises(ValueError, match="draw pairing mismatch"):
+        validate_paired_draws(rows, ["dataset", "rep"], "draw_sha")

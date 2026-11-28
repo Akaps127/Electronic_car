@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from battery_triage.m9_twin.network_twin import NetConfig, NetTwin, summarize
+from battery_triage.m12_ops import ops_twin as ot
 
 POOL = Path(__file__).resolve().parents[1] / "data" / "derived" / "twin_pools" / "net_base.npz"
 pytestmark = pytest.mark.skipif(not POOL.exists(), reason="network battery pool not built")
@@ -171,6 +172,78 @@ def test_look_ahead_does_not_mutate_the_live_twin_or_snapshot(pool):
         assert snap["centers"][cid]["sale"] == state["sale"]
         for key, capacity in state["cap"].items():
             assert np.array_equal(snap["centers"][cid]["cap"][key], capacity)
+
+
+def test_investment_snapshot_adds_capacity_only_after_installation_and_preserves_work(pool):
+    snap = {
+        "t": 24.0,
+        "centers": {
+            "C": {
+                "qF": [1], "qM": [2],
+                "in_progress": [{"remaining_hours": 12.0, "pool_idx": 3}],
+                "cap": {
+                    "capF": np.array([2.0, 2.0, 2.0, 2.0]),
+                    "offF": np.array([2.0, 2.0, 2.0, 2.0]),
+                    "capR": np.array([3.0, 3.0, 3.0, 3.0]),
+                    "offR": np.array([3.0, 3.0, 3.0, 3.0]),
+                    "capB": np.array([0.0, 2.0, 0.0, 2.0]),
+                },
+                "window_time": np.array([30.0, 42.0, 54.0, 66.0]),
+                "bench_window": np.array([False, True, False, True]),
+            }
+        },
+    }
+
+    candidate = ot.investment_snapshot(
+        snap, {"C": {"F": 1, "R": 2, "B": 1}}, install_after_days=1.0,
+        module_test_h=8.0,
+    )
+
+    assert candidate["centers"]["C"]["cap"]["capF"].tolist() == [2, 2, 3, 3]
+    assert candidate["centers"]["C"]["cap"]["offF"].tolist() == [2, 2, 3, 3]
+    assert candidate["centers"]["C"]["cap"]["capR"].tolist() == [3, 3, 5, 5]
+    assert candidate["centers"]["C"]["cap"]["capB"].tolist() == [0, 2, 0, 8]
+    assert candidate["centers"]["C"]["qF"] == [1]
+    assert candidate["centers"]["C"]["qM"] == [2]
+    assert candidate["centers"]["C"]["in_progress"] == [{"remaining_hours": 12.0, "pool_idx": 3}]
+    assert snap["centers"]["C"]["cap"]["capF"].tolist() == [2, 2, 2, 2]
+
+
+def test_investment_snapshot_rejects_negative_capacity_or_installation_delay():
+    snap = {"t": 0.0, "centers": {"C": {"cap": {}, "window_time": [], "bench_window": []}}}
+    with pytest.raises(ValueError, match="nonnegative"):
+        ot.investment_snapshot(snap, {"C": {"F": -1}}, install_after_days=0)
+    with pytest.raises(ValueError, match="installation delay"):
+        ot.investment_snapshot(snap, {}, install_after_days=-1)
+
+
+def test_investment_candidates_are_paired_and_keep_capex_separate_from_short_forecast(pool):
+    twin = NetTwin(_cfg(days=40), pool, seed=10, rep=0).start()
+    snap = ot.snapshot(twin)
+    candidates = {
+        "hold": {"capacity_delta": {}, "capex": 0.0},
+        "defer": {"capacity_delta": {"KECO_SH": {"F": 2}},
+                  "install_after_days": 30, "capex": 1000.0,
+                  "maintenance_per_day": 10.0},
+        "install": {"capacity_delta": {}, "install_after_days": 1,
+                    "maintenance_per_day": 10.0, "worker_per_day": 4.0},
+    }
+
+    rows = ot.compare_investment_candidates(_cfg(), snap, pool, candidates,
+                                           reps=2, seed=81, days=3)
+
+    assert len(rows) == 6
+    hold = {row["rep"]: row for row in rows if row["candidate"] == "hold"}
+    defer = {row["rep"]: row for row in rows if row["candidate"] == "defer"}
+    for rep in (0, 1):
+        assert defer[rep]["operating_value"] == pytest.approx(hold[rep]["operating_value"])
+        assert defer[rep]["capex"] == 1000.0
+        assert defer[rep]["maintenance_cost"] == 0.0
+        assert defer[rep]["forecast_net_after_investment_opex"] == pytest.approx(
+            defer[rep]["operating_value"])
+    installed = [row for row in rows if row["candidate"] == "install"]
+    assert all(row["maintenance_cost"] == pytest.approx(20.0) for row in installed)
+    assert all(row["labor_cost"] == pytest.approx(8.0) for row in installed)
 
 
 def test_snapshot_restores_in_transit_pack_without_recharging_transport(pool):

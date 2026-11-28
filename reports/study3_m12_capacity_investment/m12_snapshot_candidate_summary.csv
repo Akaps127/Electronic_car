@@ -1,0 +1,6 @@
+reference,comparison,n,mean,ci95_low,ci95_high,wins,decision
+I0_hold,I1_C1_immediate,30,-87332.03252991172,-87332.03252991181,-87332.03252991164,0,disadvantage
+I0_hold,I1_C1_7d_install,30,-58221.355019940995,-58221.355019940995,-58221.355019940995,0,disadvantage
+I0_hold,I1_C1_30d_install,30,0.0,0.0,0.0,0,uncertain
+I0_hold,I2_defer_180d,30,0.0,0.0,0.0,0,uncertain
+I0_hold,I3_half_7d_install,30,-26008.371215536725,-26008.371215536725,-26008.371215536725,0,disadvantage

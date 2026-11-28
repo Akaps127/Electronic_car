@@ -1,0 +1,32 @@
+{
+  "mode": "m12_snapshot",
+  "created_at": "2026-11-28T18:02:03",
+  "commit": "be015b03cf1ba93102bbf9d8b5b93d6bd9275de2",
+  "seed": 71,
+  "requested_reps": 30,
+  "pool_path": "data\\derived\\twin_pools\\net_base.npz",
+  "pool_sha256": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+  "script_sha256": "6a8aa33364dc1836397bf47b5b4dfb2b125524193d6abba8ab13db96c3ba65a5",
+  "m12_source_sha256": "ce2ed66056b21e21869da2e05859ba21608209227532161da2d81b63d2db3b38",
+  "study2_prediction_input_hashes": {
+    "scripts\\study2_m12_ai_reliability.py": "61f25579248f0cf0709408c22ca55c00edf50efa6bdb5e8dc7321a0c81837444",
+    "reports\\research_reliability\\phase123_validation\\phase123_p4_handoff_predictions.parquet": "5d3b0d345d8588c8c6789c1b9e8ffa87dda8ebd222aa41d8dd9cf1d1c5744e11",
+    "data\\derived\\features.parquet": "cc117fb3b2216813735a85deb9435be7002016c2c0f8cc767abf87360e2cb135"
+  },
+  "input_exp5_sha256": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+  "source_15c_manifest_sha256": "10e4ad8b91bc7c7205a6669ad908edd3aefa60fd6fdd6f908161a93b2a65166d",
+  "finite_storage": {
+    "KECO_SH": 1253,
+    "KECO_HS": 1253,
+    "KECO_JE": 1253,
+    "KECO_DS": 1252,
+    "POHANG": 3000
+  },
+  "costs": "operations from M9 ledger; \u03bb excluded from cash flow",
+  "rows": 180,
+  "snapshot_date": "2029-07-01",
+  "candidate_count": 6,
+  "horizon_days": 21,
+  "capex_proxy": "5 \u00d7 existing annualized unit cost \u00d7 1.10 installation factor; scenario only",
+  "note": "M12 look-ahead operating value is 21 days; CAPEX is separate and no multiyear choice is inferred from it."
+}
