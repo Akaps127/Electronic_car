@@ -68,4 +68,3 @@
 - [x] State selection rules only for independently validated conditions; preserve uncertainty/defer categories where evidence is inconclusive.
 - [x] Run requested full regression and M12/Issue 20 checks; verify accounting identities, pairing manifests, and future-information boundaries.
 - [x] Update status and append unique ledger IDs, then commit locally on `yehoon`.
-
