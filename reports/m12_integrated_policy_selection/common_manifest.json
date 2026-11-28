@@ -1,0 +1,42 @@
+{
+  "study": "M12 integrated policy selection",
+  "branch": "yehoon",
+  "common_accounting": {
+    "operating_ledger": "M9 event ledger",
+    "lambda_is_cash_cost": false,
+    "terminal_battery_inventory": "separate NPV terminal value",
+    "equipment_salvage": "separate NPV terminal value",
+    "capex_source": "existing annualized equipment-cost proxy; not a vendor quote",
+    "core_npv": "2027-2033 incremental NPV versus current equipment"
+  },
+  "shared_scenario_for_new_factorial": {
+    "years": [2027, 2033],
+    "region_mix": "base national SIDO distribution",
+    "prediction_domain": "LMO_10Ah held-out PulseBat pool; calibration_n=20, split 0",
+    "finite_storage": {"KECO_SH":1253,"KECO_HS":1253,"KECO_JE":1253,"KECO_DS":1252,"POHANG":3000},
+    "inspection": "P4-Legacy versus P4-Recal; existing Study 2 definitions",
+    "routing": ["R0","R2"],
+    "skip_full": true,
+    "investment": ["I0 current equipment","I1 original C1 annual plan","I2 one-year deferral","I3 half-step staging"],
+    "discount_rate": 0.07,
+    "equipment_life_years": 5,
+    "installation_rate": 0.10,
+    "maintenance_rate": 0.05,
+    "equipment_cost": "5x existing annualized chamber/rack cost proxy, not quote",
+    "replication_seed": 1231,
+    "pairing": "common arrival stream and common pool-index stream within replication; service/failure paths remain endogenous",
+    "investment_schedule_rules": {
+      "I2": "shift each annual planned C1 increment by one year",
+      "I3": "install floor(half) of each year's increment and carry the remainder one year"
+    },
+    "official_repetitions": 30,
+    "pilot_repetitions": 5
+  },
+  "legacy_sources_not_pooled_as_if_identical": [
+    {"study":"issue20 M12 routing","years":[2027,2033],"route":"R0/R2","inspection":"P4 fixed","equipment":"C1 fixed","storage":"scenario-specific; finite-capacity boundaries plus two long-term demand cells","repetitions":30,"manifest":"reports/issue20_m12_routing/final_7year/run_manifest.json"},
+    {"study":"Study 2 M12 AI","years":[2027,2033],"route":"R2 fixed","inspection":"P4-Legacy/P4-Recal; LMO10, LMO26 and NMC domains","equipment":"C1 fixed","storage":"finite S1, skip_full on","repetitions":10,"manifest":"reports/study2_m12_ai_reliability/final_7year_manifest.json"},
+    {"study":"Study 3 M12 investment","years":[2027,2033],"route":"R2 fixed","inspection":"P4 fixed","equipment":"I0 versus I1 C1","storage":"finite S1, skip_full on","repetitions":30,"manifest":"reports/study3_m12_capacity_investment/longterm_7year_manifest.json"},
+    {"study":"15-C long-term investment","years":[2027,2033],"route":"R2 fixed","inspection":"P4 fixed","equipment":"S0 hold, S1 C1, S2 defer, S3 half-step, S4 annual reopt at 1.5x","storage":"unlimited, skip_full off (NetConfig defaults)","repetitions":10,"manifest":"reports/exp15c/manifest.json"}
+  ],
+  "scope_note": "Different source designs are reported separately. Their marginal effects are not summed into an integrated treatment effect."
+}

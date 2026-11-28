@@ -1,0 +1,5 @@
+policy,route,ai_policy,investment,selection_basis
+T0,R0,Legacy,I0,fixed baseline
+T1,R2,Legacy,I0,best development operating arm with I0
+T2,R2,Legacy,I0,independent marginal choices
+T3,R0,Recal,I1,joint development mean NPV

@@ -1,0 +1,77 @@
+{
+  "experiment_id": "m12_integrated_policy_selection_lmo10_7year_pilot",
+  "created_at": "2026-11-29T01:10:40",
+  "commit": "613696f583f20f9d9de2a8130992cab9dc3035c7",
+  "requested_reps": 5,
+  "completed_reps": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "available_raw_reps": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033
+  ],
+  "dataset": "LMO_10Ah",
+  "calibration_n": 20,
+  "policies": [
+    "R0/R2",
+    "P4-Legacy/P4-Recal",
+    "I0/I1/I2/I3",
+    "skip_full=True",
+    "finite S1"
+  ],
+  "investment_strategies": {
+    "I0": "existing equipment maintained",
+    "I1": "original annual C1 schedule",
+    "I2": "shift each annual planned increment one year later",
+    "I3": "install floor(half) of each annual increment, carry remainder to following year"
+  },
+  "factorial_cells": 16,
+  "pool_sha256": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+  "prediction_handoff_sha256": "5d3b0d345d8588c8c6789c1b9e8ffa87dda8ebd222aa41d8dd9cf1d1c5744e11",
+  "features_sha256": "cc117fb3b2216813735a85deb9435be7002016c2c0f8cc767abf87360e2cb135",
+  "exp5_centers_sha256": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+  "pairing": "common arrival seed and common pool draw index stream; service and failures endogenous",
+  "validated_pair_groups": 5,
+  "training_validation_split": {
+    "development_reps": [
+      0,
+      1,
+      2
+    ],
+    "validation_reps": [
+      3,
+      4
+    ],
+    "official_selection_eligible": false
+  },
+  "investment_costs": {
+    "unit_cost": "5x annualized unit cost proxy; not vendor quote",
+    "life_years": 5,
+    "discount_rate": 0.07,
+    "installation_rate": 0.1,
+    "maintenance_rate": 0.05,
+    "worker_cost": "existing annual wage assumption"
+  },
+  "accounting": "M9 event ledger and terminal inventory; lambda is excluded from cash outflow",
+  "accounting_reconciliation": {
+    "max_abs_operation_annualization_residual_per_day": 2.9103830456733704e-11,
+    "max_abs_npv_reconstruction_residual": 0.0
+  },
+  "note": "Exploratory 5-pair pilot for all 16 arms only; not used to set final policy boundaries or claims."
+}

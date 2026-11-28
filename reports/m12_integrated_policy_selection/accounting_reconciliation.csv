@@ -1,0 +1,3 @@
+check,n,max_abs_residual,tolerance,passed
+annual_operating_total,480,2.9103830456733704e-11,1e-08,True
+npv_discounted_cashflow_sum,480,0.0,1e-08,True
