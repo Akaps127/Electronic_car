@@ -1,0 +1,33 @@
+{
+  "study": "M12 online recalibration and future information value",
+  "scope": "diagnostic pilot only; no policy simulation",
+  "policy_hours": {
+    "F": 8,
+    "M": 8
+  },
+  "domains": [
+    "LMO_10Ah",
+    "LMO_26Ah"
+  ],
+  "planned_role_split_per_domain": {
+    "initial_calibration": 20,
+    "voi_development": "remainder",
+    "online_acquisition_pool": 20,
+    "final_evaluation": 24
+  },
+  "role_split_status": "illustrative, disjoint physical group allocation; not consumed by an experiment",
+  "stop_reason": [
+    "no timestamped P4 inspection decisions/completions",
+    "PulseBat labels are cell/group tests, not EV pack SOH",
+    "no M12 event-linked calibration integration",
+    "no validated economic future-value development target"
+  ],
+  "compared_policies": [
+    "P4-Legacy",
+    "P4-Recal",
+    "P4-Passive",
+    "P4-Random",
+    "P4-Active"
+  ],
+  "all_policy_runs_executed": false
+}

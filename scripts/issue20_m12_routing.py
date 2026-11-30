@@ -64,10 +64,15 @@ def _effectiveness(arm: str, cap: str, share: str, year: str, years: int,
         start = f"{year}-01-01"
         days = (dt.date(int(year) + 1, 1, 1) - dt.date(int(year), 1, 1)).days
     route, skip_name = arm.split("_")
+    preserve_assignment = route == "R0P"
+    if preserve_assignment:
+        route = "R0"
     skip = skip_name == "ON"
     cap_by_center = issue20._capacity(cap)
     prof = issue20._share_profile(share)
-    cfg = NetConfig(policy="P4", routing=route, start=start, days=days,
+    cfg = NetConfig(policy="P4", routing=route,
+                    routing_variant="preserve_assignment" if preserve_assignment else "legacy",
+                    start=start, days=days,
                     equip={y: equipment[y] for y in year_keys},
                     assign={y: assignment[y] for y in year_keys},
                     lam={y: prices[y] for y in year_keys},
@@ -79,6 +84,16 @@ def _effectiveness(arm: str, cap: str, share: str, year: str, years: int,
             super().__init__(*args, **kwargs)
             self._pool_rng = np.random.default_rng([self.seed, self.rep, 2301])
             self.draw_trace = []
+            self.assignment_changes = 0
+
+        def route(self, s, i, t):
+            chosen = super().route(s, i, t)
+            if self.cfg.routing == "R0":
+                y = self.year(t)
+                ys = [x for x in sorted(self.cfg.assign) if x <= y]
+                assigned = int(np.argmax(self.cfg.assign[ys[-1]][s])) if ys else int(self.nearest[s])
+                self.assignment_changes += int(chosen != assigned)
+            return chosen
 
         def daily_rate(self, t):
             from battery_triage.m10_network import network as net
@@ -127,6 +142,7 @@ def _effectiveness(arm: str, cap: str, share: str, year: str, years: int,
                outsource_margin_per_day=outsource_margin / days,
                inspection_cost_per_day=inspection / days, holding_cost_per_day=holding / days,
                transport_cost_per_day=transport / days, terminal_value_per_day=terminal / days,
+               assignment_changes=tw.assignment_changes,
                accounting_residual_per_day=rebuilt / days - net_after_equip,
                max_center_occupancy=max((int(max((x[j + 1] for x in tw.daily), default=0))
                                          for j in range(len(tw.C))), default=0),
@@ -161,7 +177,10 @@ def _run_cell(args, cell: tuple[str, str]) -> tuple[list[dict], list[dict], list
     rows, centers, annuals = [], [], []
     for rep in range(args.reps):
         arms = {}
-        for arm in ("R0_OFF", "R2_OFF", "R0_ON", "R2_ON"):
+        arms_to_run = ("R0_OFF", "R2_OFF", "R0_ON", "R2_ON")
+        if args.include_preserving_r0:
+            arms_to_run += ("R0P_ON",)
+        for arm in arms_to_run:
             row, center_rows, annual_rows = _effectiveness(arm, cap, share, args.year, args.years,
                                                            rep, args.seed)
             arms[arm] = row
@@ -192,10 +211,20 @@ def _summarize(rows: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                            "unlabelled_end", "storage_end", "max_center_occupancy",
                            "label_value_per_day", "outsource_margin_per_day",
                            "inspection_cost_per_day", "holding_cost_per_day",
-                           "transport_cost_per_day", "terminal_value_per_day"):
+                           "transport_cost_per_day", "terminal_value_per_day",
+                           "assignment_changes"):
                 effect_rows.append(dict(capacity=cap, share=share, years=years, year=year,
                                         effect=f"arm:{arm}:{metric}", **summarize_paired(
                                             arm_group[metric].to_numpy())))
+        if {"R0_OFF", "R0_ON", "R0P_ON"}.issubset(set(group.arm)):
+            p = group.pivot(index="rep", columns="arm", values="net_terminal_after_equip")
+            for name, left, right in (
+                ("R0_pure_skip_full_R0P_ON_minus_R0_OFF", "R0P_ON", "R0_OFF"),
+                ("R0_legacy_fallback_change_R0_ON_minus_R0P_ON", "R0_ON", "R0P_ON"),
+                ("R0_total_skip_full_R0_ON_minus_R0_OFF", "R0_ON", "R0_OFF"),
+            ):
+                effect_rows.append(dict(capacity=cap, share=share, years=years, year=year,
+                                        effect=name, **summarize_paired((p[left] - p[right]).to_numpy())))
     eff = pd.DataFrame(effect_rows)
     # A separate policy map uses the paired R2−R0 routing effect with skip_full fixed.
     for skip, e_name, arms in ((False, "routing_off", ("R0_OFF", "R2_OFF")),
@@ -217,6 +246,8 @@ def main():
     parser.add_argument("--year", type=int, default=2033)
     parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     parser.add_argument("--pilot", action="store_true", help="run the specified cells with 5 paired reps")
+    parser.add_argument("--include-preserving-r0", action="store_true",
+                        help="add the new assignment-preserving R0_ON arm")
     parser.add_argument("--tag", help="optional isolated output subdirectory")
     args = parser.parse_args()
     if args.pilot:
@@ -269,9 +300,12 @@ def main():
     effects, policy_map = _summarize(pd.DataFrame(rows))
     effects.to_csv(raw_dir / "effects.csv", index=False)
     policy_map.to_csv(raw_dir / "policy_map.csv", index=False)
-    manifest = dict(stage="factorial", reps=args.reps, seed=args.seed, years=args.years,
-                    year=args.year, cells=cells, workers=args.workers,
-                    route_skip_arms=["R0_OFF", "R2_OFF", "R0_ON", "R2_ON"],
+    manifest = dict(stage="factorial", created_at=dt.datetime.now(dt.UTC).isoformat(),
+                    command=sys.argv, reps=args.reps, seed=args.seed, years=args.years,
+                    year=args.year, cells=cells, workers=args.workers, inspection_module_h=8.0,
+                    route_skip_arms=( ["R0_OFF", "R2_OFF", "R0_ON", "R2_ON", "R0P_ON"]
+                                      if args.include_preserving_r0 else
+                                      ["R0_OFF", "R2_OFF", "R0_ON", "R2_ON"] ),
                     pairing="common demand-count stream and per-pack pool draw sequence; same exogenous configuration; service failures endogenous",
                     source_issue20_report="reports/issue20_routing_boundary/issue20_routing_boundary_report.md",
                     commit=os.popen("git rev-parse HEAD").read().strip(),

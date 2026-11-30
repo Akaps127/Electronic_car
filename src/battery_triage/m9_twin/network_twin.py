@@ -99,6 +99,7 @@ class NetConfig:
     closed: dict = field(default_factory=dict)      # {center: day until which routing sends nothing there}
     skip_full: bool = False                    # reactive rule: routing skips centers whose yard is full
     sale_days: tuple = (1,)                    # bid cutoffs by day of month (F55: once a month, on the 1st)
+    routing_variant: str = "legacy"  # legacy R0 fallback or assignment-preserving R0
 
 
 class Center:
@@ -326,6 +327,14 @@ class NetTwin:
     def route(self, s: int, i: int, t: float) -> int:
         cfg = self.cfg
         bl = self.blocked(t) if (getattr(self, "closed", None) or getattr(cfg, "skip_full", False)) else set()
+        if cfg.routing == "R0" and cfg.routing_variant == "preserve_assignment":
+            y = self.year(t)
+            ys = [x for x in sorted(cfg.assign) if x <= y]
+            assigned = int(np.argmax(cfg.assign[ys[-1]][s])) if ys else int(self.nearest[s])
+            if assigned not in bl:
+                return assigned
+            available = (j for j in range(len(self.C)) if j not in bl)
+            return int(min(available, key=lambda j: self.tr[s, j], default=assigned))
         if cfg.routing == "R1" or (cfg.routing == "R0" and bl):
             if int(self.nearest[s]) not in bl:
                 return int(self.nearest[s])

@@ -1,0 +1,22 @@
+{
+  "kind": "preflight feasibility audit; not a simulation run",
+  "branch": "yehoon",
+  "head_before_changes": "b531d44374b3422ff0c542fa06446aa1f5b7ab3a",
+  "command": ".venv\\Scripts\\python.exe scripts/m12_online_recalibration_preflight.py",
+  "inputs": {
+    "data\\derived\\features.parquet": "cc117fb3b2216813735a85deb9435be7002016c2c0f8cc767abf87360e2cb135",
+    "reports\\research_reliability\\phase1_closeout\\recalibration_comparison.csv": "b09ed4a9610c9645774ebbecad94a4ecb13f23e4ecba86fff7b2b206043cb85b"
+  },
+  "code_hashes": {
+    "src\\battery_triage\\m12_ops\\online_recalibration.py": "a1974bde1db7e8df40c354028e12f984bf705244da820f7b70058a03ec936b5f",
+    "src\\battery_triage\\m2_soh_interval\\model.py": "df8af39a95baf63bbaa2fd5a64d0142e62b2640dd6fc3e8f94f0dd0047fb166b",
+    "src\\battery_triage\\m9_twin\\network_twin.py": "06e2a1f43242b381e6bfe0a1a6548267d90263aa2db218b56ee162b0c2a81b8f",
+    "src\\battery_triage\\m12_ops\\ops_twin.py": "ce2ed66056b21e21869da2e05859ba21608209227532161da2d81b63d2db3b38"
+  },
+  "outputs": [
+    "data_inventory.csv",
+    "planned_group_roles.csv",
+    "policy_run_matrix.csv"
+  ],
+  "official_results_modified": false
+}

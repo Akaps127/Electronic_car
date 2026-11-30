@@ -1,0 +1,76 @@
+{
+  "stage": "factorial",
+  "reps": 5,
+  "seed": 941,
+  "years": 1,
+  "year": 2033,
+  "cells": [
+    [
+      "0.75",
+      "0.5"
+    ],
+    [
+      "3",
+      "0.4"
+    ]
+  ],
+  "workers": 1,
+  "route_skip_arms": [
+    "R0_OFF",
+    "R2_OFF",
+    "R0_ON",
+    "R2_ON",
+    "R0P_ON"
+  ],
+  "pairing": "common demand-count stream and per-pack pool draw sequence; same exogenous configuration; service failures endogenous",
+  "source_issue20_report": "reports/issue20_routing_boundary/issue20_routing_boundary_report.md",
+  "commit": "b531d44374b3422ff0c542fa06446aa1f5b7ab3a",
+  "hashes": {
+    "scripts/issue20_m12_routing.py": "ce5b0f2786d6e6ae70da0518ff9f8496ae5af68d32d129c90ae472574a477fb3",
+    "src/battery_triage/m9_twin/network_twin.py": "06e2a1f43242b381e6bfe0a1a6548267d90263aa2db218b56ee162b0c2a81b8f",
+    "data/derived/twin_pools/net_base.npz": "d53a22860c7f3e097d09f8c58177b991471249107f9292f815bf634b14a5c71f",
+    "reports/exp5_centers.csv": "72d1899175bf164b8bc2dba943d090c8cd88cf2953499a525395f41b1d06aa28",
+    "reports/exp5_plan.csv": "d5a9e7986f328b63e8bf2fb008bc24e7cd80cb7f50b0fc963a10a9c683b022e3"
+  },
+  "created_at_utc": "2026-11-30T08:17:12.472316+00:00",
+  "command": [
+    ".venv\\Scripts\\python.exe",
+    "scripts/issue20_m12_routing.py",
+    "--cells",
+    "0.75:0.5,3:0.4",
+    "--years",
+    "1",
+    "--year",
+    "2033",
+    "--pilot",
+    "--include-preserving-r0",
+    "--workers",
+    "1",
+    "--tag",
+    "followup_r0_preserve_A_B_2033_20261130"
+  ],
+  "pilot_scope": "2033 representative A/B, five paired replications, five routing arms; no official outputs overwritten",
+  "inspection_module_h": 8.0,
+  "validation": {
+    "same_arrivals_draw_count_and_draw_hash_within_each_cell_rep": true,
+    "accounting_residual_abs_max_usd_per_day": 8.731149137020111e-11,
+    "arm_count": 5,
+    "arms": [
+      "R0P_ON",
+      "R0_OFF",
+      "R0_ON",
+      "R2_OFF",
+      "R2_ON"
+    ],
+    "replications_per_cell": {
+      "(0.75, 0.5)": 5,
+      "(3.0, 0.4)": 5
+    }
+  },
+  "output_sha256": {
+    "factorial_reps.csv": "8819d4017af9c9b14d6e66f5152fb49b30bceb85207fbb20c964ead489cf1ede",
+    "centers.csv": "cec0b81de2278ab5d56dfea0b5b4e0f1cacdd6763657dadbf65e856df4826fe4",
+    "effects.csv": "200a2064060661ee04d64e8a11ac68942bf635d905f2688c331ac19832259206",
+    "policy_map.csv": "d4e9ef71cfe01026091543e01009a20bfaba7ac0eaad6b5b0d45c0865cf5580e"
+  }
+}

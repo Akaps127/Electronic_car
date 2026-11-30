@@ -1,0 +1,6 @@
+command: .venv\Scripts\python.exe -m pytest -q
+result: 120 passed in 10.90s
+command: .venv\Scripts\ruff.exe check src/battery_triage/m12_ops/online_recalibration.py tests/test_online_recalibration.py scripts/m12_online_recalibration_preflight.py
+result: All checks passed.
+command: .venv\Scripts\python.exe scripts/m12_online_recalibration_preflight.py
+result: 95 LMO_10Ah / 98 LMO_26Ah groups; zero role overlap; feasibility audit only, no policy runs.

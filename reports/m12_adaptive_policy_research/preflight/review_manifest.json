@@ -1,0 +1,32 @@
+{
+  "review": "m12_policy_selection_prevalidation",
+  "created_at": "2026-11-30",
+  "branch": "yehoon",
+  "head": "62529c139352fa7e623211d85cee977ff4e488ea",
+  "new_simulations": false,
+  "new_large_simulations": false,
+  "source_sha256": {
+    "src/battery_triage/m9_twin/network_twin.py": "41bfc08cdffbb0c0f4476ade0853a2c204c0ce34e12cae3b53b72b917b0e8319",
+    "src/battery_triage/m2_soh_interval/model.py": "df8af39a95baf63bbaa2fd5a64d0142e62b2640dd6fc3e8f94f0dd0047fb166b",
+    "src/battery_triage/m10_network/saa.py": "731c7f90de1c6a7e12a6d4a6209a6f1bbec339b2d5928ee36be03167d2a2a6e5",
+    "src/battery_triage/m9_twin/pool.py": "b8eb800979c65a8491b799e44ba1e5cc1597747d432a43cf1d04a53eb6d5e365",
+    "src/battery_triage/m9_twin/twin.py": "7c972732e8dfd7f5f8a642240d201262458c0e993ac478837745ef8b10f8615c",
+    "scripts/study2_m12_ai_reliability.py": "61f25579248f0cf0709408c22ca55c00edf50efa6bdb5e8dc7321a0c81837444",
+    "scripts/exp4_twin.py": "3a4cb73a1aa488113756d83d93bfedf6333c1a946f58c1da13f32270a45a2df0",
+    "reports/issue20_m12_routing/final_7year/factorial_reps.csv": "2f228ffa31c6e733d90d06b93b6fba9f3f79a155d799aaf84fe5216d75b1dce7",
+    "reports/study2_m12_ai_reliability/final_1year_prediction_metrics.csv": "102c3340973b9ff48571d9add741356cd6f84d23617b51ed7270ffa529a9c65a",
+    "reports/study2_m12_ai_reliability/final_1year_replicates.csv": "09165c5e01904041eb06585b836efb258db92f9b0670271a9b0bd8185ef62a34",
+    "reports/study2_m12_ai_reliability/final_7year_paired_effects.csv": "fa7dad1f7baab24e2f9272701296d2cdce779c47cdf50a0d3cb328eeb2cc9500",
+    "reports/study2_m12_ai_reliability/accounting_audit_replicates.csv": "ff15e21078fb753907a9b76452314e908a44da2e0de72e813b887d899ead4749",
+    "reports/research_reliability/phase1_closeout/recalibration_comparison.csv": "b09ed4a9610c9645774ebbecad94a4ecb13f23e4ecba86fff7b2b206043cb85b"
+  },
+  "derived_outputs": [
+    "reports/m12_adaptive_policy_research/preflight/routing_component_contrasts.csv",
+    "reports/m12_adaptive_policy_research/preflight/ai_quantile_metrics.csv",
+    "reports/m12_adaptive_policy_research/preflight/ai_operating_service_contrasts.csv"
+  ],
+  "recalculation_scripts": [
+    "reports/m12_adaptive_policy_research/preflight/summarize_ai.py",
+    "reports/m12_adaptive_policy_research/preflight/summarize_ai_service.py"
+  ]
+}

@@ -1,0 +1,6 @@
+policy,status,reason
+P4-Legacy,not run,operational data/integration gate not met
+P4-Recal,not run,operational data/integration gate not met
+P4-Passive,not run,operational data/integration gate not met
+P4-Random,not run,operational data/integration gate not met
+P4-Active,not run,operational data/integration gate not met
