@@ -1,0 +1,4 @@
+scenario,observed_context,fixed_candidate_selected_on_preflight,R2_ON_minus_R0P_ON_usd_per_day,ci_low,ci_high,n,wins,adaptive_policy_executed
+A_capacity_0.75_share_0.50,"storage 0.75x, regional share 0.50",R2_ON,1901.3227574112466,1875.1668743205134,1927.4786405019797,30,30,False
+B_capacity_3_share_0.40,"storage 3.0x, regional share 0.40",R2_ON,11432.660364949761,11380.417330936403,11484.903398963119,30,30,False
+transition_capacity_1_share_0.495,"storage 1.0x, regional share 0.495; prior transition-boundary candidate",R2_ON,2656.2393059871392,2617.48812751566,2694.9904844586185,5,5,False

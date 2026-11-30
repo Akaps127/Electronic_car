@@ -1,0 +1,4 @@
+scenario,n_pairs,arms,draw_hash_groups_with_mismatch,arrival_groups_with_mismatch,draw_count_groups_with_mismatch,max_abs_accounting_residual_usd_per_day
+A_capacity_0.75_share_0.50,30,5,0,0,0,8.731149137020111e-11
+B_capacity_3_share_0.40,30,5,0,0,0,1.7462298274040222e-10
+transition_capacity_1_share_0.495,5,5,0,0,0,8.731149137020111e-11

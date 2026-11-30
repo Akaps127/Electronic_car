@@ -54,6 +54,7 @@
 - Create under: `reports/m12_adaptive_policy_research/m12_adaptive_preflight_20261130/`
 
 - [ ] Run the predeclared A and B representative conditions for 2033 with arms R0_OFF, R0_ON, R0P_ON, R2_OFF, R2_ON, 30 paired replications, and a seed not present in prior Issue 20 manifests.
+- [ ] Run the prior policy-transition candidate (storage 1.0×, regional share 0.495) as a separate five-pair exploratory check; label it exploratory and do not treat its interval as a general boundary estimate.
 - [ ] Preserve raw replications, center results, summaries, assignment changes, accounting residuals, run command, source/input hashes, and pair identity.
 - [ ] Report pure skip-full, legacy fallback, and R2 congestion contrasts with 95% paired confidence intervals, wins, absolute arm means, and full cost/value decomposition.
 - [ ] Treat this as a one-year routing-control evaluation, not proof of a seven-year adaptive selector.

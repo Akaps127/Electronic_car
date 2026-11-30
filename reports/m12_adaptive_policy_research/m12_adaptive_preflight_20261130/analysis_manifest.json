@@ -1,0 +1,57 @@
+{
+  "run_id": "m12_adaptive_preflight_20261130",
+  "created_at_utc": "2026-11-30T10:16:32.594112+00:00",
+  "branch_head_at_A_B_run": "9f4ddf7605dec7819726be44fff1436ba0374cf5",
+  "branch_head_at_boundary_pilot": "9f4ddf7605dec7819726be44fff1436ba0374cf5",
+  "scenarios": {
+    "A_capacity_0.75_share_0.50": {
+      "n_pairs": 30,
+      "arms": [
+        "R0P_ON",
+        "R0_OFF",
+        "R0_ON",
+        "R2_OFF",
+        "R2_ON"
+      ]
+    },
+    "B_capacity_3_share_0.40": {
+      "n_pairs": 30,
+      "arms": [
+        "R0P_ON",
+        "R0_OFF",
+        "R0_ON",
+        "R2_OFF",
+        "R2_ON"
+      ]
+    },
+    "transition_capacity_1_share_0.495": {
+      "n_pairs": 5,
+      "arms": [
+        "R0P_ON",
+        "R0_OFF",
+        "R0_ON",
+        "R2_OFF",
+        "R2_ON"
+      ]
+    }
+  },
+  "inspection_contract": {
+    "pack_F_hours": 8,
+    "module_M_hours": 8,
+    "inspection_duration_is_policy_variable": false
+  },
+  "decision": "No dynamic selector or seven-year adaptive run; gate is evaluated against R2_ON.",
+  "analysis_script_sha256": "f9bab348c1d8f5300864b3534a86b4e8842ef85a4e2bd6b0f2c6c3011fcf09a4",
+  "input_sha256": {
+    "reports/m12_adaptive_policy_research/m12_adaptive_preflight_20261130/raw/routing_boundary_2033/factorial_reps.csv": "444d1ad1d6f347a587c725eb0baaf76b7e22956119dad46cbf66a6de2e04e809",
+    "reports/m12_adaptive_policy_research/m12_adaptive_preflight_20261130/raw/routing_A_B_2033/factorial_reps.csv": "7c0914fa1527279779ae2f002fbab104f27d77c709646fea72f800189e63957e",
+    "reports/m12_adaptive_policy_research/m12_adaptive_preflight_20261130/raw/routing_A_B_2033/run_manifest.json": "6aa9a925f59c90c4c70fe5d3a5bb0fae4b9723b2d5ba073c151bcfca6c6929cd",
+    "reports/m12_adaptive_policy_research/m12_adaptive_preflight_20261130/raw/routing_boundary_2033/run_manifest.json": "2c38dcf140410a74b7ee055ba2b219c5d7ecceec9670838a041ac691dc624224"
+  },
+  "source_manifests": [
+    "reports/m12_adaptive_policy_research/m12_adaptive_preflight_20261130/raw/routing_A_B_2033/run_manifest.json",
+    "reports/m12_adaptive_policy_research/m12_adaptive_preflight_20261130/raw/routing_boundary_2033/run_manifest.json"
+  ],
+  "accounting": "M9 NetTwin summary; terminal inventory included in net_terminal_after_equip; lambda is a decision shadow value, not cash cost.",
+  "pairing": "Within each replication, arms share arrival counts and per-pack draw hash; service/failure paths remain endogenous."
+}
