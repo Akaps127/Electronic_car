@@ -1,1 +1,7 @@
-policy,domain,decision_time,n_cal,forecast_arrivals,future_value,incremental_cost,net_value
+domain,soc_band,expected_future_arrivals,estimated_future_value_usd,development_group_count,method
+LMO_10Ah,soc<=20,12,-9.416451499609938,31,development-only residual bootstrap and P4 full-vs-now expected action value
+LMO_10Ah,soc>20,12,323.00960295841196,31,development-only residual bootstrap and P4 full-vs-now expected action value
+LMO_26Ah,soc<=20,12,0.0,34,development-only residual bootstrap and P4 full-vs-now expected action value
+LMO_26Ah,soc>20,12,203.69134573676757,34,development-only residual bootstrap and P4 full-vs-now expected action value
+LFP_35Ah,soc<=20,12,0.0,16,development-only residual bootstrap and P4 full-vs-now expected action value
+LFP_35Ah,soc>20,12,-49.41500146357248,16,development-only residual bootstrap and P4 full-vs-now expected action value

@@ -1,7 +1,7 @@
 {
   "kind": "preflight feasibility audit; not a simulation run",
   "branch": "yehoon",
-  "head_before_changes": "b531d44374b3422ff0c542fa06446aa1f5b7ab3a",
+  "head_before_changes": "db988fe8e76fd1e5a5534b1c614ce8c0723e3450",
   "command": ".venv\\Scripts\\python.exe scripts/m12_online_recalibration_preflight.py",
   "inputs": {
     "data\\derived\\features.parquet": "cc117fb3b2216813735a85deb9435be7002016c2c0f8cc767abf87360e2cb135",

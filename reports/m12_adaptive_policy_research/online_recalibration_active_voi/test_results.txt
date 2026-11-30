@@ -1,0 +1,4 @@
+Full regression suite: `.venv\Scripts\python.exe -m pytest -q` — 121 passed (2026-12-01).
+Targeted online recalibration/M12 suite: `.venv\Scripts\python.exe -m pytest tests/test_m12_ops.py tests/test_online_recalibration.py -q` — 31 passed.
+Pilot runner lint: `.venv\Scripts\ruff.exe check scripts/run_online_recalibration_active_voi_pilot.py` — All checks passed.
+Pilot command: `.venv\Scripts\python.exe scripts/run_online_recalibration_active_voi_pilot.py` — 30 policy-scenario cells generated; see pilot_run_manifest.json and pilot_policy_summary.csv.

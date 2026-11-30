@@ -30,12 +30,19 @@ features = pd.read_parquet(DATA)
 historical = pd.read_csv(HIST)
 assignments = []
 inventory = []
-for idx, domain in enumerate(("LMO_10Ah", "LMO_26Ah")):
+for idx, domain in enumerate(("LMO_10Ah", "LMO_26Ah", "LFP_35Ah")):
     frame = features.loc[features.dataset.eq(domain)].copy()
-    one = frame.groupby("group_id", group_keys=False).sample(1, random_state=42).copy()
+    one = historical.loc[(historical.target_dataset == domain)
+                         & (historical.method == "independent_group")
+                         & (historical.n_cal == 0)].sort_values(["replicate", "group_id"])
+    one = one.drop_duplicates("group_id")[["group_id", "SOC"]].copy()
     one["group_id"] = one.group_id.astype(str)
+    if one.group_id.nunique() != frame.group_id.nunique():
+        raise RuntimeError(f"held-out prediction groups do not cover physical group inventory for {domain}")
     one["band"] = one.SOC.le(20).map({True: "soc<=20", False: "soc>20"})
-    target_n = {"initial_calibration": 20, "online_acquisition_pool": 20, "final_evaluation": 24}
+    target_n = ({"initial_calibration": 20, "online_acquisition_pool": 10, "final_evaluation": 10}
+                if domain == "LFP_35Ah" else
+                {"initial_calibration": 20, "online_acquisition_pool": 20, "final_evaluation": 24})
     order_roles = ["initial_calibration", "online_acquisition_pool", "final_evaluation"]
     rng = __import__("numpy").random.default_rng(4100 + idx)
     for band in ("soc<=20", "soc>20"):

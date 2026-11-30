@@ -1,3 +1,4 @@
 domain,unique_physical_groups_features,soc_low_groups_sampled_seed42,soc_high_groups_sampled_seed42,historical_heldout_groups_per_replicate,historical_replicates,planned_role_counts,role_overlap,status
-LMO_10Ah,95,37,58,24,30,"{""final_evaluation"": 24, ""initial_calibration"": 20, ""online_acquisition_pool"": 20, ""voi_development"": 31}",0,allocation feasibility only; no online or operational replay
-LMO_26Ah,98,39,59,25,30,"{""final_evaluation"": 24, ""initial_calibration"": 20, ""online_acquisition_pool"": 20, ""voi_development"": 34}",0,allocation feasibility only; no online or operational replay
+LMO_10Ah,95,42,53,24,30,"{""final_evaluation"": 24, ""initial_calibration"": 20, ""online_acquisition_pool"": 20, ""voi_development"": 31}",0,roles used in small virtual single-center pilot; no timestamped field pack data
+LMO_26Ah,98,48,50,25,30,"{""final_evaluation"": 24, ""initial_calibration"": 20, ""online_acquisition_pool"": 20, ""voi_development"": 34}",0,roles used in small virtual single-center pilot; no timestamped field pack data
+LFP_35Ah,56,31,25,14,30,"{""final_evaluation"": 10, ""initial_calibration"": 20, ""online_acquisition_pool"": 10, ""voi_development"": 16}",0,roles used in small virtual single-center pilot; no timestamped field pack data

@@ -57,6 +57,22 @@ def test_forecast_twin_starts_from_the_snapshot(pool):
     assert f.d0 == snap["date"]
 
 
+def test_look_ahead_snapshot_isolates_online_recalibration_state(pool):
+    from battery_triage.m12_ops.online_recalibration import CompletedSOHInspection, OnlineCQRCalibrator
+
+    live_state = OnlineCQRCalibrator(min_groups=1)
+    tw = NetTwin(_cfg(days=20), pool, seed=19, rep=0).start()
+    tw.env.run(until=2 * 24.0)
+    snap = ot.snapshot(tw, online_recalibration_state=live_state)
+    assert snap["online_recalibration_state"] is not live_state
+    snap["online_recalibration_state"].complete(
+        CompletedSOHInspection("D", "forecast-only", .8, .7, .9, 3.0, "passive_p4", True, 50.0)
+    )
+    assert live_state.events == {}
+    ot.look_ahead(_cfg(days=3), snap, pool, reps=1, seed=29, days=3)
+    assert live_state.events == {}
+
+
 def test_closed_center_receives_no_new_packs(pool):
     tw = NetTwin(_cfg(closed={"KECO_SH": 30}), pool, seed=5, rep=0).run()
     j = tw.ids.index("KECO_SH")

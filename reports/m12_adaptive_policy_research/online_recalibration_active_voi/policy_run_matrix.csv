@@ -1,6 +1,31 @@
-policy,status,reason
-P4-Legacy,not run,operational data/integration gate not met
-P4-Recal,not run,operational data/integration gate not met
-P4-Passive,not run,operational data/integration gate not met
-P4-Random,not run,operational data/integration gate not met
-P4-Active,not run,operational data/integration gate not met
+domain,congestion,policy,independent_eval_groups,acquisition_extra_tests,status
+LMO_10Ah,low,P4-Legacy,24,0,"executed; one deterministic schedule, exploratory"
+LMO_10Ah,low,P4-Recal,24,0,"executed; one deterministic schedule, exploratory"
+LMO_10Ah,low,P4-Passive,24,0,"executed; one deterministic schedule, exploratory"
+LMO_10Ah,low,P4-Random,24,0,"executed; one deterministic schedule, exploratory"
+LMO_10Ah,low,P4-Active,24,0,"executed; one deterministic schedule, exploratory"
+LMO_10Ah,high,P4-Legacy,24,0,"executed; one deterministic schedule, exploratory"
+LMO_10Ah,high,P4-Recal,24,0,"executed; one deterministic schedule, exploratory"
+LMO_10Ah,high,P4-Passive,24,0,"executed; one deterministic schedule, exploratory"
+LMO_10Ah,high,P4-Random,24,0,"executed; one deterministic schedule, exploratory"
+LMO_10Ah,high,P4-Active,24,0,"executed; one deterministic schedule, exploratory"
+LMO_26Ah,low,P4-Legacy,24,0,"executed; one deterministic schedule, exploratory"
+LMO_26Ah,low,P4-Recal,24,0,"executed; one deterministic schedule, exploratory"
+LMO_26Ah,low,P4-Passive,24,0,"executed; one deterministic schedule, exploratory"
+LMO_26Ah,low,P4-Random,24,0,"executed; one deterministic schedule, exploratory"
+LMO_26Ah,low,P4-Active,24,0,"executed; one deterministic schedule, exploratory"
+LMO_26Ah,high,P4-Legacy,24,0,"executed; one deterministic schedule, exploratory"
+LMO_26Ah,high,P4-Recal,24,0,"executed; one deterministic schedule, exploratory"
+LMO_26Ah,high,P4-Passive,24,0,"executed; one deterministic schedule, exploratory"
+LMO_26Ah,high,P4-Random,24,0,"executed; one deterministic schedule, exploratory"
+LMO_26Ah,high,P4-Active,24,0,"executed; one deterministic schedule, exploratory"
+LFP_35Ah,low,P4-Legacy,10,0,"executed; one deterministic schedule, exploratory"
+LFP_35Ah,low,P4-Recal,10,0,"executed; one deterministic schedule, exploratory"
+LFP_35Ah,low,P4-Passive,10,0,"executed; one deterministic schedule, exploratory"
+LFP_35Ah,low,P4-Random,10,0,"executed; one deterministic schedule, exploratory"
+LFP_35Ah,low,P4-Active,10,0,"executed; one deterministic schedule, exploratory"
+LFP_35Ah,high,P4-Legacy,10,0,"executed; one deterministic schedule, exploratory"
+LFP_35Ah,high,P4-Recal,10,0,"executed; one deterministic schedule, exploratory"
+LFP_35Ah,high,P4-Passive,10,0,"executed; one deterministic schedule, exploratory"
+LFP_35Ah,high,P4-Random,10,0,"executed; one deterministic schedule, exploratory"
+LFP_35Ah,high,P4-Active,10,0,"executed; one deterministic schedule, exploratory"

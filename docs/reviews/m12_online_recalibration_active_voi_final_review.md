@@ -1,60 +1,67 @@
-# M12 온라인 재보정 및 미래 정보가치 기반 검사정책 — 최종 사전검토
+# M12 온라인 재보정 및 미래 정보가치 기반 검사정책 — 최종 파일럿 검토
 
-**최종 판정: C — 현재 근거로는 미래 정보가치 기반 Active 검사를 신규 핵심 연구로 반영할 근거가 부족하다.** 추가 알고리즘/장기 실험은 보류하고, 기존 P4 및 M12 정책 선택 연구를 유지한다. 본 작업은 온라인 이벤트 원형의 보강과 입력 데이터·운영실험 가능성 진단이다. 다섯 정책의 경제성 비교 결과가 아니다.
+**최종 판정: B — 조건부·탐색적 결과만 반영 가능.** 온라인 qhat 갱신의 이벤트 흐름을 단일센터 가상 이벤트 파일럿에서 확인했다. 다만 이 파일럿은 M12 `NetTwin/run_reality`와 통합되지 않았고, P4가 획득군 대부분을 이미 검사하도록 선택해 추가 데이터 획득 정책(Random/Active)의 효과를 시험하지 못했다. 전국/7년 결과나 Active 정책의 우위를 주장하지 않는다.
 
-## 실행 범위 및 확인된 사실
+## 수행 범위 및 구현 상태
 
-| 항목 | 상태 | 근거 |
+| 항목 | 상태 | 확인 내용 |
 |---|---|---|
-| M2 SOC별 outer CQR 기준과 온라인 qhat 갱신 | 부분 구현 | `src/battery_triage/m2_soh_interval/model.py`는 SOC≤20/>20별 qhat을 사용. `src/battery_triage/m12_ops/online_recalibration.py`는 완료 SOH 이벤트·SOC band별 독립 group 수를 이용해 q05/q95만 조정하고, q25/q50/q75는 유지한다. |
-| 검사 완료시각 인과성과 물리 group 중복 차단 | 부분 구현 | `OnlineCQRCalibrator.complete`, `qhat_at`, `add_evaluation_groups`; `tests/test_online_recalibration.py`에서 미완료·중복·평가군 overlap·이전 시각 qhat 미노출을 단위 검증. |
-| M12 look-ahead 상태 보존 | 부분 구현 | calibrator의 `clone()`은 deep copy이고 단위검사에서 복제 상태 격리를 확인했다. 실제 M12 `snapshot/look_ahead/decide/run_reality` 과정에 보정 상태가 연결되거나 가상 검사 상태를 복원하는 기능은 구현하지 않았다. |
-| Active 미래정보 가치 산식 | 부분 구현 | `estimate_future_recalibration_value`는 사전 시각의 독립 개발 그룹별 값과 명시적 기대 유입 수만 받고, 현재/미래 SOH 인자를 받지 않는다. 정책상승·혼잡·M4 경제성으로 이어지는 실제 추정치는 검증하지 않았다. |
-| 다섯 정책의 단일 조건·동일 풀 비교 | 미구현 | 입력/운영 이벤트 자료가 없어 P4-Legacy/Recal/Passive/Random/Active 정책 성과는 모두 미실행. `policy_run_matrix.csv` 참조. |
-| 경제성·검사 혼잡·계정 정합성 | 미구현 | PulseBat은 셀/그룹 실험자료이며 현장 팩 검사 완료 로그, 선택 사유, 8시간 설비 점유/대기, 팩 기준 비용·결과 로그가 없다. 임의로 생성하지 않았다. |
+| 검사완료 기반 도메인별 qhat 갱신, 중복 물리그룹·평가그룹 차단 | 완료(원형) | `src/battery_triage/m12_ops/online_recalibration.py`; 완료 timestamp 전 점수 미노출, group unique, 평가그룹 배제 단위검증. |
+| look-ahead snapshot의 재보정 상태 격리 | 부분 구현 | `src/battery_triage/m12_ops/ops_twin.py` snapshot이 calibrator를 복제하고 `tests/test_m12_ops.py`가 복제 격리를 확인. 실제 `look_ahead/decide/run_reality` 경로에서 상태가 갱신·복원되지는 않는다. |
+| 이벤트 기반 다섯 정책 파일럿 | 완료(제한된 proxy) | `scripts/run_online_recalibration_active_voi_pilot.py`: P4-Legacy/Recal/Passive/Random/Active × 3개 도메인 × 저·고 혼잡 = 30 셀, 셀당 고정 seed/order 1회. |
+| 미래 VOI 의사결정 연결 | 부분 구현 | 개발그룹 잔차 분포와 P4 검사/현재판정 기대가치 차이로 기대값을 계산한다. 미래 도착 12건 가정, 표본당 한계가치 감소·유입 예측 불확실성·시간에 따른 가치감소는 모델링하지 않았고, 결과를 실현수익에 더하지 않는다. |
+| full M12 및 7년 운영비교 | 미구현 | 파일럿은 단일센터 1대 F 서버의 자체 이벤트 루프다. 전국 라우팅, 저장, 운송, 위탁, CAPEX, M 경로는 포함하지 않았다. |
 
-## 물리 표본 및 역할 분리 감사
+## 데이터 분리 및 가정
 
-`data/derived/features.parquet`에서 확인한 고유 물리 group은 LMO 10Ah 95개, LMO 26Ah 98개다. 독립 group별 무작위 SOC 한 행(seed 42) 기준 SOC≤20/ >20은 각각 37/58, 39/59개다. 과거 `reports/research_reliability/phase1_closeout/recalibration_comparison.csv`는 LMO10 24개, LMO26 25개 held-out group을 30개 반복에서 재사용한다. 반복 수 30은 새로운 물리 표본 30배가 아니다.
+소스는 `reports/research_reliability/phase1_closeout/recalibration_comparison.csv`와 PulseBat 독립 물리그룹이다. 역할표 `reports/m12_adaptive_policy_research/online_recalibration_active_voi/planned_group_roles.csv`는 도메인별 initial calibration, VOI development, online acquisition, locked evaluation으로 분리하며 ID 중복을 금지한다. LMO10/26 평가군은 각 24개, LFP35는 10개다. 같은 물리그룹의 반복은 별도 표본으로 세지 않는다.
 
-후보 역할 할당은 도메인별 초기 보정 20, 온라인 획득 후보 20, 최종 평가 24, 남은 31/34개 개발로 물리 group 중복 없이 구성했다(`planned_group_roles.csv`). 이는 가능성 계산용 할당이며 실제 학습, 검사, 정책 선택, 평가는 수행하지 않았다. SOC별 초기 보정 표본을 각 band 10개로 구성하는 것은 가능하지만, Active 가치추정 개발은 도메인별 31/34 group에 의존하며 외부/팩 모집단 일반화를 뒷받침하지 않는다.
+관측된 것은 셀/그룹 SOH와 예측값이다. 가상인 것은 도착 간격(저 12h·고 6h), 순서, 팩 구성(64kWh), F 서버/검사 이벤트와 용량시험 SOH를 팩 SOH로 쓰는 근사다. 완전 정밀검사는 완료 시 SOH를 오차 없이 공개한다고 가정하며 F=8h로 고정했다. M=8h 설정은 기록했으나 모듈 경로는 사용하지 않았다. 실제 현장 팩, 검사 timestamp, 측정오차, 설비 달력/고장/운송 데이터는 없다. 그러므로 이를 현장 online coverage 검증으로 해석할 수 없다.
 
-PulseBat 실제 SOH는 실험실 용량시험 라벨이다. 이는 폐차 EV 팩의 탈거·안전격리 후 완성 팩 SOH와 동등한 측정단위가 아니다. 반복 추출이나 M3 가상 모듈 생성으로 독립 현장 팩 수를 늘리지 않았다.
+## 파일럿 결과
 
-## 다섯 정책 비교 상태
+각 셀의 물리 평가 표본 수는 24(LMO), 10(LFP)이고, 운영순서 반복은 1회다. 아래 구간폭은 SOH 비율 단위다. 정책 전체 표는 `pilot_policy_summary.csv`, 원자료는 `pilot_evaluation_raw.csv`, paired group bootstrap은 `paired_policy_contrasts.csv`에 있다. 신뢰구간은 평가 물리그룹만 재표집하며 운영순서/seed 불확실성을 포함하지 않는다.
 
-| 정책 | 정의 | 실행 | 정량 성과 |
-|---|---|---:|---|
-| P4-Legacy | 기존 모델/qhat, 기존 P4 | 안 함 | 없음 |
-| P4-Recal | 운영 전 별도 target calibration | 안 함 | 없음 |
-| P4-Passive | 기존 P4 자연 F 완료 라벨만 온라인 누적 | 안 함 | 없음 |
-| P4-Random | Passive + Active와 같은 획득 예산의 무작위 검사 | 안 함 | 없음 |
-| P4-Active | P4 증분 현재가치 + 과거 개발자료 기반 미래 보정가치 − 중복되지 않은 증분비용 | 안 함 | 없음 |
+| 도메인/혼잡 | 정책 | Coverage90 | 평균 구간폭 | 상향 오판정률 | 평가 순가치($/평가군) | 전체 비용포함 가치($) |
+|---|---|---:|---:|---:|---:|---:|
+| LMO10 저 | Legacy | .583 | .147 | .042 | 1,276.23 | 55,619 |
+| LMO10 저 | Recal / Passive / Random / Active | .958–1.000 | .562–.567 | 0 | 1,286.83 | 56,451 |
+| LMO10 고 | Legacy | .583 | .147 | .042 | 1,274.89 | 55,584 |
+| LMO10 고 | Recal / Passive / Random / Active | .958 | .562–.565 | 0 | 1,272.39 | 56,017 |
+| LMO26 저 | Legacy | .375 | .148 | 0 | 1,380.88 | 63,854 |
+| LMO26 저 | Recal / Passive / Random / Active | 1.000 | .368–.380 | 0 | 1,396.56 | 63,680 |
+| LMO26 고 | Legacy | .375 | .148 | 0 | 1,375.86 | 63,665 |
+| LMO26 고 | Recal / Passive / Random / Active | 1.000 | .368–.380 | 0 | 1,382.12 | 63,247 |
+| LFP35 저 | Legacy | .700 | .201 | .300 | 1,041.36 | 21,987 |
+| LFP35 저 | Recal / Passive / Random / Active | .800–1.000 | .307–.374 | 0 | 1,165.19 | 23,041 |
+| LFP35 고 | Legacy | .700 | .201 | .300 | 1,041.18 | 21,983 |
+| LFP35 고 | Recal / Passive / Random / Active | .800–1.000 | .307–.374 | 0 | 1,158.54 | 22,954 |
 
-따라서 `Passive 충분 여부`, `Active 대 Random`, 경제적 개선, 저/고 혼잡별 정책 전환은 미검증이다. 보정 qhat은 outer interval coverage/폭에는 변화를 줄 수 있지만, q50을 그대로 두므로 q50 기반 등급오류율이나 MAE를 직접 개선한다고 주장할 수 없다.
+Passive, Random, Active는 모든 셀에서 같은 qhat/의사결정·평가가치를 보였다. P4가 acquisition 후보의 100%를 자연스럽게 F 검사로 선택해 Active와 Random 추가검사가 각각 0건이었기 때문이다. 따라서 `Active−Random=0`, `Active−Passive=0`은 Active 선택의 동등성 근거가 아니라 **선택효과를 식별하지 못한 설계 결과**다. 해당 비교의 paired group bootstrap 구간도 [0,0]이다.
 
-## 미래 정보가치 계산 및 회계 경계
+Passive−Recal도 평가가치 차이가 0이다. 온라인 갱신으로 qhat 로그는 표본 완료 이후 갱신됐지만, 이 고정 순서에서는 평가군의 주요 성과가 사전 qhat/검사 경로와 같았고 유의한 증분 손익은 확인되지 않았다. Recal은 사전 표본 20개 비용($522)을 포함한다. 초기 보정 비용을 제외하는 별도 sunk-cost 관점은 공식 요약의 `total_net_value_usd_cost_inclusive`와 구분해야 한다.
 
-구현 원형은
+Active−Legacy 평가 순가치 차이(그룹 paired bootstrap 95% 구간)는 LMO10 저 +$10.60 [−$11.64, $48.10], 고 −$2.50 [−$24.82, $36.62]; LMO26 저 +$15.68 [−$4.66, $54.01], 고 +$6.26 [−$15.06, $44.73]; LFP35 저 +$123.83 [$0.00, $253.24], 고 +$117.36 [−$6.33, $246.50]이다. 1회 운영순서의 소표본 proxy로, 어떠한 도메인에서도 통계적/운영적 우위를 확정하지 않는다. 비용포함 전체 가치에서는 초기 보정비·획득군 비용·대기비가 섞이므로 전국 정책 순이익으로 비교하지 않는다.
 
-`ActiveNet = (V_P4(action_with_test) − V_P4(action_baseline)) + E[future recalibration value | I_t] − incremental_direct_cost_not_in_P4 − incremental_capacity_cost_not_in_P4`
+## 해석 및 질문별 결론
 
-형태다. 현행 P4의 액션 가치에 이미 반영된 검사비·대기비·λ를 재차 빼지 않도록 인자 이름과 주석으로 구분했다. Passive 완료 라벨에는 추가 검사비를 다시 부과하지 않는다. `estimate_future_recalibration_value`는 `available_at < decision_time`인 개발자료만 허용하고, 보정/평가 group과 개발 group이 겹치면 거부한다. 이는 API 경계 검증이지, 미래 VOI 추정치의 예측 정확도 또는 손익 검증은 아니다.
+- **신뢰도:** 재보정 qhat은 구간폭을 넓히고 이 파일럿의 observed coverage를 높이는 방향이었다. qhat만 보정하므로 q50 MAE 개선은 주장하지 않는다. n=10/24인 locked group에선 coverage 90% 충족을 통계적으로 확정할 수 없다. Coverage의 변화와 판정 안전성/경제성은 별도 결과다.
+- **오판정:** LFP35 Legacy의 상향오판이 30%였고 다른 arm은 관측 평가군에서 0%였다. 작은 평가표본이라 모집단 안전성 보증은 아니다. 수익만으로 Legacy를 권하지 않는다.
+- **LMO10 수익 감소 원인:** 이 proxy에선 Recal이 Legacy보다 coverage를 높이고 구간을 넓혔지만, 고혼잡 평가가치는 Legacy 대비 −$2.50/군으로 차이는 작고 CI가 0을 포함한다. 혼잡 대기·검사비 변화가 확인되나, 보수적 하향판정/검사 경로/혼잡의 독립적 인과 분해는 수행하지 않았다. 주어진 기록만으로 특정 원인을 확정할 수 없다.
+- **미래 유입·혼잡:** 12건을 가정한 개발 표본 VOI는 도메인·SOC별 값이 서로 양·음으로 달랐지만, low/high 혼잡에서도 Active 검사 선택 수는 바뀌지 않았다(0). 저/고 혼잡 기준값이나 검사 선택영역을 도출하지 않는다. 유입량 불확실성·복수 검사 간 가치중복도 미해결이다.
+- **고정 정책/전국/장기:** P4-Recal은 기존 사전 보정 arm일 뿐 기존 전국 최적 고정 정책(R2/Legacy/I0)의 비교·개선을 입증하지 않는다. 전국 M12, 1년 독립 검증, 7년/NPV 실험은 실행하지 않았다. 실측 표본 규모와 팩-셀 단위 차이 때문에 장기 확장은 보류한다.
+- **신규성:** 후보 기여는 “현재 판정 VOI + 미래 동일 도메인의 결정손실 감소 − 추가 혼잡·검사비”를 M12 실시간 검사완료 이벤트와 결합해 선택적으로 데이터 취득하는 방법이다. 이번 파일럿은 설계와 이벤트 원형을 보였지만 Active의 선택이 작동하지 않아 신규 정책 기여가 검증된 것은 아니다. 핵심 발표 성과로 올리지 말고 조건부 후속연구로만 언급한다.
 
-## M12 연결 및 미실행 사유
+## 구현/검증 근거와 재현
 
-현 M12의 `snapshot`/`look_ahead`는 큐, 재고, 운송, 검사중 상태와 설비 달력을 복제하지만 online qhat, 미완료 보정 표본, Active 예산 상태가 없다. 새 원형은 도메인·완료 시각·출처·그룹을 저장하고 복제 가능하나, M9 P4의 posterior/gain/grade 결정과 실제 SOH 검사 완료 event에 결합되지 않았다. 또한 과거 P4 자연검사 결과와 서비스 완료시각 로그가 없어 Passive 라벨 스트림을 복원할 수 없다.
+- 실행: `.venv\\Scripts\\python.exe scripts/run_online_recalibration_active_voi_pilot.py`
+- 테스트: `.venv\\Scripts\\python.exe -m pytest -q` — 121 passed. 온라인 재보정/M12 대상 테스트 31 passed.
+- 정적 검사: `.venv\\Scripts\\ruff.exe check scripts/run_online_recalibration_active_voi_pilot.py` 통과. 저장소 전 범위 제한검사는 기존 파일의 선행 lint 이슈도 보고하므로 신규 파일 기준으로 기록.
+- 실행 설정·hash·branch·head: `reports/m12_adaptive_policy_research/online_recalibration_active_voi/pilot_run_manifest.json`; 파일럿 프로토콜: `pilot_verification.txt`; 설정: `experiment_config.json`.
+- 분할/로그/결과: 같은 디렉터리의 `planned_group_roles.csv`, `pilot_event_log.csv`, `inspection_decision_log.csv`, `inspection_completion_log.csv`, `qhat_update_log.csv`, `future_voi_log.csv`, `pilot_evaluation_raw.csv`, `pilot_policy_summary.csv`, `paired_policy_contrasts.csv`.
+- 그래프: `pilot_coverage_width.png`, `pilot_net_value.png`, `qhat_trajectory.png`; 흐름: `decision_flow.md`.
+- 기존 공식 M12 결과와 원시자료는 수정·덮어쓰지 않았다. 이 파일럿 결과는 공식 전국 실험 결과와 별개다.
 
-그러므로 이번 실행에선 M12 운영 트윈을 돌리지 않았다. 표본 내 실제 SOH를 미래 정책 입력에 넣거나, 가상 도착 순서·검사 선택·비용을 사실처럼 꾸며 다섯 arm의 손익을 생성하는 것은 인과성과 연구 타당성을 훼손하므로 중단했다. F/M 8시간 조건을 고정했고 4/6시간 실험은 실행하지 않았다.
+## 다음 단계의 중단/진행 기준
 
-## 검증·재현
-
-- 진단 명령: `.venv\\Scripts\\python.exe scripts/m12_online_recalibration_preflight.py`
-- 구현 단위검사: `.venv\\Scripts\\python.exe -m pytest tests/test_online_recalibration.py -q`
-- 전체 테스트: `.venv\\Scripts\\python.exe -m pytest -q` — 120 passed. Ruff: 신규 온라인 모듈·테스트·사전검사 스크립트 모두 통과.
-- 파일럿 매니페스트·원자료 해시·분할·빈 로그 스키마: `reports/m12_adaptive_policy_research/online_recalibration_active_voi/`
-- 공식 결과 폴더 및 과거 원시 실험은 수정하지 않았다.
-
-## 다음 데이터 조건
-
-다음 단계는 시뮬레이션 확대가 아니라 실제로 연결 가능한 이벤트 스키마 및 제한된 shadow deployment다. 최소 수집 필드는 도메인/model 버전, 배터리 팩 ID와 물리 group, 도착/결정/검사시작/완료 timestamp, 선택 사유와 propensity, 검사방법(F/M), 장비 점유/대기·고장, 완료 SOH 및 측정오차, 검사비·기회비용, 보정 데이터 사용 이력이다. 개발·초기보정·온라인 획득·잠금 평가 group은 사전 분리하고 온라인 선택군 밖 무작위 audit sample을 두어야 한다.
+현재 결과만으로 대규모 장기실험에 진입하지 않는다. 먼저 acquisition 후보 중 P4가 검사를 거부하는 상황을 포함하는 사전 고정 시나리오와 동일 예산 Random 대조군을 설계하고, 운영순서 seed 반복을 추가해 Active−Random의 식별력을 확보해야 한다. 동시에 무작위 audit 표본으로 선택편향을 점검하고, 독립 물리 팩 표본·측정오차·timestamped 검사 및 설비자료를 확보해야 한다. 실제 M12 snapshot/복원 및 회계 경로 연결을 통과한 뒤에만 1년 대표조건, 그 결과가 충분히 유효할 때 7년 검증을 고려한다. 이 기준 미달 시 기존 P4/M12 연구 방향을 유지한다.

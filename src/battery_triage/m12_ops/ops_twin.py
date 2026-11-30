@@ -53,11 +53,14 @@ def estimate_rate(tw: NetTwin, t: float, obs_days: int = OBS_DAYS, prior_days: i
     return (got + prior_days * plan_rate(tw, t)) / (span + prior_days)
 
 
-def snapshot(tw: NetTwin) -> dict:
+def snapshot(tw: NetTwin, online_recalibration_state=None) -> dict:
     """State of every center at the current time (call at midnight)."""
     t0 = float(tw.env.now)
     out = {"t": t0, "date": tw.d0 + dt.timedelta(days=int(round(t0 / 24.0))), "rate": estimate_rate(tw, t0),
            "plan": plan_rate(tw, t0), "centers": {}}
+    if online_recalibration_state is not None:
+        clone = getattr(online_recalibration_state, "clone", None)
+        out["online_recalibration_state"] = clone() if callable(clone) else copy.deepcopy(online_recalibration_state)
     for c in tw.C:
         k0 = c.kidx(t0)
         sale = [tl - t0 for j, tl in tw.leaving.values() if j == c.j]

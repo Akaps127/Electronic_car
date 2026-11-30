@@ -1,33 +1,56 @@
 {
-  "study": "M12 online recalibration and future information value",
-  "scope": "diagnostic pilot only; no policy simulation",
-  "policy_hours": {
-    "F": 8,
-    "M": 8
-  },
+  "study": "M12 online recalibration and future information value concept pilot",
+  "engine": "single-center, single-F-server event-driven research proxy; not the full NetTwin/M12 reality engine",
   "domains": [
     "LMO_10Ah",
-    "LMO_26Ah"
+    "LMO_26Ah",
+    "LFP_35Ah"
   ],
-  "planned_role_split_per_domain": {
-    "initial_calibration": 20,
-    "voi_development": "remainder",
-    "online_acquisition_pool": 20,
-    "final_evaluation": 24
-  },
-  "role_split_status": "illustrative, disjoint physical group allocation; not consumed by an experiment",
-  "stop_reason": [
-    "no timestamped P4 inspection decisions/completions",
-    "PulseBat labels are cell/group tests, not EV pack SOH",
-    "no M12 event-linked calibration integration",
-    "no validated economic future-value development target"
-  ],
-  "compared_policies": [
+  "policies": [
     "P4-Legacy",
     "P4-Recal",
     "P4-Passive",
     "P4-Random",
     "P4-Active"
   ],
-  "all_policy_runs_executed": false
+  "schedule_seed": 20261130,
+  "scenario_count": 6,
+  "policy_runs": 30,
+  "replications_per_policy_scenario": 1,
+  "physical_group_roles": {
+    "LMO_10Ah": {
+      "final_evaluation": 24,
+      "initial_calibration": 20,
+      "online_acquisition_pool": 20,
+      "voi_development": 31
+    },
+    "LMO_26Ah": {
+      "final_evaluation": 24,
+      "initial_calibration": 20,
+      "online_acquisition_pool": 20,
+      "voi_development": 34
+    },
+    "LFP_35Ah": {
+      "final_evaluation": 10,
+      "initial_calibration": 20,
+      "online_acquisition_pool": 10,
+      "voi_development": 16
+    }
+  },
+  "arrival_spacing_hours": {
+    "low": 12,
+    "high": 6
+  },
+  "pack_test_hours": 8,
+  "module_test_hours": 8,
+  "module_test_path_used": false,
+  "expected_future_arrivals_for_voi": 12,
+  "random_active_extra_test_cap": 5,
+  "energy_value_assumption": "64 kWh virtual pack; measured PulseBat group SOH used as pack-SOH proxy; not field-pack truth",
+  "inspection_accuracy_assumption": "full pack F test reveals group SOH at completion; no added measurement noise",
+  "initial_calibration_cost_usd_per_group": 26.1,
+  "cost_inclusive_initial_calibration": true,
+  "transport_storage_outsource_capex_and_module_costs": "excluded in single-center proxy",
+  "official_results_modified": false,
+  "scale_up": false
 }

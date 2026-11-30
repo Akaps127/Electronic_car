@@ -1,0 +1,1 @@
+One deterministic generated order per policy/domain/congestion; each run uses unique physical IDs within role; same order shared across five arms; evaluation groups never update calibrator; F=8h; M=8h setting retained but M path unused; 30 policy-scenario runs; no 7-year run. Bootstrap resamples physical evaluation groups only.
