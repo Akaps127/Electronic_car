@@ -62,8 +62,8 @@
 - [x] Run source-number checks for every headline value, unit, denominator, and comparison baseline.
 - [x] Review the new documents against the attached requirements and preserve unresolved items as unresolved (blind audit passed after one wording correction).
 - [x] Review `git diff --check`, tracked and untracked files, `.gitignore`, large-file status, and accidental secrets.
-- [ ] Commit the scoped changes on `yehoon`, preserving official history.
-- [ ] Verify `origin/yehoon`, push without force, then confirm local and remote HEAD and final worktree state.
+- [x] Commit the scoped changes on `yehoon`, preserving official history.
+- [x] Verify `origin/yehoon`, push without force, then confirm local and remote HEAD and final worktree state.
 
 ## Completion Criteria
 
