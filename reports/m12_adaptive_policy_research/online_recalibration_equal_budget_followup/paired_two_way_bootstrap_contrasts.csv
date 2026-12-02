@@ -1,0 +1,49 @@
+domain,congestion,contrast,metric,unit,n_operation_orders,n_unique_locked_groups,mean_paired_difference,ci95_low,ci95_high,positive_fraction,bootstrap
+LFP_35Ah,high,Active-RandomMatched,net_value_usd,USD/group,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,high,Active-RandomMatched,coverage90,proportion or SOH,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,high,Active-RandomMatched,interval_width,proportion or SOH,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,high,Active-RandomMatched,overgrade,proportion or SOH,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,high,RandomMatched-Passive,net_value_usd,USD/group,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,high,RandomMatched-Passive,coverage90,proportion or SOH,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,high,RandomMatched-Passive,interval_width,proportion or SOH,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,high,RandomMatched-Passive,overgrade,proportion or SOH,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,low,Active-RandomMatched,net_value_usd,USD/group,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,low,Active-RandomMatched,coverage90,proportion or SOH,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,low,Active-RandomMatched,interval_width,proportion or SOH,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,low,Active-RandomMatched,overgrade,proportion or SOH,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,low,RandomMatched-Passive,net_value_usd,USD/group,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,low,RandomMatched-Passive,coverage90,proportion or SOH,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,low,RandomMatched-Passive,interval_width,proportion or SOH,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LFP_35Ah,low,RandomMatched-Passive,overgrade,proportion or SOH,20,10,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,high,Active-RandomMatched,net_value_usd,USD/group,20,24,-1.8718012666666668,-7.5106802666666646,0.006684027777778568,0.004166666666666667,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,high,Active-RandomMatched,coverage90,proportion or SOH,20,24,-0.027083333333333334,-0.09375,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,high,Active-RandomMatched,interval_width,proportion or SOH,20,24,-0.003326534307774338,-0.005117745088883598,-0.0017267058690514558,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,high,Active-RandomMatched,overgrade,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,high,RandomMatched-Passive,net_value_usd,USD/group,20,24,1.8718012666666668,-0.007638888888888573,7.5123107222222245,0.004166666666666667,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,high,RandomMatched-Passive,coverage90,proportion or SOH,20,24,0.027083333333333334,0.0,0.09375,0.027083333333333334,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,high,RandomMatched-Passive,interval_width,proportion or SOH,20,24,0.003326534307774338,0.0017272389674982147,0.005117745088883602,0.325,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,high,RandomMatched-Passive,overgrade,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,low,Active-RandomMatched,net_value_usd,USD/group,20,24,-1.8756207111111118,-7.525958044444447,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,low,Active-RandomMatched,coverage90,proportion or SOH,20,24,-0.027083333333333334,-0.09375,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,low,Active-RandomMatched,interval_width,proportion or SOH,20,24,-0.003326534307774338,-0.005117745088883598,-0.0017272389674982084,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,low,Active-RandomMatched,overgrade,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,low,RandomMatched-Passive,net_value_usd,USD/group,20,24,1.8756207111111118,0.0,7.525958044444447,0.004166666666666667,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,low,RandomMatched-Passive,coverage90,proportion or SOH,20,24,0.027083333333333334,0.0,0.09375,0.027083333333333334,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,low,RandomMatched-Passive,interval_width,proportion or SOH,20,24,0.003326534307774338,0.0017059150296278673,0.0051177450888836,0.325,two-way resample of operation-order seeds and locked physical groups
+LMO_10Ah,low,RandomMatched-Passive,overgrade,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,high,Active-RandomMatched,net_value_usd,USD/group,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,high,Active-RandomMatched,coverage90,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,high,Active-RandomMatched,interval_width,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,high,Active-RandomMatched,overgrade,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,high,RandomMatched-Passive,net_value_usd,USD/group,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,high,RandomMatched-Passive,coverage90,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,high,RandomMatched-Passive,interval_width,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,high,RandomMatched-Passive,overgrade,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,low,Active-RandomMatched,net_value_usd,USD/group,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,low,Active-RandomMatched,coverage90,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,low,Active-RandomMatched,interval_width,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,low,Active-RandomMatched,overgrade,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,low,RandomMatched-Passive,net_value_usd,USD/group,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,low,RandomMatched-Passive,coverage90,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,low,RandomMatched-Passive,interval_width,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups
+LMO_26Ah,low,RandomMatched-Passive,overgrade,proportion or SOH,20,24,0.0,0.0,0.0,0.0,two-way resample of operation-order seeds and locked physical groups

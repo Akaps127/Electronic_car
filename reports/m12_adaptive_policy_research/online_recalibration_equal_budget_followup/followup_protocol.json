@@ -1,0 +1,44 @@
+{
+  "study": "M12 online recalibration / equal-budget acquisition follow-up",
+  "decision_snapshot": "initial calibration qhat; acquisition decision is frozen before outcomes",
+  "domains": [
+    "LMO_10Ah",
+    "LMO_26Ah",
+    "LFP_35Ah"
+  ],
+  "congestion_arrival_spacing_hours": {
+    "low": 12,
+    "high": 6
+  },
+  "order_seed_replications": 20,
+  "max_extra_tests": 5,
+  "shadow_price_rule": "60th percentile of P4 expected net inspection value among VOI-development groups; decision-only sensitivity, not measured C1 lambda or field cost",
+  "active_rule": "among frozen P4-refusal candidates, acquire only positive predicted net (P4 value after shadow price + development-only future recalibration value), capped at 5",
+  "random_control": "uniform sample without replacement from the same P4-refusal pool; exact same number as Active per domain/seed",
+  "passive_control": "only tests accepted by P4 at the frozen snapshot; online qhat updates from completed tests",
+  "evaluation": "locked physical groups; no evaluation labels update qhat; same group set across 20 operation-order seeds; two-way bootstrap over seeds and groups",
+  "initial_calibration_and_development_roles": "disjoint from acquisition pool and locked evaluation according to planned_group_roles.csv",
+  "hours": {
+    "full_pack": 8,
+    "module": 8
+  },
+  "module_path_used": false,
+  "monte_carlo": {
+    "posterior_K": 96,
+    "outer_draws": 12,
+    "common_random_seed_by_group_and_order": true
+  },
+  "queue_model": "single FCFS F server, acquisition phase followed by locked evaluation; holding cost charged on evaluation tests",
+  "net_value_scope": "evaluation gross realization minus direct full-inspection and holding costs; shadow price is decision-only and not counted as cash expense",
+  "limitations": [
+    "PulseBat physical cell/group SOH is a virtual-pack proxy, not field pack truth",
+    "one acquisition pool per domain reused across order seeds",
+    "20 order seeds do not expand physical evaluation sample size",
+    "shadow price is a development-only stress sensitivity",
+    "not connected to full M12 NetTwin run_reality",
+    "not a national or 7-year result"
+  ],
+  "official_prior_results_overwritten": false,
+  "physical_group_roles_file": "reports\\m12_adaptive_policy_research\\online_recalibration_active_voi\\planned_group_roles.csv",
+  "seed_base": 20261202
+}

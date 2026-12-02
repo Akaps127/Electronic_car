@@ -1,0 +1,18 @@
+{
+  "branch": "yehoon",
+  "head_at_run": "200fa07b82ff95f8bc1998a1eaba4ff3b17ae0be",
+  "run_command": ".venv\\Scripts\\python.exe scripts/run_online_recalibration_equal_budget_followup.py",
+  "input_hashes_sha256": {
+    "scripts\\run_online_recalibration_active_voi_pilot.py": "8d1a32583310d46183d7f6bec051c51a282bea5796c49b581731254d881c801b",
+    "scripts\\run_online_recalibration_equal_budget_followup.py": "908355c6918d7bd70f2ead1ec5a9d718aa95cd97efd61552cfd47ef3d5c4611d",
+    "src\\battery_triage\\m12_ops\\online_recalibration.py": "a1974bde1db7e8df40c354028e12f984bf705244da820f7b70058a03ec936b5f",
+    "reports\\research_reliability\\phase1_closeout\\recalibration_comparison.csv": "b09ed4a9610c9645774ebbecad94a4ecb13f23e4ecba86fff7b2b206043cb85b",
+    "reports\\m12_adaptive_policy_research\\online_recalibration_active_voi\\planned_group_roles.csv": "3d32f95f97bf51a6b433a4de57be9debc8f4b90cfeea2085c971330a7181a877"
+  },
+  "output_rows": {
+    "policy_runs": 600,
+    "candidate_groups": 50,
+    "paired_contrasts": 48
+  },
+  "official_results_overwritten": false
+}
