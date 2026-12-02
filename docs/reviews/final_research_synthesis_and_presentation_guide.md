@@ -1,7 +1,7 @@
 # 최종 연구 종합 및 발표자료 제작 가이드
 
-**기준 브랜치/HEAD:** `yehoon` / `62529c139352fa7e623211d85cee977ff4e488ea` (검사시간 범위 정정 전)
-**작성일:** 2026-11-30
+**근거 기준일:** 2026-12-02
+**최초 작성일:** 2026-11-30; 아래 2026-12-02 근거 갱신을 반영
 **검토 범위:** 보완점 20, 연구 2, 연구 3, M12 통합, 최종 통합 정책선택, G6 및 기존 발표자료  
 **작업 경계:** 기존 결과와 실행 코드를 보존하고 보고서·원시 결과·STATUS·ledger·그림을 대조했다. 신규 시뮬레이션은 하지 않았다. 2026-11-30 정정에서 최종 연구의 팩 정밀검사(F)와 모듈 검사(M)를 모두 8시간으로 고정했다. 과거 4·6시간 결과는 보존하되 최종 발표와 핵심 결론에서 제외한다.
 
@@ -10,6 +10,21 @@
 **시뮬레이션 연구는 종료할 수 있다.** 다만 발표에서는 (1) 현장 검증 미입증, (2) C1 장기효과가 standalone Study 3과 최종 factorial에서 일치하지 않는 점, (3) 1,478의 지표·모집단 불일치를 한계와 정정으로 명시해야 한다. 발표 전 이 세 항목을 고치지 않고 “전국 현장 재현”, “C1 투자 수익성 확정”, “통합 최적화가 개별 선택보다 개선”으로 결론 내리는 것은 자료가 뒷받침하지 않는다.
 
 최종 통합 factorial의 기본 대표조건은 **R2 / P4-Legacy / I0(기존 설비 유지)**다. 개발 반복에서 독립 선택(T2)과 공동 NPV 선택(T3)이 같았고 독립 검증 10회에서도 결과 차이가 없었다. 즉 이 실험에서 통합 선택의 가치는 정책 조합의 교차검증과 상호작용 공개이며, 개별 선택 대비 추가 이익은 관찰되지 않았다. C1은 운영 순현금흐름을 높였지만 기준 가격에서 추가 투자 NPV가 음수였고 판정시간·위탁률·미판정 재고가 악화됐다.
+
+## 2026-12-02 근거 갱신 및 발표 표현
+
+이 문서는 2026-12-02까지 정리된 근거를 반영한다. 기존 정식 실험의 조건·estimand는 그대로 유지하고, 새 Active/Random equal-budget 결과는 **조건부 탐색 후속**으로만 추가한다. 이 갱신은 신규 시뮬레이션이나 결과 재분석을 의미하지 않는다.
+
+| 증거 묶음 | 현재 분류 | 발표에 반영할 핵심 |
+|---|---|---|
+| Issue 20 routing | 정식 조건부 정책선택; capacity×regional-share 20셀, 셀당 30 paired | `skip_full=ON` 유한용량 15셀에서 R2 우세, 무제한 용량 5셀은 R2 3/R0 2로 혼합. A/B 장기 결과와 21일 forecast 후속을 별도 표기한다. (`docs/reviews/issue20_m12_routing_policy_selection_review.md`) |
+| R0P 후속 routing | 별도 follow-up, Issue 20 대체 아님 | `R0P_ON`은 C1 목적지를 유지하고 차단 시 이동시간 기준 빈 센터를 선택한다. 구 `R0_ON` fallback과 정책 정의가 달라 결과를 한 행으로 병합하지 않는다. (`docs/reviews/m12_adaptive_policy_final_review.md` §2) |
+| Study 2 Recal | 정식 도메인별·조건부 효과 | 1년 5개 held-out domain 결과를 각각 보고한다. LMO10은 −$4,320/일, LMO26은 +$4,172/일이고 LFP35·LMO25는 양수, NMC21 구간은 0 포함. qhat은 outer bounds를 확장하며 q50은 바뀌지 않았으므로 q50 MAE 향상으로 표현하지 않는다. (`docs/reviews/study2_m12_ai_reliability_policy_selection_review.md`, `reports/study2_m12_ai_reliability/final_1year_paired_effects.csv`) |
+| Study 3 standalone와 최종 factorial | 서로 다른 정식 실행·estimand; 차이 원인 미해결 | Study 3 C1−현행 NPV −$26.942M와 matched factorial R2/Legacy I1−I0 −$26.068M를 병기한다. 입력 해시와 비용가정이 같아도 commit/paired draw digest가 다르며 원인이 확인되지 않았다. 대체·평균하지 않는다. (`docs/reviews/study3_m12_capacity_investment_policy_selection_review.md`, `docs/reviews/m12_integrated_policy_selection_final_review.md` §4, 두 manifest) |
+| M12 online prototype | 2026-12-01 단일센터 실험은 Active 추가검사 0, 효과 미식별 | P4가 자연스럽게 모든 acquisition 후보를 검사한 한 주문/셀 실험이었다. 12-02 equal-budget 결과와 구분한다. (`docs/reviews/m12_online_recalibration_active_voi_final_review.md`) |
+| M12 Active−Random equal budget | **조건부 탐색**; 20 order seed×3 domain×2 congestion×5 arm=600 runs | development-only 60th-percentile shadow-price stress proxy에서 Active 우세가 보이지 않았다. LMO10 약 −$1.87/평가군(95% CI가 0에 닿거나 포함), LMO26은 0, LFP35는 Active 후보가 0이라 효과 미식별. 이는 등가성이나 VOI=0의 증거가 아니며 현장·국가·7년 결과가 아니다. 본 발표에서는 제한/탐색 슬라이드에만 두거나 부록에 두고 정식 선택 규칙으로 제시하지 않는다. (`reports/m12_adaptive_policy_research/online_recalibration_equal_budget_followup/equal_budget_followup_review.md`, `followup_protocol.json`, `paired_two_way_bootstrap_contrasts.csv`; result IDs R-857–R-860) |
+
+**발표 경계:** 연구는 통합 자동 optimizer나 검증된 현장 컨트롤러가 아니다. M12는 M9 위의 상태 스냅샷·유입률 추정·21일 후보 비교 인터페이스다. 온라인 calibrator prototype의 snapshot clone 외에 look-ahead/decide/run_reality와 업데이트·복원 통합은 확인되지 않았다. G6는 1,478 stored packs와 모델 범위 1,288–1,448의 모집단·시설 범위가 맞지 않아 현장 재현을 입증하지 않는다. 비용은 견적이 아닌 proxy이며, F/M 검사시간은 각 8시간이다. (`docs/reviews/m12_integration_validation_review.md`, `docs/reviews/m12_online_recalibration_active_voi_final_review.md`, `docs/review/issue05_g6_reality_validation.md`, `docs/reviews/inspection_time_scope_correction_2026-11-30.md`)
 
 ## 1. 전체 연구 흐름과 연구질문 변화
 
@@ -177,7 +192,7 @@ Standalone Study 3과 최종 integrated factorial의 공통 부분처럼 보이�
 | 보완검증 현황 덱 8쪽 | 원본 덱과 동일한 inventory 정의/시설 범위/미달 표현을 사용하고 “현장 재현” 주장을 하지 않음 |
 | 통합 연구 설명 표/결론 | “통합 선택 우세”를 “개별 선택과 공동 선택이 같은 R2/Legacy/I0를 선택”으로 교체. 추가 통합 수익이 없음을 명시 |
 | Study3 수치와 통합 factorial 투자표 | Study3 standalone +$12,441/일·−$26.942M과 integrated R2/Legacy I1−I0 −$26.068M를 한 수치로 합치지 않음. 실행 간 차이와 비교한계를 각주로 표기 |
-| 검사시간 민감도 | 8시간을 고정한다. `fig5-20_inspection_time_investment_cost_map`과 `reports/exp15c/break_even_map` 등 4·6·8시간 비교 도표는 최종 발표에서 제외하고, 가격·유입·지역불균형·보관·증설 규모/시점·R0/R2·AI 재보정 민감도를 사용 |
+| 검사시간 민감도 | 8시간을 고정한다. `fig5-20_inspection_time_investment_cost_map`과 `reports/exp15c/break_even_map.png` 등 4·6·8시간 비교 도표는 최종 발표에서 제외하고, 가격·유입·지역불균형·보관·증설 규모/시점·R0/R2·AI 재보정 민감도를 사용 |
 | CAPEX break-even 그림/발표문 | $38.88M의 기준을 T0 상대 CAPEX 한도로 명시. matched R2/Legacy I0 대비 한도 약 $34.36M을 함께 표시 |
 | 가격 0.5× 투자 해석 | “T0 대비 NPV 양수”라고만 쓰고, “I0보다 투자 유리”라는 표현은 금지; matched I1−I0 음수 결과를 병기 |
 | 연구2의 재보정 coverage 도표 | 과거 오정렬 수치 48.6%→62.5%를 폐기하고 정정값 48.87%→59.95%로 교체(phase2 문서/대상 비교를 함께 표기) |

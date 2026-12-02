@@ -3,6 +3,9 @@
 동국대 산업시스템공학 종합설계 (2026-2).
 - **지금 어디인지**: [`STATUS.md`](STATUS.md)
 - **보고서(보기 좋은 판)**: `uv run python scripts/build_report.py` → `reports/site/report.html`
+- **최종 연구 종합**: [`docs/reviews/final_research_consolidation.md`](docs/reviews/final_research_consolidation.md)
+- **정책 선택 기준**: [`docs/reviews/final_policy_selection_guide.md`](docs/reviews/final_policy_selection_guide.md)
+- **발표 근거·교체 가이드**: [`docs/reviews/final_research_synthesis_and_presentation_guide.md`](docs/reviews/final_research_synthesis_and_presentation_guide.md)
 - 원본 설계계획서 v1(Claude Doc): https://claude.ai/artifact/UbgrGJHcyukFoCgDoJ1T5F — 보관본, 최신은 `docs/report/`
 - 흐름 애니메이션: https://claude.ai/artifact/X3gXrt2ve1UYwuioYqtjUd
 

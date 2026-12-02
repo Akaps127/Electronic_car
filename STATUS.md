@@ -1,9 +1,11 @@
 # STATUS — 지금 어디인가
 
 > 이 파일이 프로젝트 현황의 유일한 기준이다. 작업 시작·끝·결정·관문마다 갱신한다 (`docs/07_reporting_principles.md` 10장).
-> **최종 갱신: 2026-12-01 — 온라인 재보정/미래 VOI 단일센터 파일럿 판정 B(탐색적), 검사시간 8시간 고정**
+> **최종 갱신: 2026-12-02 — 연구 종합·정책 가이드 작성, Active 대 동일예산 Random은 탐색적으로 유지**
 
-## 지금 (쉬운 말) — 2026-12-01
+## 지금 (쉬운 말) — 2026-12-02
+- **연구 최종 종합(2026-12-02)**: 연구 1–3, M12 통합 factorial, 온라인 재보정·Active/Random 후속을 조건과 분모별로 분리했다. 정책 후보는 해당 시뮬레이션 조건에 한정하며 전국 현장 효과와 실투자 타당성은 입증되지 않았다. Study 3 standalone와 통합 factorial의 C1 NPV 차이는 원인 미확정으로 보존한다. `docs/reviews/final_research_consolidation.md`, `docs/reviews/final_policy_selection_guide.md`, 발표 가이드 `docs/reviews/final_research_synthesis_and_presentation_guide.md` 참조.
+- **온라인 재보정·미래 VOI 동등예산 후속 파일럿(2026-12-02, B — 조건부 탐색)**: 개발자료의 60분위 용량 그림자가격 민감도에서 P4가 거절한 후보를 고정하고, Active와 무작위 표집을 같은 예산으로 비교했다. 20개 운영순서 seed × 3개 도메인 × 저·고 혼잡 × 5개 정책 팔, 총 600 실행이다. LMO10은 Active−Random 평가 순가치 −$1.87/평가군(저혼잡 95% CI [−$7.53, $0.00], 고혼잡 [−$7.51, $0.01]); coverage는 −2.7%p, 구간폭은 −0.0033 SOH였다. LMO26 순가치 차이는 두 혼잡조건 모두 $0; LFP35는 Active의 양의 예상 순가치 후보가 없어 추가검사 0건이었다. Active는 Random과 매 seed 실제 추가검사 수가 같음을 확인했다. shadow price는 실제 C1 λ/현장 비용이 아니며 LFP의 Active 효과는 식별되지 않았다. locked 물리 평가군은 도메인별 24/24/10개로, 20개 seed는 독립 배터리 수를 늘리지 않는다. 전국·7년 확장 및 정책 우위는 입증되지 않았다. 결과 R-857~R-860. 검토 `docs/reviews/m12_online_recalibration_active_voi_final_review.md`; 실행기·원자료·manifest `scripts/run_online_recalibration_equal_budget_followup.py`, `reports/m12_adaptive_policy_research/online_recalibration_equal_budget_followup/`.
 - **최종 추가 연구 파일럿(2026-12-01, B 조건부)**: 과거 C 사전검토에서 허용된 가상 이벤트 파일럿을 추가 수행했다. LMO10/26, LFP35 × 저·고 혼잡 × P4-Legacy/Recal/Passive/Random/Active 30셀, 셀당 단일 생성 순서다. 온라인 qhat 완료이벤트 갱신과 locked physical-group 평가 흐름은 작동했으며 관측 coverage/구간폭은 재보정에서 개선 방향을 보였다. 단, P4가 온라인 획득 후보 전부를 자연스럽게 검사해 추가 Random/Active 검사는 0건; Active−Random 효과는 식별되지 않았다. 셀/그룹 SOH를 64kWh 가상팩 SOH로 근사한 단일센터 F-only proxy이며 M12 `run_reality` 연결, 전국·7년 검증, 팩 측정오차·현장시계열은 없다. 전체 121 테스트, 파일럿 스크립트 Ruff 통과. 보고서 `docs/reviews/m12_online_recalibration_active_voi_final_review.md`; 신규/갱신 산출물 `reports/m12_adaptive_policy_research/online_recalibration_active_voi/`; 신규 결과 R-851~R-856. 기존 공식 결과와 발표 핵심 결론은 변경하지 않는다.
 - **M12 동적 정책 신규성 사전평가(2026-11-30, C)**: C1 배정 보존형 R0와 기존 4개 arm을 A/B 각 30 paired, 전환경계 후보 5 paired로 비교했다. R2+skip_full은 R0P+skip_full보다 A +$1,901/일 [+$1,875, +$1,927], B +$11,433/일 [+$11,380, +$11,485], 경계 +$2,656/일 [+$2,617, +$2,695]였다. 경계는 5회 탐색값이다. 모두 8h 고정이며 draw pairing과 회계 대사 잔차를 확인했다. 신규 online/투자 selector와 7년 동적 결과는 미실행; held-out state별 개선 및 timestamped 현장 라벨 근거가 없어 Stage 3·4로 확장하지 않고 C 판정했다. Study 3 standalone와 factorial C1 NPV 차이는 서로 다른 seed·commit으로 원인 미확정. `docs/reviews/m12_adaptive_policy_final_review.md`, `docs/reviews/m12_research_novelty_and_contribution_review.md`, `reports/m12_adaptive_policy_research/m12_adaptive_preflight_20261130/` 참조.
 - **최종 연구 범위 정정(2026-11-30)**: 팩 정밀검사(F)와 모듈 검사(M)는 각각 8시간으로 고정하며 검사시간은 정책 선택변수로 쓰지 않는다. 4·6시간 실험 코드와 공식 결과·원시자료는 재현성을 위해 보존하지만 최종 발표와 핵심 결론에서 제외한다. 기존 C1 연도별 계획, 7년 NPV·가격 손익분기, R0/R2 라우팅, AI 재보정, 16개 factorial 및 T2/T3 선택 결과는 모두 8시간 기준이므로 유효하고 재실행하지 않는다. 이후 민감도는 유입량·지역별 수요 집중도·보관용량·가격·증설 규모/시점·라우팅·AI 재보정으로 구성한다. 구현과 결과별 검토: `docs/reviews/inspection_time_scope_correction_2026-11-30.md`.
@@ -103,7 +105,7 @@
 - 결정 54개 — `docs/02_decisions.md`
 - 사실 장부 F01~F71 — `docs/06_research_update_1108.md`
 - 파라미터 66개: 확인 36 · 확인(범위) 3 · 계산 11 · 가정 14 · 미정 2 — `data/params/parameters.csv`
-- 결과 장부: 정식 결과 R-001~R-856 (M12 원 결과 R-751~R-764, 재검증 R-765~R-776, 보완점 20 M12 R-777~R-784, 연구 2×M12 R-785~R-795 포함) (`reports/ledger.csv`)
+- 결과 장부: 결과 R-001~R-860 (M12 원 결과 R-751~R-764, 재검증 R-765~R-776, 보완점 20 M12 R-777~R-784, 연구 2×M12 R-785~R-795, 탐색 후속 R-857~R-860 포함) (`reports/ledger.csv`)
 - 결함 기록 9건 (D-01~D-09, 모두 수정·재실행)
 
 ## 변경 기록
